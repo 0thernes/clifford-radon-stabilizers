@@ -15,9 +15,14 @@
 #include <stdlib.h>
 
 #ifdef CBMC
-unsigned char __CPROVER_nondet_uchar(void);
 void __CPROVER_assume(int cond);
 void __CPROVER_assert(int cond, const char *msg);
+/* CBMC 6.x checks `no-body` on undefined callees; an uninitialized local in a
+ * defined helper produces a genuinely unconstrained symbolic byte in [0, 255]. */
+static unsigned char cbmc_nondet_uchar(void) {
+    unsigned char val;
+    return val;
+}
 #define VERIFY_ASSERT(cond, msg) __CPROVER_assert((cond), (msg))
 #else
 #define VERIFY_ASSERT(cond, msg) \
@@ -138,14 +143,14 @@ int main(void) {
     /* Fully symbolic verification across ALL 2^72 byte vectors + ALL 27 triples of F_3^3! */
     uint8_t sym_buf[9];
     for (size_t i = 0; i < 9U; ++i) {
-        sym_buf[i] = __CPROVER_nondet_uchar();
+        sym_buf[i] = cbmc_nondet_uchar();
     }
     verify_binary_f2_3_radon_exact(sym_buf);
     verify_ternary_f3_2_radon_exact(sym_buf);
 
-    uint8_t bx = __CPROVER_nondet_uchar();
-    uint8_t by = __CPROVER_nondet_uchar();
-    uint8_t bz = __CPROVER_nondet_uchar();
+    uint8_t bx = cbmc_nondet_uchar();
+    uint8_t by = cbmc_nondet_uchar();
+    uint8_t bz = cbmc_nondet_uchar();
     __CPROVER_assume(bx < 3U && by < 3U && bz < 3U);
     verify_p3_ccz_4ancilla_point((int)bx, (int)by, (int)bz);
     return 0;

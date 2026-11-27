@@ -1,20 +1,20 @@
 {
   "schema_version": "1.1.0",
   "target": "MANIFEST.sha256",
-  "manifest_sha256": "42077d6bd390ab3f8170d87a73bbf6124c41f6a0786d74f1de3638fa171dfc0d",
+  "manifest_sha256": "68b94ab4a08ca503eaf40f69de86bb99d6cd29bddcd78106c6492d6d0b91e3cb",
   "rfc3161_digicert": {
     "tsa_url": "http://timestamp.digicert.com",
     "status": "STAMPED_AND_VERIFIED",
     "file": "MANIFEST.sha256.tsr",
-    "bytes": 5996,
-    "tsr_sha256": "144fbe91720247e8ff05cb0c143cf0e8fda0539611ace092b4b3d8b9823e13c7",
+    "bytes": 5995,
+    "tsr_sha256": "6fd4030ac76af6780de40cc2a9a8f12720f758896de2a1263e86d70147b2c6ad",
     "verification": {
       "verified": true,
       "der_imprint_match": true,
       "openssl_checked": true,
       "openssl_status_granted": true,
       "openssl_digest_match": true,
-      "timestamp_utc": "Nov 27 19:46:47 2026 GMT"
+      "timestamp_utc": "Nov 27 20:27:17 2026 GMT"
     }
   },
   "opentimestamps": {
@@ -23,25 +23,25 @@
     "calendars_attempted": 3,
     "file": "MANIFEST.sha256.ots",
     "bytes": 272,
-    "ots_sha256": "3bfc6954862d8feca92a988d606f0801c6712edd1fa11b8934f978b43981c53b",
+    "ots_sha256": "9e07a45650eabf9920c3d5bafed10bbe8a4f7a852c0a8a6b9a92338c897ab5d0",
     "calendars": [
       {
         "calendar": "https://a.pool.opentimestamps.org/digest",
         "status": "STAMPED_PENDING_BTC_ANCHOR",
         "bytes": 272,
-        "ots_sha256": "3bfc6954862d8feca92a988d606f0801c6712edd1fa11b8934f978b43981c53b"
+        "ots_sha256": "9e07a45650eabf9920c3d5bafed10bbe8a4f7a852c0a8a6b9a92338c897ab5d0"
       },
       {
         "calendar": "https://b.pool.opentimestamps.org/digest",
         "status": "STAMPED_PENDING_BTC_ANCHOR",
-        "bytes": 270,
-        "ots_sha256": "518fb8f568e9b2672740601dedbc443534d181a81169b429981547c6d70dfee5"
+        "bytes": 375,
+        "ots_sha256": "ae84294259b184c4b475ecc0f78a299b579ecaf0570d7dc4a59088f4b450168c"
       },
       {
         "calendar": "https://alice.btc.calendar.opentimestamps.org/digest",
         "status": "STAMPED_PENDING_BTC_ANCHOR",
-        "bytes": 237,
-        "ots_sha256": "bf331bd036df84acb94876a181a43d1960cea1e25ccf7ed2f0b182ffd5eafc1f"
+        "bytes": 202,
+        "ots_sha256": "b91deff97f27fe7819a3ca7c53da615edfb56ff3fb5bb2bda3af78bcfc2abad6"
       }
     ]
   }
