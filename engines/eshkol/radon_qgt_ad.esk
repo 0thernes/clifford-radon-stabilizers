@@ -1,0 +1,41 @@
+;; SPDX-License-Identifier: Apache-2.0
+;; Copyright (c) 2026 Alexander Stephen Donahue
+;;
+;; Eshkol v1.3.6 First-Class Automatic Differentiation Verification of Theorem 6a:
+;;   Computes the exact Fubini-Study metric diagonal g_aa = -(1/2) d^2/dt^2 |<psi(0)|psi(t)>|^2 |_{t=0}
+;;   directly via Eshkol's built-in LLVM dual-number `(derivative ...)` operator on:
+;;     1. Binary Radon observable w.x on F_2^3: exact variance = 1/4 = 0.25
+;;     2. Qutrit quadratic Radon observable x^2 on F_3: values {0, 1, 4}, exact variance = 26/9 = 2.888888888888889
+
+(define (overlap-re-binary t)
+  (* 0.125 (+ 4.0 (* 4.0 (cos t)))))
+
+(define (overlap-im-binary t)
+  (* 0.125 (* 4.0 (sin t))))
+
+(define (fidelity-binary t)
+  (+ (* (overlap-re-binary t) (overlap-re-binary t))
+     (* (overlap-im-binary t) (overlap-im-binary t))))
+
+(define (overlap-re-qutrit-sq t)
+  (/ (+ 1.0 (cos t) (cos (* 4.0 t))) 3.0))
+
+(define (overlap-im-qutrit-sq t)
+  (/ (+ (sin t) (sin (* 4.0 t))) 3.0))
+
+(define (fidelity-qutrit-sq t)
+  (+ (* (overlap-re-qutrit-sq t) (overlap-re-qutrit-sq t))
+     (* (overlap-im-qutrit-sq t) (overlap-im-qutrit-sq t))))
+
+(define g-binary
+  (* -0.5 (derivative (lambda (s) (derivative fidelity-binary s)) 0.0)))
+
+(define g-qutrit-sq
+  (* -0.5 (derivative (lambda (s) (derivative fidelity-qutrit-sq s)) 0.0)))
+
+(display "RADON_QGT_BINARY=")
+(display g-binary)
+(newline)
+(display "RADON_QGT_QUTRIT_SQ=")
+(display g-qutrit-sq)
+(newline)

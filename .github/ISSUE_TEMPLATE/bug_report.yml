@@ -1,0 +1,29 @@
+name: Bug or Verification Failure
+description: Report a defect in Lean 4 proofs, polyglot engines, figures, or build scripts.
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - Lean 4 Formalization (`lean/`)
+        - Polyglot Engines (`engines/`)
+        - Quantum Stack (`third_party/`, `engines/quantum/`, `engines/eshkol/`)
+        - Paper & Figures (`paper/`)
+        - Observatory & Proof Blueprint (`docs/`)
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal Reproduction
+      description: Exact command, commit SHA, OS, and toolchain versions.
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Observed vs. Expected Output
+    validations:
+      required: true

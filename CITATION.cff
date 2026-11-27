@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use these proofs, verification engines, or manuscript, please cite this work as below."
+type: software
+title: "Clifford-Radon Stabilizers: Finite-Field Radon Universality, Arithmetic Ancilla Phase Transitions, and Topological Cohomology Obstructions"
+version: "1.0.0"
+date-released: "2026-11-27"
+license: "Apache-2.0"
+repository-code: "https://github.com/0thernes/clifford-radon-stabilizers"
+url: "https://0thernes.github.io/clifford-radon-stabilizers/"
+authors:
+  - family-names: "Donahue"
+    given-names: "Alexander Stephen"
+    orcid: "https://orcid.org/0009-0006-8168-9648"
+    email: "0_0@0thernes.art"
+    affiliation: "Independent Researcher, Spokane, WA, USA"
+keywords:
+  - "Clifford hierarchy"
+  - "stabilizer codes"
+  - "finite-field Radon transform"
+  - "twisted quantum doubles"
+  - "Lean 4"
+  - "formal verification"
+  - "quantum geometric tensor"
+  - "stabilizer Renyi entropy"

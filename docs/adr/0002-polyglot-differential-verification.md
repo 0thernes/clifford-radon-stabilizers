@@ -1,0 +1,6 @@
+# ADR 0002: 10-Engine Polyglot Differential Verification & Vendored Quantum Stack
+
+- **Status:** Accepted (2026-11-26)
+- **Context:** Kernel-checked proofs eliminate deductive errors within a formal model, but cannot by themselves rule out specification drift between abstract algebraic definitions (`PhaseRing`, `QPhase`, `MomentRing`) and concrete physical Hilbert-space quantum mechanics.
+- **Decision:** Independently implement and cross-verify all mathematical, physical, geometric, and sampling invariants across 10 diverse engines (Rust `#![forbid(unsafe_code)]`, Zig 0.17, ISO C11 statevectors + 100k fuzz, C++23 cocycles, x86-64 NASM Assembly, Python exact `Fraction` oracle + `Hypothesis` + 100% mutation testing, vendored MIT Moonlab WASM, QGTL, QRNG, and native Eshkol v1.3.6-evolve LLVM AD) driven by a single differential harness (`engines/python/run_all_engines.py`).
+- **Consequences:** Caught two genuine mathematical subtleties during development (exact $M_2(|\mathrm{CCZ}_2\rangle) = \log_2(32/11)$ and the $L=2$ 2-gon carry-ring cancellation to level $p-1$), and establishes end-to-end physical grounding from Lean axioms down to IEEE-754 quantum circuits and x86-64 machine instructions.

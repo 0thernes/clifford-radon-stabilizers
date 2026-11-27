@@ -1,0 +1,24 @@
+;; SPDX-License-Identifier: Apache-2.0
+;; Copyright (c) 2026 Alexander Stephen Donahue
+;;
+;; Eshkol v1.3.6 Automatic Differentiation Verification of Theorem 6c (Stabilizer Renyi Entropy):
+;;   For |CCZ_2> (and every Clifford-encoded Radon/non-abelian lift of |CCZ_2>),
+;;   the exact alpha-Renyi Stabilizer Entropy is:
+;;     M_alpha(|CCZ_2>) = (1 / (1 - alpha)) * log2((1 + 28 * 2^(-2 * alpha)) / 8)
+;;   Uses Eshkol's built-in `(derivative ...)` to compute dM_alpha/dalpha at alpha = 2.0!
+
+(define ln2 (log 2.0))
+
+(define (sre-ccz alpha)
+  (/ (log (/ (+ 1.0 (* 28.0 (exp (* -2.0 alpha ln2)))) 8.0))
+     (* (- 1.0 alpha) ln2)))
+
+(define m2-val (sre-ccz 2.0))
+(define dm2-val (derivative sre-ccz 2.0))
+
+(display "SRE_M2_CCZ2=")
+(display m2-val)
+(newline)
+(display "SRE_DM2_DALPHA=")
+(display dm2-val)
+(newline)

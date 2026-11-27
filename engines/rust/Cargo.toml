@@ -1,0 +1,8 @@
+[package]
+name = "clifford-radon-rust"
+version = "1.0.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "Safe Rust (#![forbid(unsafe_code)]) arithmetic ancilla-rank, modulo-3 transition, and Else-Nayak verifier"
+
+[dependencies]

@@ -1,0 +1,35 @@
+# Build Standard v1.2.0 repository profile (`repo.yaml`)
+flags:
+  public: true
+  package: false
+  visual: true
+  ui: false
+  native: true
+  ai: false
+  personal_data: false
+  service: false
+  deployed: false
+  api: false
+  perf: false
+  concurrent: false
+  numeric: true
+  experimental: true
+  ml: false
+  formal: true
+
+items:
+  A19: { status: done, note: "GitHub About description, homepage URL, and research topics configured on public repo" }
+  B03: { status: done, note: "Deterministic pinned seeds (SplitMix64, xoshiro256**, QRNG seeded replay verified bit-exact) + deterministic LF manifests" }
+  B05: { status: done, note: "Every claim C1-C8 in CLAIMS.md has explicit falsifiable test and refutation criteria" }
+  B06: { status: done, note: "8 Lean adversarial boundary refutations (AdversarialTests.lean) + live negative axiom tamper rejection" }
+  B07: { status: done, note: "Regression tests added for exact M_2 = log2(32/11), L=2 2-gon cancellation level p-1, and 6-qubit stabilizer fidelity" }
+  B08: { status: done, note: "Frozen golden JSON outputs in data/ with SHA-256 verification in data/MANIFEST.sha256" }
+  B11: { status: done, note: "10-engine polyglot differential harness (engines/python/run_all_engines.py) asserts 100% cross-engine agreement" }
+  B12: { status: done, note: "Clean-room Python exact Fraction oracle (engines/python/clifford_radon_oracle.py) serves as independent reference oracle" }
+  B14: { status: done, note: "Metamorphic invariants verified across affine Clifford lifts (SRE invariance) and prime scalings (p-mul level drop)" }
+  B20: { status: done, note: "Exact i128/Fraction arithmetic in algebraic engines; IEEE-754 statevector & QGTL errors bounded <= 1.33e-15" }
+  B24: { status: done, note: "Core theorems formalized in Lean 4.35.0 (zero Mathlib) and cross-verified in #![forbid(unsafe_code)] Rust & Zig" }
+  B28: { status: done, note: "QRNG 100k-shot controls verified with uniform baseline vs exact dual-basis magic spectrum and exact seeded replay" }
+  B29: { status: done, note: "Chi-squared goodness-of-fit test (chi2_df7 = 8.3962, p ~ 0.30) and exact L1=0.009615 Born convergence check" }
+  B30: { status: done, note: "Exact effect sizes reported: ancilla separation r_ab - r_nonab >= 1 for p=3, p==2 mod 3; TQD level gap (p+1)-3 = p-2" }
+  B31: { status: done, note: "Exhaustive deterministic enumeration across all prime dimensions p <= 43 and ell <= 16 eliminates multiple-testing p-hacking" }

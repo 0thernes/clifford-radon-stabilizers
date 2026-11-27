@@ -1,0 +1,31 @@
+# Finding-class labels for Build Standard v1.2.0 (R7)
+- name: bug
+  color: "d73a4a"
+  description: "Defect in implementation, proof tactic, or calculation"
+- name: error
+  color: "b60205"
+  description: "Incorrect theorem statement, numerical result, or build failure"
+- name: issue
+  color: "fbca04"
+  description: "Operational, formatting, or usability problem"
+- name: problem
+  color: "e99695"
+  description: "Open mathematical or engineering problem requiring design"
+- name: concern
+  color: "fef2c0"
+  description: "Epistemic scope, security, or soundness concern"
+- name: dilemma
+  color: "c5def5"
+  description: "Architectural or modeling trade-off requiring an ADR"
+- name: conflict
+  color: "5319e7"
+  description: "Contradiction across engines, claims, or specifications"
+- name: gap
+  color: "006b75"
+  description: "Missing test coverage, non-vacuity witness, or documentation"
+- name: hole
+  color: "d93f0b"
+  description: "Logical, mutation-testing, or verification loophole"
+- name: blindspot
+  color: "0052cc"
+  description: "Previously unrecognized edge case or hidden assumption"

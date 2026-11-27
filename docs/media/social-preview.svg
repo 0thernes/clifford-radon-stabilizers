@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" role="img" aria-label="Clifford-Radon Stabilizers Social Preview">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1220"/>
+      <stop offset="100%" stop-color="#172554"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="640" fill="url(#bg)"/>
+  <rect x="44" y="44" width="1192" height="552" rx="18" fill="none" stroke="#3b82f6" stroke-opacity="0.35" stroke-width="2"/>
+  <text x="84" y="116" fill="#93c5fd" font-family="system-ui,Segoe UI,sans-serif" font-size="22" font-weight="700" letter-spacing="2">LEAN 4.35.0 (0 MATHLIB, 0 SORRY) · 10 POLYGLOT ENGINES · ARXIV:2610.00464v1</text>
+  <text x="84" y="198" fill="#ffffff" font-family="system-ui,Segoe UI,sans-serif" font-size="52" font-weight="800">Clifford–Radon Stabilizers</text>
+  <text x="84" y="256" fill="#cbd5e1" font-family="system-ui,Segoe UI,sans-serif" font-size="27">Finite-Field Radon Universality, Modulo-3 Ancilla Phase Transitions,</text>
+  <text x="84" y="294" fill="#cbd5e1" font-family="system-ui,Segoe UI,sans-serif" font-size="27">Canonical Type-I TQD Obstructions &amp; Quantum Geometry</text>
+  <g transform="translate(84, 350)">
+    <rect width="262" height="126" rx="12" fill="#0f172a" stroke="#22c55e" stroke-width="2"/>
+    <text x="20" y="48" fill="#4ade80" font-family="system-ui,sans-serif" font-size="34" font-weight="800">33 / 33</text>
+    <text x="20" y="82" fill="#e2e8f0" font-family="system-ui,sans-serif" font-size="17">Lean 4 Palomar Targets</text>
+    <text x="20" y="106" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="14">3 standard axioms only</text>
+  </g>
+  <g transform="translate(366, 350)">
+    <rect width="262" height="126" rx="12" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+    <text x="20" y="48" fill="#38bdf8" font-family="system-ui,sans-serif" font-size="34" font-weight="800">10 / 10</text>
+    <text x="20" y="82" fill="#e2e8f0" font-family="system-ui,sans-serif" font-size="17">Polyglot Engines PASS</text>
+    <text x="20" y="106" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="14">Rust Zig C11 C++23 ASM Py</text>
+  </g>
+  <g transform="translate(648, 350)">
+    <rect width="262" height="126" rx="12" fill="#0f172a" stroke="#f472b6" stroke-width="2"/>
+    <text x="20" y="48" fill="#f472b6" font-family="system-ui,sans-serif" font-size="34" font-weight="800">p mod 3</text>
+    <text x="20" y="82" fill="#e2e8f0" font-family="system-ui,sans-serif" font-size="17">CCZ Ancilla Transition</text>
+    <text x="20" y="106" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="14">r_ab=3 (p≡1) vs ≥4 (p≢1)</text>
+  </g>
+  <g transform="translate(930, 350)">
+    <rect width="266" height="126" rx="12" fill="#0f172a" stroke="#fbbf24" stroke-width="2"/>
+    <text x="20" y="48" fill="#fbbf24" font-family="system-ui,sans-serif" font-size="34" font-weight="800">100%</text>
+    <text x="20" y="82" fill="#e2e8f0" font-family="system-ui,sans-serif" font-size="17">Moonlab QGTL QRNG Eshkol</text>
+    <text x="20" y="106" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="14">8/8 mutation kill · 19/19 DOIs</text>
+  </g>
+  <text x="84" y="548" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="20">Alexander Stephen Donahue · ORCID 0009-0006-8168-9648 · github.com/0thernes/clifford-radon-stabilizers</text>
+</svg>

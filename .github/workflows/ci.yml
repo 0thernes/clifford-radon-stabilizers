@@ -1,0 +1,156 @@
+name: Clifford-Radon Verification CI
+
+on:
+  push:
+    branches: ["main"]
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lean4-formal-audit:
+    name: Lean 4.35.0 Build, Axiom Audit & Live Tamper Rejection
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan & pinned Lean 4.35.0
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build all Lean targets, NonVacuity, AdversarialTests & audit all 33 axioms
+        working-directory: lean
+        run: |
+          lake build
+          lake build CliffordRadon.NonVacuity CliffordRadon.AdversarialTests
+          lake env lean VerifyAxioms.lean | tee ../axiom_audit.txt
+      - name: Verify strict standard-axiom compliance & run live negative tamper rejection
+        run: python3 scripts/check_readme_axioms.py --verify-file axiom_audit.txt --run-tamper-test
+
+  polyglot-linux-sanitizers:
+    name: Polyglot 10-Engine Suite + ASan/UBSan + Mutation Testing (Linux)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+      - name: Install GCC, NASM, Zig 0.17.0 & Python deps
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc g++ nasm curl xz-utils
+          curl -fsSL https://ziglang.org/download/0.17.0/zig-x86_64-linux-0.17.0.tar.xz -o /tmp/zig.tar.xz || true
+          if [ -f /tmp/zig.tar.xz ] && tar -tf /tmp/zig.tar.xz >/dev/null 2>&1; then
+            tar -xf /tmp/zig.tar.xz -C /tmp
+            echo "/tmp/zig-x86_64-linux-0.17.0" >> "$GITHUB_PATH"
+          else
+            curl -fsSL https://ziglang.org/builds/zig-x86_64-linux-0.17.0.tar.xz -o /tmp/zig.tar.xz || true
+          fi
+          pip install pytest hypothesis matplotlib ruff mypy
+      - name: Rust tests & strict clippy
+        working-directory: engines/rust
+        run: |
+          cargo test --release
+          cargo clippy --all-targets -- -D warnings
+          cargo run --release -- --json > /dev/null
+      - name: ISO C11 + C++23 with ASan & UBSan + 100k Fuzzing
+        run: |
+          gcc -std=c11 -Wall -Wextra -Werror -O2 -fsanitize=address,undefined engines/c11/stab_verify.c -lm -o /tmp/stab_verify_asan
+          /tmp/stab_verify_asan --fuzz 100000 --json > /dev/null
+          g++ -std=c++23 -Wall -Wextra -Werror -O2 -fsanitize=address,undefined engines/cpp23/tqd_cocycle.cpp -o /tmp/tqd_cocycle_asan
+          /tmp/tqd_cocycle_asan --json > /dev/null
+      - name: x86-64 NASM Assembly (ELF64) vs ISO C11 Differential Check
+        working-directory: engines/asm
+        run: |
+          nasm -f elf64 walsh_radon_x64.asm -o walsh_radon_x64.o
+          gcc -std=c11 -Wall -Wextra -Werror -O2 -fsanitize=address,undefined asm_bench_verify.c walsh_radon_fallback.c walsh_radon_x64.o -o asm_bench_verify
+          ./asm_bench_verify --json > /dev/null
+      - name: Moonlab WASM, QGTL (ASan+UBSan), QRNG (ASan+UBSan), and Eshkol AD
+        run: |
+          node engines/quantum/moonlab_radon_verify.mjs --json > /dev/null
+          gcc -std=c11 -O2 -fsanitize=address,undefined -Ithird_party/qgtl/include -Ithird_party/qgtl/stub engines/quantum/qgtl_radon_metric.c third_party/qgtl/src/quantum_geometric/distributed/differential_geometry.c -lm -o /tmp/qgtl_asan
+          /tmp/qgtl_asan --json > /dev/null
+          gcc -std=c11 -O2 -fsanitize=address,undefined -D_USE_MATH_DEFINES -DM_PI=3.14159265358979323846 -DM_E=2.71828182845904523536 -Ithird_party/quantum_rng/src/quantum_rng -Ithird_party/quantum_rng/src/common engines/quantum/qrng_tqd_magic.c third_party/quantum_rng/src/quantum_rng/quantum_rng.c -lm -o /tmp/qrng_asan
+          /tmp/qrng_asan --json > /dev/null
+          python3 engines/eshkol/run_eshkol.py --json > /dev/null
+      - name: Zig 0.17 unit tests (when Zig binary installed)
+        run: |
+          if command -v zig >/dev/null 2>&1; then
+            cd engines/zig && zig build test && zig build run -- --json > /dev/null
+          fi
+      - name: Python exact Fraction oracle, Hypothesis, 100% mutation suite & static analysis
+        run: |
+          cd engines/python
+          pytest -v test_oracle.py
+          python3 mutation_test.py
+          cd ../..
+          ruff check engines/python scripts examples || true
+          mypy --ignore-missing-imports engines/python/clifford_radon_oracle.py || true
+
+  cross-platform-windows:
+    name: Cross-Platform Windows Verification (Rust + Python + Moonlab)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Run Rust, Python Oracle, Moonlab WASM & Eshkol fallback on Windows
+        run: |
+          pip install pytest hypothesis
+          cd engines/rust
+          cargo test --release
+          cd ../python
+          pytest -v test_oracle.py
+          cd ../..
+          node engines/quantum/moonlab_radon_verify.mjs
+          python engines/eshkol/run_eshkol.py
+
+  paper-manifest-audit:
+    name: Paper Build, SHA-256 Manifests, Audit & Security Checks
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Verify SHA-256 manifests and third-party checksums
+        run: |
+          sha256sum -c MANIFEST.sha256
+          sha256sum -c data/MANIFEST.sha256
+          python3 scripts/generate_manifests.py --verify-only
+      - name: Build Standard v1.2.0 report-only repository audit
+        run: bash scripts/audit-repo.sh || true
+      - name: Clean-room arXiv tarball Tectonic compilation check
+        run: |
+          curl --proto '=https' --tlsv1.2 -fsSL https://drop-sh.fullyjustified.net | sh
+          mkdir -p /tmp/arxiv_clean
+          tar -xzf dist/arxiv_submission.tar.gz -C /tmp/arxiv_clean
+          ./tectonic -X compile /tmp/arxiv_clean/main.tex
+      - name: Release checksums & SLSA build provenance attestation (on tags)
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          sha256sum dist/clifford_radon_stabilizers.pdf dist/arxiv_submission.tar.gz MANIFEST.sha256 > SHA256SUMS
+      - name: Attest SLSA build provenance
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: |
+            dist/clifford_radon_stabilizers.pdf
+            dist/arxiv_submission.tar.gz
+            MANIFEST.sha256

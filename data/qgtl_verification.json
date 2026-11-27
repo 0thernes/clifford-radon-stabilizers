@@ -1,0 +1,22 @@
+{
+  "engine": "qgtl-differential-geometry",
+  "binary_radon_F2_3": {
+    "params": 7,
+    "dim": 8,
+    "max_metric_err": 5.551e-17,
+    "max_berry_err": 0.0,
+    "holonomy_err": 1.333e-15,
+    "pass": true
+  },
+  "qutrit_nondiag_F3_2": {
+    "params": 4,
+    "dim": 9,
+    "g01_exact": 1.333333333333,
+    "max_metric_err": 1.332e-15,
+    "max_berry_err": 0.0,
+    "psd_ok": true,
+    "pass": true
+  },
+  "qgtl_metric_evaluations": 2,
+  "status": "PASS"
+}

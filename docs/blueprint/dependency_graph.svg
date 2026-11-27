@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 590" role="img" aria-label="Lean 4 Clifford-Radon Proof Dependency Graph">
+  <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#4b5563"/></marker></defs>
+  <rect width="920" height="590" rx="12" fill="#f8fafc"/>
+  <line x1="410" y1="62" x2="130" y2="102" stroke="#64748b" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="410" y1="62" x2="410" y2="102" stroke="#64748b" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="410" y1="62" x2="710" y2="102" stroke="#64748b" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="130" y1="158" x2="410" y2="102" stroke="#64748b" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="130" y1="158" x2="210" y2="204" stroke="#64748b" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="410" y1="158" x2="210" y2="204" stroke="#64748b" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="130" y1="158" x2="560" y2="204" stroke="#64748b" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="210" y1="260" x2="210" y2="306" stroke="#64748b" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="210" y1="362" x2="410" y2="406" stroke="#64748b" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="560" y1="260" x2="410" y2="406" stroke="#64748b" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="710" y1="158" x2="410" y2="406" stroke="#64748b" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="410" y1="462" x2="410" y2="498" stroke="#64748b" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="275" y="8" width="270" height="52" rx="8" fill="#1e3a5f" stroke="#0f172a" stroke-width="1.2"/>
+  <text x="410" y="30" text-anchor="middle" fill="#ffffff" font-family="system-ui,sans-serif" font-size="13" font-weight="700">CliffordRadon.Basic</text>
+  <text x="410" y="48" text-anchor="middle" fill="#e2e8f0" font-family="system-ui,sans-serif" font-size="10.5">QPhase, Vec, InDiagClifford, PhaseRing</text>
+  <rect x="-5" y="104" width="270" height="52" rx="8" fill="#1b6b52" stroke="#0f172a" stroke-width="1.2"/>
+  <text x="130" y="126" text-anchor="middle" fill="#ffffff" font-family="system-ui,sans-serif" font-size="13" font-weight="700">OrbitDrop (T1a-T1c)</text>
+  <text x="130" y="144" text-anchor="middle" fill="#e2e8f0" font-family="system-ui,sans-serif" font-size="10.5">p-Scaling, Orbit-Sum, Radon Drop</text>
+  <rect x="275" y="104" width="270" height="52" rx="8" fill="#1b6b52" stroke="#0f172a" stroke-width="1.2"/>
+  <text x="410" y="126" text-anchor="middle" fill="#ffffff" font-family="system-ui,sans-serif" font-size="13" font-weight="700">NewtonLift (T1d)</text>
+  <text x="410" y="144" text-anchor="middle" fill="#e2e8f0" font-family="system-ui,sans-serif" font-size="10.5">Constructive CGK Newton Lift</text>
+  <rect x="575" y="104" width="270" height="52" rx="8" fill="#5b3b8c" stroke="#0f172a" stroke-width="1.2"/>
+  <text x="710" y="126" text-anchor="middle" fill="#ffffff" font-family="system-ui,sans-serif" font-size="13" font-weight="700">QuantumGeometry (T6a-T6c)</text>
+  <text x="710" y="144" text-anchor="middle" fill="#e2e8f0" font-family="system-ui,sans-serif" font-size="10.5">QGT = Cov, Berry = 0, SRE Inv.</text>
+  <rect x="75" y="206" width="270" height="52" rx="8" fill="#0f5b8e" stroke="#0f172a" stroke-width="1.2"/>
+  <text x="210" y="228" text-anchor="middle" fill="#ffffff" font-family="system-ui,sans-serif" font-size="13" font-weight="700">RadonUniversality (T2a-T2c)</text>
+  <text x="210" y="246" text-anchor="middle" fill="#e2e8f0" font-family="system-ui,sans-serif" font-size="10.5">Conjecture B.5 Eqs. 118-119</text>
+  <rect x="425" y="206" width="270" height="52" rx="8" fill="#8f3b1b" stroke="#0f172a" stroke-width="1.2"/>
+  <text x="560" y="228" text-anchor="middle" fill="#ffffff" font-family="system-ui,sans-serif" font-size="13" font-weight="700">TQDObstruction (T4, T5a-T5d)</text>
+  <text x="560" y="246" text-anchor="middle" fill="#e2e8f0" font-family="system-ui,sans-serif" font-size="10.5">Type-I TQD p+1 &amp; Else-Nayak SPT</text>
+  <rect x="75" y="308" width="270" height="52" rx="8" fill="#9e1c5c" stroke="#0f172a" stroke-width="1.2"/>
+  <text x="210" y="330" text-anchor="middle" fill="#ffffff" font-family="system-ui,sans-serif" font-size="13" font-weight="700">AncillaSeparation (T3a-T3d)</text>
+  <text x="210" y="348" text-anchor="middle" fill="#e2e8f0" font-family="system-ui,sans-serif" font-size="10.5">Mod-3 Phase Trans. &amp; 6-Qudit CCZ</text>
+  <rect x="200" y="408" width="420" height="52" rx="8" fill="#114b36" stroke="#0f172a" stroke-width="1.2"/>
+  <text x="410" y="430" text-anchor="middle" fill="#ffffff" font-family="system-ui,sans-serif" font-size="13" font-weight="700">Challenge + PalomarSolution</text>
+  <text x="410" y="448" text-anchor="middle" fill="#e2e8f0" font-family="system-ui,sans-serif" font-size="10.5">20 Palomar Comparator Targets</text>
+  <rect x="275" y="500" width="270" height="52" rx="8" fill="#22292f" stroke="#0f172a" stroke-width="1.2"/>
+  <text x="410" y="522" text-anchor="middle" fill="#ffffff" font-family="system-ui,sans-serif" font-size="13" font-weight="700">NonVacuity + Adversarial + VerifyAxioms</text>
+  <text x="410" y="540" text-anchor="middle" fill="#e2e8f0" font-family="system-ui,sans-serif" font-size="10.5">33/33 [propext, Classical.choice, Quot.sound]</text>
+</svg>

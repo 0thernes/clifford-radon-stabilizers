@@ -1,0 +1,396 @@
+% SPDX-License-Identifier: CC-BY-4.0
+% Copyright (c) 2026 Alexander Stephen Donahue
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=teal!60!black,urlcolor=blue!60!black]{hyperref}
+\newcommand{\id}[1]{\nolinkurl{#1}}
+
+\hypersetup{
+  pdftitle={Finite-Field Radon Universality, Arithmetic Ancilla Phase Transitions, and Topological Cohomology Obstructions in Clifford-Hierarchy Stabilizer Codes},
+  pdfauthor={Alexander Stephen Donahue},
+  pdfsubject={Quantum Information, Clifford Hierarchy, Twisted Quantum Doubles, Formal Verification},
+  pdfkeywords={Clifford hierarchy, Radon transform, stabilizer codes, twisted quantum doubles, Lean 4, quantum geometric tensor, stabilizer Renyi entropy}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\newcommand{\Fp}{\mathbb{F}_p}
+\newcommand{\Zp}{\mathbb{Z}_p}
+\newcommand{\QZ}{\mathbb{Q}/\mathbb{Z}}
+\newcommand{\Cdk}[2]{\mathcal{C}_d^{(#1),#2}}
+\newcommand{\XCdk}[1]{X\mathcal{C}_d^{(#1)}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\CCZ}{\mathrm{CCZ}}
+\newcommand{\tagLean}{\texttt{[LEAN-6K]}}
+\newcommand{\tagComp}{\texttt{[EXACT-COMP]}}
+\newcommand{\tagNum}{\texttt{[NUMERICAL]}}
+\newcommand{\tagOpen}{\texttt{[OPEN]}}
+
+\emergencystretch=1.5em
+
+\title{\bfseries Finite-Field Radon Universality, Arithmetic Ancilla Phase Transitions, and Topological Cohomology Obstructions in Clifford-Hierarchy Stabilizer Codes}
+
+\author{Alexander Stephen Donahue\\
+\small Independent Researcher, Spokane, WA, USA\\
+\small ORCID: \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648} \quad $\cdot$ \quad \href{mailto:0_0@0thernes.art}{0\_0@0thernes.art}\\
+\small Code \& Proofs: \url{https://github.com/0thernes/clifford-radon-stabilizers}}
+
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Clifford-hierarchy stabilizer ($X\mathcal{C}_d^{(k)}$) codes extend Pauli stabilizer codes on prime-dimensional qudits by combining Pauli-$X$ shifts with diagonal gates drawn from level $k$ of the Clifford hierarchy, enabling lattice realizations of non-abelian twisted quantum double (TQD) phases and fault-tolerant magic-state protocols that circumvent the Bravyi--K\"onig bound. We resolve a linked chain of open algebraic, topological, and geometric problems arising from the $X\mathcal{C}_d^{(k)}$ formalism of Fechisin et al.~(arXiv:2610.00464v1):
+\begin{enumerate}
+  \item \emph{Complete universal resolution of Conjecture~B.5 (Eqs.~118--119):} Using a first-principles $p$-adic orbit-sum level-drop theorem, a hyperplane Radon drop of $(p-1)(\ell-1)$, and a constructive Newton--binomial Cui--Gottesman--Krishna (CGK) lift, we prove that \emph{every} diagonal Clifford phase $\varphi \in \Cdk{L}{\ell}$ decomposes into strictly on-site level-$L$ gates over the projective space $\PP^{\ell-1}(\Fp)$ using $r = (p^\ell - 1)/(p - 1) - \ell$ linear ancillas with zero affine shifts, yielding an abelian on-site level-$k$ stabilizer lift for every $X\mathcal{C}_d^{(k)}$ stabilizer state.
+  \item \emph{Exact ancilla complexity and modulo-$3$ arithmetic phase transition of $\CCZ_p$:} We prove an exponential abelian lower bound $r_{\mathrm{ab}}(C^{\ell-1}Z) = 2^\ell - 1 - \ell$ on qubits via Walsh--Hadamard parity, construct a universal $6$-qudit non-abelian level-$2$ stabilizer ($r_{\mathrm{nonab}}(\CCZ_p) = 3$) valid for \emph{every} prime $p$, and uncover a sharp arithmetic phase transition in abelian ancilla complexity: $r_{\mathrm{ab}}(\CCZ_p) = 3$ via a discrete Fourier transform over $\Fp$ when $p \equiv 1 \pmod 3$, whereas $r_{\mathrm{ab}}(\CCZ_p) \ge 4$ uniformly for every prime $p = 3$ or $p \equiv 2 \pmod 3$ (including $p = 2$).
+  \item \emph{Canonical TQD lower bound and 1D Else--Nayak boundary-anomaly saturation:} We prove that the canonical Type-I Dijkgraaf--Witten tetrahedron phase $\varphi_{\omega_I}(a,b,c) = \frac{a}{p}\lfloor(b+c)/p\rfloor$ sits at \emph{exact} Clifford level $p+1$ (contrasting sharply with Type-III cocycles at constant level~$3$), prove universal exponent-$p$ collapse, on-site phase stripping, and vanishing of Else--Nayak Type-I/II boundary anomalies for all $k \le p-1$, and construct a $1$D carry SPT symmetry saturating the obstruction at $k = p$ (with an exact $2$-gon ring cancellation dropping to level $p-1$ at $L=2$). We explicitly leave the bulk topological phase Conjecture~V.4 of Fechisin et al.~as \tagOpen{}.
+  \item \emph{Quantum geometry and magic invariance:} We prove that deformed on-site Radon manifolds satisfy an exact Fubini--Study covariance law with identically vanishing Berry curvature ($\Omega_{ab} \equiv 0$) and positive-semidefinite metric, while affine Clifford lifts preserve all Weyl--Heisenberg $2\alpha$-moments and Stabilizer R\'enyi Entropies $M_\alpha$ identically (yielding $M_2(|\CCZ_2\rangle) = \log_2(32/11)$).
+\end{enumerate}
+All $19$ headline theorems and their master conjunction ($20$ Palomar Comparator targets), together with $5$ non-vacuity witnesses and $8$ adversarial boundary refutations, are machine-checked from scratch in Lean~4.35.0 with zero Mathlib, zero \texttt{sorry}, zero \texttt{native\_decide}, and strictly standard axioms \texttt{[propext, Classical.choice, Quot.sound]}. Every algebraic, statevector, cohomological, geometric, and sampling claim is independently cross-verified across $10$ polyglot engines (Rust, Zig, ISO~C11, C++23, x86-64 NASM Assembly, Python exact \texttt{Fraction} oracle with $100\%$ mutation kill rate, Moonlab~WASM, QGTL, QRNG, and native Eshkol LLVM automatic differentiation).
+\end{abstract}
+
+\noindent\textbf{Keywords:} Clifford hierarchy, finite-field Radon transform, $X\mathcal{C}_d^{(k)}$ stabilizer codes, twisted quantum doubles, Else--Nayak SPT anomalies, quantum geometric tensor, Stabilizer R\'enyi Entropy, Lean~4 formal verification.
+
+\section{Introduction}\label{sec:intro}
+
+Stabilizer codes on prime-dimensional qudits form a central bridge between fault-tolerant quantum computation and gapped topological phases of matter~\cite{gottesman1999demonstrating,bravyi2005universal,campbell2012magic}. Yet Pauli stabilizer codes are constrained by two celebrated no-go theorems: the Eastin--Knill theorem forbids transversal universality within a single code~\cite{eastin2009restrictions}, and the Bravyi--K\"onig bound restricts topologically protected gates in $D$-dimensional Pauli stabilizer codes to level $D$ of the Clifford hierarchy~\cite{bravyi2013classification}. To transcend these barriers via code-switching through non-abelian topological phases~\cite{dijkgraaf1990topological,hu2013twisted}, recent work has generalized Pauli stabilizers to non-commuting XS codes~\cite{ni2015noncommuting}, XP codes~\cite{webster2022xp}, and most recently the prime-qudit \emph{Clifford-hierarchy stabilizer} ($\XCdk{k}$) formalism of Fechisin, Cooney, Raja, Albert, Williamson, Kawagoe, and Musser~\cite{fechisin2026clifford}.
+
+An $\XCdk{k}$ stabilizer group is a subgroup $H \subseteq G^{(k),n} = \langle X(\mathbf{v}), \Cdk{k}{n}\rangle$ acting on $n$ prime-$p$ qudits, combining Pauli-$X$ shift strings $X(\mathbf{v})$ with diagonal operators $D[f] = \sum_{\mathbf{x}\in\Fp^n} e^{2\pi i f(\mathbf{x})} |\mathbf{x}\rangle\langle\mathbf{x}|$ drawn from level $k$ of the diagonal Clifford hierarchy $\Cdk{k}{n}$~\cite{cui2017diagonal,zeng2008semiclifford}. Fechisin et al.~\cite{fechisin2026clifford} classified unique $\XCdk{k}$ stabilizer states as uniform superpositions over affine subspaces with level-$(k+1)$ diagonal phases, proved that Type-III twisted quantum doubles $\mathcal{D}^\omega(\Zp^n)$ admit level-$2$ realizations, and posed three sharp open problems:
+\begin{itemize}
+  \item \textbf{Conjecture~B.5 (On-Site Universality, Eqs.~118--119 of~\cite{fechisin2026clifford}):} Can \emph{every} multi-qudit $\XCdk{k}$ stabilizer state be lifted, via linear ancillas, to a state uniquely stabilized by \emph{strictly on-site} level-$k$ operators? Equivalently, does every diagonal phase $\varphi \in \Cdk{L}{\ell}$ decompose as a sum of single-qudit level-$L$ phases evaluated on linear functionals of $\mathbf{x} \in \Fp^\ell$?
+  \item \textbf{Ancilla Complexity and Abelian vs.\ Non-Abelian Separation:} What is the minimum ancilla overhead required to realize canonical non-Clifford gates such as $\CCZ_p$ with abelian versus non-abelian on-site stabilizers, and how does this overhead depend on the prime qudit dimension $p$?
+  \item \textbf{Cohomological Level Obstruction (Conjecture~I.2 / Conjecture~V.4 of~\cite{fechisin2026clifford}):} Why do Type-I and Type-II $3$-cocycles in $H^3(\Zp^n, U(1))$ resist low-level Clifford-hierarchy realization, requiring level $k = p$ in contrast to non-abelian Type-III cocycles at level $k = 2$?
+\end{itemize}
+
+\subsection{Summary of Contributions and Explicit Verification Boundaries}
+
+We solve the first two problems completely, prove the canonical wavefunction and $1$D Else--Nayak boundary-anomaly pillars of the third problem, and establish the exact information geometry and magic-invariance laws of the resulting Radon encodings. Following strict epistemic hygiene, every claim in this work carries an explicit verification badge:
+\begin{description}
+  \item[\tagLean{}] Machine-checked in Lean~4.35.0~\cite{demoura2021lean4} from first principles (zero Mathlib, zero \texttt{sorry}, zero \texttt{native\_decide}, strictly standard axioms \texttt{[propext, Classical.choice, Quot.sound]}), packaged for independent six-kernel verification via the Palomar Comparator.
+  \item[\tagComp{}] Independently verified via exact arbitrary-precision / integer arithmetic across multiple compiled languages (Rust, Zig, C++23, x86-64 NASM Assembly, Python \texttt{Fraction} oracle with $100\%$ mutation kill rate).
+  \item[\tagNum{}] Verified by floating-point statevector simulation, differential geometry, automatic differentiation, or seeded Born-rule sampling (ISO~C11, Moonlab~WASM, QGTL, QRNG, native Eshkol LLVM AD).
+  \item[\tagOpen{}] Open mathematical problem explicitly outside the scope of the proved theorems.
+\end{description}
+
+Crucially, we draw a bright, honest boundary around Conjecture~V.4 (Conjecture~I.2) of~\cite{fechisin2026clifford}: our Theorems~\ref{thm:tqd} and~\ref{thm:spt-vanish}--\ref{thm:spt-sat} prove the \emph{exact level $p+1$} of the canonical Type-I TQD tetrahedron phase and the \emph{complete vanishing of $1$D Else--Nayak Type-I/II boundary anomalies for $k \le p-1$} together with sharp saturation at $k = p$, establishing rigorous algebraic and $1$D boundary obstructions. However, proving that \emph{no} alternative $2$D lattice Hamiltonian in the same bulk topological phase as $\mathcal{D}^{\omega_I}(\Zp)$ can admit an $\XCdk{k}$ ground state for $k < p$ under arbitrary finite-depth local unitaries remains \tagOpen{}.
+
+\section{Exact Algebraic Framework}\label{sec:framework}
+
+Throughout this paper, let $p \ge 2$ be a prime integer and let $\Fp = \Zp = \{0, 1, \dots, p-1\}$ with addition and multiplication modulo~$p$. To enable exact, floating-point-free reasoning in both Lean~4 and our native engines, we model phases in $\QZ$ via rational fractions $q = a/b$ ($a \in \mathbb{Z}$, $b \in \mathbb{Z}_{>0}$) subject to congruence modulo~$1$:
+\begin{equation}
+  q_1 \equiv q_2 \pmod 1 \iff \exists z \in \mathbb{Z},\quad a_1 b_2 - a_2 b_1 = z\, b_1 b_2.
+\end{equation}
+For any phase function $f : \Fp^\ell \to \QZ$ and shift vector $\mathbf{v} \in \Fp^\ell$, the discrete forward difference operator is
+\begin{equation}
+  (\Delta_{\mathbf{v}} f)(\mathbf{x}) := f(\mathbf{x} + \mathbf{v}) - f(\mathbf{x}) \pmod 1.
+\end{equation}
+\begin{definition}[Diagonal Clifford Hierarchy]\label{def:diag-clifford}
+Let $\Cdk{k}{\ell}$ be defined recursively on $k \in \mathbb{N}$:
+\begin{align}
+  f \in \Cdk{0}{\ell} &\iff \forall \mathbf{x}, \mathbf{y} \in \Fp^\ell,\ f(\mathbf{x}) \equiv f(\mathbf{y}) \pmod 1, \\
+  f \in \Cdk{k+1}{\ell} &\iff \forall \mathbf{v} \in \Fp^\ell,\ \Delta_{\mathbf{v}} f \in \Cdk{k}{\ell}.
+\end{align}
+\end{definition}
+This recursive difference characterization coincides identically with the Cui--Gottesman--Krishna (CGK) polynomial characterization $D_m[f] \in \Cdk{k}{\ell}$ where $k = (m-1)(p-1) + \deg(f)$~\cite{cui2017diagonal,fechisin2026clifford}, because $\Delta_{\mathbf{v}}$ commutes with Pauli-$X$ conjugation: $X(\mathbf{v})^\dagger D[f] X(\mathbf{v}) D[f]^\dagger = D[\Delta_{\mathbf{v}} f]$.
+
+To formalize quantum states and stabilizer operators without introducing floating-point reals or external analysis libraries into the Lean kernel, we define an abstract \emph{phase ring} $(K, 0, 1, +, \cdot, \chi)$ consisting of a commutative multiplicative monoid with zero and a character homomorphism $\chi : \QZ \to K$ satisfying $\chi(0) = 1$, $\chi(q_1 + q_2) = \chi(q_1)\chi(q_2)$, $\chi$-congruence modulo~$1$, and the eigenvalue-annihilation axiom: if $q \not\equiv 0 \pmod 1$ and $\chi(q)\cdot x = x$, then $x = 0$. In \texttt{CliffordRadon/NonVacuity.lean} we construct an explicit faithful instance \texttt{faithfulPhaseRing} (via quotienting $\{0\} \sqcup \QZ$ by $\equiv \pmod 1$) satisfying $1 \neq 0$, proving non-vacuity of all state-level theorems. An \emph{on-site level-$k$ stabilizer operator} on $n$ qudits is a pair $g = (\mathbf{v}, \{f_i\}_{i=1}^n)$ with each $f_i \in \Cdk{k}{1}$, acting on wavefunctions $\psi : \Fp^n \to K$ by
+\begin{equation}
+  (g\psi)(\mathbf{y}) = \chi\!\left(\sum_{i=1}^n f_i\big((\mathbf{y} - \mathbf{v})_i\big)\right) \psi(\mathbf{y} - \mathbf{v}).
+\end{equation}
+
+\section{Pillar 1: \texorpdfstring{$p$}{p}-Adic Orbit-Sum Drop, Hyperplane Radon Drop, and CGK Lift}\label{sec:pillar1}
+
+Our resolution of Conjecture~B.5 rests on four interlocking arithmetic theorems governing how discrete differences interact with $p$-fold orbits and projective hyperplanes over $\Fp^\ell$.
+
+\begin{definition}[Orbit Sum and Hyperplane Radon Transform]
+For $f : \Fp^\ell \to \QZ$, a shift $\mathbf{v} \in \Fp^\ell$, and a nonzero covector $\mathbf{w} \in \Fp^\ell \setminus \{\mathbf{0}\}$, define the $p$-fold orbit sum and finite-field hyperplane Radon transform:
+\begin{equation}
+  (\mathcal{O}_{\mathbf{v}} f)(\mathbf{x}) := \sum_{r=0}^{p-1} f(\mathbf{x} + r\mathbf{v}), \qquad
+  (\mathcal{R}_{\mathbf{w}} f)(u) := \sum_{\substack{\mathbf{y} \in \Fp^\ell \\ \mathbf{w}\cdot\mathbf{y} \equiv u \pmod p}} f(\mathbf{y}) \quad (u \in \Fp).
+\end{equation}
+\end{definition}
+
+\begin{theorem}[Level-Drop Laws and Constructive CGK Lift \tagLean{} \tagComp{}]\label{thm:pillar1}
+Let $p$ be prime and $\ell \ge 1$.
+\begin{enumerate}
+  \item[\textup{(1a)}] \textbf{$p$-Scaling Level Drop} (\id{p_mul_level_drop}): If $K \ge p - 1$ and $f \in \Cdk{K}{\ell}$, then $p\cdot f \in \Cdk{K - (p-1)}{\ell}$.
+  \item[\textup{(1b)}] \textbf{Orbit-Sum Level Drop} (\id{orbit_sum_level_drop}): If $K \ge p - 1$ and $f \in \Cdk{K}{\ell}$, then for every $\mathbf{v} \in \Fp^\ell$, $\mathcal{O}_{\mathbf{v}} f \in \Cdk{K - (p-1)}{\ell}$.
+  \item[\textup{(1c)}] \textbf{Hyperplane Radon Level Drop} (\id{hyperplane_radon_level_drop}): If $K \ge (p-1)(\ell-1)$ and $f \in \Cdk{K}{\ell}$, then for every $\mathbf{w} \in \Fp^\ell \setminus \{\mathbf{0}\}$, the single-qudit Radon projection satisfies $\mathcal{R}_{\mathbf{w}} f \in \Cdk{K - (p-1)(\ell-1)}{1}$.
+  \item[\textup{(1d)}] \textbf{Constructive CGK Lift} (\id{cgk_lift_exists}): For every $L \ge 0$ and $\varphi \in \Cdk{L}{\ell}$, there exists $\tilde{\varphi} : \Fp^\ell \to \QZ$ satisfying
+  \begin{equation}\label{eq:cgk-lift}
+    \tilde{\varphi} \in \Cdk{L + (p-1)(\ell-1)}{\ell} \quad \text{and} \quad p^{\ell-1}\tilde{\varphi}(\mathbf{x}) \equiv \varphi(\mathbf{x}) - \varphi(\mathbf{0}) \pmod 1 \quad \forall \mathbf{x} \in \Fp^\ell.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof Sketch]
+For (1a), the binomial identity $T_{\mathbf{v}}^p - I = (T_{\mathbf{v}} - I + I)^p - I = \sum_{j=1}^p \binom{p}{j} \Delta_{\mathbf{v}}^j$ vanishes because $p\mathbf{v} = \mathbf{0}$ in $\Fp^\ell$. Rearranging gives $p\,\Delta_{\mathbf{v}} f = -\sum_{j=2}^{p-1}\binom{p}{j}\Delta_{\mathbf{v}}^j f - \Delta_{\mathbf{v}}^p f$. Since $p \mid \binom{p}{j}$ for $1 \le j \le p-1$, strong induction on $K$ forces each term to have level at most $K - p$, so $p f$ drops by $p-1$. For (1b), applying the binomial shift identity $\sum_{r=0}^{p-1} T_{\mathbf{v}}^r = \sum_{j=0}^{p-1} \binom{p}{j+1}\Delta_{\mathbf{v}}^j$ yields $\mathcal{O}_{\mathbf{v}} f = p f + \sum_{j=1}^{p-2} \binom{p}{j+1}\Delta_{\mathbf{v}}^j f + \Delta_{\mathbf{v}}^{p-1} f$; every term has level $\le K - (p-1)$ by (1a) and Definition~\ref{def:diag-clifford}. For (1c), if $w_{j_0} \neq 0$, the hyperplane $\ker(\mathbf{w}) \subset \Fp^\ell$ is spanned by $\ell - 1$ linearly independent vectors $\mathbf{u}_1,\dots,\mathbf{u}_{\ell-1}$, so $\mathcal{R}_{\mathbf{w}} f$ is obtained by iterating $\mathcal{O}_{\mathbf{u}_m}$ exactly $\ell - 1$ times and restricting to the $j_0$-th coordinate line; each iteration drops the level by $p-1$ via (1b), giving total drop $(p-1)(\ell-1)$. Finally, for (1d), the multivariate Newton forward-difference interpolation
+\begin{equation}
+  \varphi(\mathbf{x}) - \varphi(\mathbf{0}) \equiv \sum_{\mathbf{a} \in \Fp^\ell \setminus \{\mathbf{0}\}} \left(\prod_{j=1}^\ell \binom{x_j}{a_j}\right) (\Delta^{\mathbf{a}}\varphi)(\mathbf{0}) \pmod 1
+\end{equation}
+lifts directly in $\QZ$ by dividing each coefficient $(\Delta^{\mathbf{a}}\varphi)(\mathbf{0})$ by $p^{\ell-1}$. Because every divided basis function $\mathbf{x} \mapsto \frac{1}{p^{\ell-1}} c \prod_j \binom{x_j}{a_j}$ increases in Clifford level by at most $(p-1)(\ell-1)$ (proven by induction on $\ell$ via the hockey-stick identity and (1a)), the resulting $\tilde{\varphi}$ satisfies~\eqref{eq:cgk-lift}. Full formal proofs appear in \texttt{OrbitDrop.lean} and \texttt{NewtonLift.lean}.
+\end{proof}
+
+\section{Pillar 2: Universal Resolution of Conjecture B.5 (Eqs. 118--119)}\label{sec:pillar2}
+
+Let $\PP^{\ell-1}(\Fp)$ denote the canonical projective directions in $\Fp^\ell \setminus \{\mathbf{0}\}$ whose first nonzero coordinate equals~$1$; its cardinality is $|\PP^{\ell-1}(\Fp)| = (p^\ell - 1)/(p - 1)$.
+
+\begin{theorem}[Finite-Field Projective Radon Inversion \tagLean{} \tagComp{}]\label{thm:radon-inv}
+For every prime $p$, $\ell \ge 1$, function $\tilde{\varphi} : \Fp^\ell \to \QZ$, and point $\mathbf{x} \in \Fp^\ell$,
+\begin{equation}\label{eq:radon-inv}
+  \sum_{\mathbf{w} \in \PP^{\ell-1}(\Fp)} (\mathcal{R}_{\mathbf{w}}\tilde{\varphi})(\mathbf{w}\cdot\mathbf{x})
+  \equiv p^{\ell-1}\,\tilde{\varphi}(\mathbf{x}) + \frac{p^{\ell-1}-1}{p-1}\sum_{\mathbf{y}\in\Fp^\ell}\tilde{\varphi}(\mathbf{y}) \pmod 1.
+\end{equation}
+\end{theorem}
+
+\begin{proof}[Proof Sketch]
+Interchanging the double sum over $\mathbf{w} \in \PP^{\ell-1}(\Fp)$ and $\mathbf{y} \in \Fp^\ell$ counts, for each $\mathbf{y}$, the number of projective lines $\mathbf{w}$ orthogonal to $\mathbf{y} - \mathbf{x}$. For $\mathbf{y} = \mathbf{x}$, all $(p^\ell - 1)/(p - 1)$ directions satisfy $\mathbf{w}\cdot\mathbf{0} = 0$. For $\mathbf{y} \neq \mathbf{x}$, orthogonality imposes one non-degenerate linear constraint, leaving $(p^{\ell-1} - 1)/(p - 1)$ projective directions. Separating the diagonal excess $\frac{p^\ell - 1}{p-1} - \frac{p^{\ell-1}-1}{p-1} = p^{\ell-1}$ yields~\eqref{eq:radon-inv}. Formally verified in \texttt{RadonUniversality.lean} (\texttt{radon\_inversion\_identity}).
+\end{proof}
+
+Combining Theorem~\ref{thm:pillar1}(1c, 1d) with Theorem~\ref{thm:radon-inv} yields an unconditional, constructive resolution of Conjecture~B.5 of Fechisin et al.~\cite{fechisin2026clifford} with \emph{zero affine shifts}.
+
+\begin{theorem}[Resolution of Conjecture B.5, Eqs.~118--119 \tagLean{} \tagComp{}]\label{thm:conj-b5}
+Let $p$ be prime, $\ell \ge 1$, and set $r := |\PP^{\ell-1}(\Fp)| - \ell = \frac{p^\ell - 1}{p - 1} - \ell$.
+\begin{enumerate}
+  \item[\textup{(2b)}] \textbf{Universal Phase Decomposition (Eq.~119)} (\id{conjecture_B5_eq119}): For every $L \ge 0$ and every $\varphi \in \Cdk{L}{\ell}$, there exist $r$ explicit non-standard projective directions $\mathbf{N}_1,\dots,\mathbf{N}_r \in \PP^{\ell-1}(\Fp)$ and single-qudit phase functions $f^{\mathrm{std}}_1,\dots,f^{\mathrm{std}}_\ell, f^{\mathrm{anc}}_1,\dots,f^{\mathrm{anc}}_r \in \Cdk{L}{1}$ such that
+  \begin{equation}\label{eq:eq119}
+    \varphi(\mathbf{x}) \equiv \sum_{i=1}^\ell f^{\mathrm{std}}_i(x_i) + \sum_{b=1}^r f^{\mathrm{anc}}_b(\mathbf{N}_b \cdot \mathbf{x}) \pmod 1 \qquad \forall \mathbf{x} \in \Fp^\ell.
+  \end{equation}
+  \item[\textup{(2c)}] \textbf{Universal Abelian On-Site Stabilizer Lift (Eq.~118)} (\id{conjecture_B5_eq118_abelian}): For every $k \ge 1$, every $\varphi \in \Cdk{k+1}{\ell}$, every affine constraint $(M, \mathbf{c}) \in \Fp^{n_1 \times \ell} \times \Fp^{n_1}$, and $n := \ell + n_1 + r$, there exist $n$ \emph{pairwise commuting} on-site level-$k$ stabilizer generators $G_1,\dots,G_n$ uniquely stabilizing the lifted state
+  \begin{equation}\label{eq:eq118}
+    |\psi_{\mathrm{lift}}\rangle \propto \sum_{\mathbf{x} \in \Fp^\ell} e^{2\pi i \varphi(\mathbf{x})} |\mathbf{x},\, M\mathbf{x} + \mathbf{c},\, N\mathbf{x}\rangle
+  \end{equation}
+  over every phase ring $(K, R)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof Sketch]
+Apply Theorem~\ref{thm:pillar1}(1d) to lift $\varphi \in \Cdk{L}{\ell}$ to $\tilde{\varphi} \in \Cdk{L+(p-1)(\ell-1)}{\ell}$. By Theorem~\ref{thm:pillar1}(1c), every Radon projection $g_{\mathbf{w}} := \mathcal{R}_{\mathbf{w}}\tilde{\varphi}$ drops back down by $(p-1)(\ell-1)$ into $\Cdk{L}{1}$. Absorbing the constant offset $c_{\mathrm{corr}} := \varphi(\mathbf{0}) - \frac{p^{\ell-1}-1}{p-1}\sum_{\mathbf{y}} \tilde{\varphi}(\mathbf{y})$ into $g_{\mathbf{e}_1}$ preserves level $L$ and satisfies~\eqref{eq:eq119} by Theorem~\ref{thm:radon-inv}. For (2c), define the on-site level-$(k+1)$ diagonal unitary $U_{\mathrm{rad}} = \bigotimes_{i=1}^\ell D[f^{\mathrm{std}}_i] \otimes I_{n_1} \otimes \bigotimes_{b=1}^r D[f^{\mathrm{anc}}_b]$ on $n$ qudits, and conjugate the commuting Pauli stabilizer generators of the linear code $\{(\mathbf{x}, M\mathbf{x}+\mathbf{c}, N\mathbf{x})\}$ by $U_{\mathrm{rad}}$. Conjugation preserves commutativity, uniqueness, and on-site structure while dropping the diagonal phases from level $k+1$ to level $k$ via discrete differences.
+\end{proof}
+
+\section{Pillar 3: Exact Ancilla Complexity and Modulo-3 Arithmetic Phase Transition}\label{sec:pillar3}
+
+Theorem~\ref{thm:conj-b5} guarantees that at most $r \le \frac{p^\ell - 1}{p - 1} - \ell$ ancillas suffice for an abelian on-site realization of any level-$(k+1)$ phase. Is this bound tight, and can \emph{non-abelian} on-site stabilizers beat abelian ones? We uncover two striking phenomena: an exponential abelian lower bound on qubits, and a sharp number-theoretic \emph{modulo-$3$ phase transition} for the canonical three-qudit $\CCZ_p$ gate $\varphi_{\CCZ}(\mathbf{x}) = x_0 x_1 x_2 / p \pmod 1$.
+
+\begin{theorem}[Ancilla Complexity and Modulo-3 Phase Transition \tagLean{} \tagComp{}]\label{thm:pillar3}
+\mbox{}
+\begin{enumerate}
+  \item[\textup{(3a)}] \textbf{Qubit Walsh--Hadamard Parity Lower Bound} (\id{qubit_ccz_wh_parity}): For every $\ell \ge 2$, any decomposition of $C^{\ell-1}Z$ ($\varphi(\mathbf{x}) = \frac{1}{2}\prod_{j=1}^\ell x_j$) into single-qubit level-$\ell$ gates over $\PP^{\ell-1}(\mathbb{F}_2)$ requires \emph{every} projective direction $\mathbf{u} \in \PP^{\ell-1}(\mathbb{F}_2)$ to carry a non-trivial gate satisfying $2^{\ell-1}(f_{\mathbf{u}}(1) - f_{\mathbf{u}}(0)) \equiv \frac{1}{2} \pmod 1$. Hence $r_{\mathrm{ab}}(C^{\ell-1}Z) = 2^\ell - 1 - \ell$ is exact.
+  \item[\textup{(3b)}] \textbf{Universal $6$-Qudit Non-Abelian $\CCZ_p$ Stabilizer} (\id{nonabelian_ccz_6qudit}): For \emph{every} prime $p \ge 2$, $|\CCZ_p\rangle$ admits a unique $6$-qudit ($r_{\mathrm{nonab}} = 3$ ancillas) on-site level-$2$ stabilizer code generated by six explicit operators $\{g_0, g_1, g_2, P_0, P_1, P_2\}$ on the parity subspace $y_3 = y_1 + y_2$, $y_4 = y_0 + y_2$, $y_5 = y_0 + y_1 \pmod p$, where $g_0$ and $g_1$ genuinely fail to commute on the full Hilbert space ($g_0 g_1 \neq g_1 g_0$ whenever $1 \neq 0$ in $K$).
+  \item[\textup{(3c)}] \textbf{Positive Branch ($p \equiv 1 \pmod 3 \implies r_{\mathrm{ab}}(\CCZ_p) = 3$)} (\id{ccz_mod3_dft_collapse}): Whenever $p$ is prime with $p \equiv 1 \pmod 3$, there exists a primitive cube root of unity $\omega \in \Fp^\times$ ($\omega^2 + \omega + 1 \equiv 0 \pmod p$), and the $\mathrm{DFT}_3$ identity
+  \begin{equation}\label{eq:dft3}
+    (x+y+z)^3 + (x+\omega y+\omega^2 z)^3 + (x+\omega^2 y+\omega z)^3 - 3(x^3+y^3+z^3) \equiv 18\, x y z \pmod p
+  \end{equation}
+  yields an explicit \emph{abelian} $3$-ancilla level-$3$ decomposition of $\CCZ_p$, matching $r_{\mathrm{nonab}} = 3$.
+  \item[\textup{(3d)}] \textbf{Negative Branch ($p = 3$ or $p \equiv 2 \pmod 3 \implies r_{\mathrm{ab}}(\CCZ_p) \ge 4$)} (\id{ccz_mod3_obstruction}): For \emph{every} prime $p$ with $p = 3$ or $p \equiv 2 \pmod 3$ (including $p = 2$), \emph{no} $3$-ancilla decomposition of $\CCZ_p$ into single-qudit level-$3$ gates exists. Consequently, for $p \in \{2, 3\}$ and all $p \equiv 2 \pmod 3$, non-abelian stabilizers achieve a strict ancilla separation $r_{\mathrm{nonab}}(\CCZ_p) = 3 < 4 \le r_{\mathrm{ab}}(\CCZ_p)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[$4$-Ancilla Polarization Upper Bound for $p \ge 5$ \tagComp{}]
+For every prime $p \ge 5$, the polarization identity $(x+y+z)^3 + (x-y-z)^3 - (x+y-z)^3 - (x-y+z)^3 = 24\,xyz$ (with $24$ invertible in $\Fp$) achieves $r_{\mathrm{ab}}(\CCZ_p) \le 4$ using zero standard-site gates; combined with Theorem~\ref{thm:pillar3}(3d), this determines the \emph{exact} value $r_{\mathrm{ab}}(\CCZ_p) = 4$ for every prime $p \equiv 2 \pmod 3$ with $p \ge 5$ (as well as $p = 2$ by (3a)), verified exhaustively in our Rust, Zig, and Python engines for all primes $p \le 43$ (Figure~\ref{fig:mod3}).
+\end{remark}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_mod3_transition.pdf}
+  \caption{\textbf{Theorem~\ref{thm:pillar3}: Arithmetic ancilla phase transition and exponential binary lower bound.} (a)~Exact minimum abelian ancilla count $r_{\mathrm{ab}}(\CCZ_p)$ versus non-abelian $r_{\mathrm{nonab}}(\CCZ_p) = 3$ across all primes $p \le 43$: abelian overhead collapses to $3$ via $\mathrm{DFT}_3$ iff $p \equiv 1 \pmod 3$, and jumps to $4$ for $p=3$ and all $p \equiv 2 \pmod 3$. (b)~x86-64 NASM Assembly verification of Theorem~\ref{thm:pillar3}(3a) showing all $2^\ell - 1$ projective directions carry odd Walsh--Hadamard parity up to $\ell = 16$ ($65{,}536$ states).}
+  \label{fig:mod3}
+\end{figure}
+
+\begin{proof}[Proof Sketch of (3d)]
+Every single-qudit level-$3$ gate $f \in \Cdk{3}{1}$ satisfies a universal trilinear mixed-difference law (\id{single_site_level3_trilinear}): its mixed third difference $\Delta_a \Delta_b \Delta_c f(0)$ scales as $\lambda a b c / p \pmod 1$ for an integer weight $\lambda$ (for $p=2$, the same mod-$2$ cubic constraint follows from $2\Delta_1^3 f \equiv 0 \pmod 1$). Equating all seven mixed degree-$3$ monomials ($x^2 y, x y^2, x^2 z, x z^2, y^2 z, y z^2, x y z$) of a $3$-ancilla expansion forces three directions normalized to $(1, u_m, v_m)$ ($m \in \{0,1,2\}$) with pairwise distinct $u_m$ and pairwise distinct $v_m$ satisfying a $7$-equation cubic annihilator system over $\Fp$. Eliminating the weights $\mu_m$ via $2\times 2$ Vandermonde determinants forces $u_0^3 \equiv u_1^3 \equiv u_2^3 \pmod p$. When $p = 3$ or $p \equiv 2 \pmod 3$, the cubing map $u \mapsto u^3$ is \emph{injective} on $\Fp$ (by Frobenius for $p=3$, and for $p - 1 = 3q + 1$ by Fermat's Little Theorem: if $t^3 \equiv 1 \pmod p$ then $1 \equiv t^{p-1} = (t^3)^q t \equiv t \pmod p$), forcing $u_0 \equiv u_1 \pmod p$, a contradiction.
+\end{proof}
+
+\section{Pillars 4 \& 5: Canonical TQD Level \texorpdfstring{$p+1$}{p+1} and 1D Else--Nayak Saturation}\label{sec:pillar45}
+
+We now turn to the cohomological hierarchy of twisted quantum doubles $\mathcal{D}^\omega(\Zp^n)$~\cite{dijkgraaf1990topological,hu2013twisted,wang2015topological}. Every $3$-cocycle $\omega \in H^3(\Zp^n, U(1))$ factors into Type-I ($\omega_I(a,b,c) = \frac{a_i}{p}\lfloor(b_i+c_i)/p\rfloor$), Type-II ($\omega_{II}(a,b,c) = \frac{a_i}{p}\lfloor(b_j+c_j)/p\rfloor$, $i \neq j$), and Type-III ($\omega_{III}(a,b,c) = \frac{a_i b_j c_k}{p}$) generators. Whereas Fechisin et al.~\cite{fechisin2026clifford} proved that Type-III TQDs admit level-$2$ stabilizers (matching $\mathrm{level}(\varphi_{\omega_{III}}) = 3$), Type-I and Type-II cocycles contain the discontinuous $\Zp$ integer carry $\lfloor(b+c)/p\rfloor$.
+
+\begin{theorem}[Canonical Type-I TQD Exact Level $p+1$ \tagLean{} \tagComp{}]\label{thm:tqd}
+For every prime $p \ge 2$, the canonical Type-I tetrahedron phase $\varphi_{\omega_I}(a,b,c) = \frac{a}{p}\lfloor(b+c)/p\rfloor$ lies at \emph{exact} diagonal Clifford level $p+1$:
+\begin{equation}
+  \varphi_{\omega_I} \in \Cdk{p+1}{3} \setminus \Cdk{p}{3} \qquad (\text{\texttt{tqd\_canonical\_exact\_level}}).
+\end{equation}
+Consequently, by Theorem~IV.8 of~\cite{fechisin2026clifford}, any $\XCdk{k}$ stabilizer code realizing the canonical Type-I wavefunction requires stabilizer level at least $k \ge p$.
+\end{theorem}
+
+\begin{proof}[Proof Sketch]
+Write $\varphi_{\omega_I}(a,b,c) = \frac{a}{p}\mathbf{1}_{b+c \ge p}$. Its single difference along $e_0$ is $\Delta_{e_0}\varphi_{\omega_I}(a,b,c) = \frac{1}{p}\mathbf{1}_{b+c \ge p}$, which is independent of $a$; hence any second $e_0$-difference vanishes identically. On the $2$-variable carry indicator $\tau(b,c) = \frac{1}{p}\mathbf{1}_{b+c \ge p}$, the single $e_1$-difference is $\Delta_{e_1}\tau(b,c) = \frac{1}{p}\delta_{b+c, p-1} - \frac{1}{p}\delta_{b, p-1}\mathbf{1}_{c \ge 1}$. Iterating $p-1$ differences in $b$ yields an exact degree-$1$ function in $c$ whose $e_2$-difference is the nonzero constant $-\frac{1}{p} \not\equiv 0 \pmod 1$. This simultaneously establishes the upper bound $\varphi_{\omega_I} \in \Cdk{p+1}{3}$ (since all $(p+1)$-fold differences are constant) and exhibits the explicit non-constant $p$-fold difference $\Delta_{e_0}\Delta_{e_1}^{p-1}\varphi_{\omega_I}(0,0,1) - \Delta_{e_0}\Delta_{e_1}^{p-1}\varphi_{\omega_I}(0,0,0) \equiv -\frac{1}{p} \not\equiv 0 \pmod 1$, proving $\varphi_{\omega_I} \notin \Cdk{p}{3}$.
+\end{proof}
+
+Deepening the cohomological obstruction, we establish a sharp algebraic phase transition in the $1$D symmetry-protected topological (SPT) boundary theory of Else and Nayak~\cite{else2014classifying,chen2013symmetry}.
+
+\begin{theorem}[Exponent-$p$ Collapse, Phase Stripping, and Else--Nayak Vanishing \tagLean{} \tagComp{}]\label{thm:spt-vanish}
+Let $p$ be prime and $1 \le k \le p - 1$.
+\begin{enumerate}
+  \item[\textup{(5a)}] \textbf{Universal Exponent-$p$ Collapse} (\id{exponent_p_collapse}): For any operator $U = \chi(\alpha) X(\mathbf{v}) D[f]$ with $f \in \Cdk{k}{N}$, its $p$-th power acts as the scalar $\chi\big(p\alpha + \mathcal{O}_{\mathbf{v}} f(\mathbf{0})\big)\cdot I$. In particular, if $U$ has any nonzero $+1$ eigenstate, then $U^p = I$ identically on the full Hilbert space.
+  \item[\textup{(5b)}] \textbf{On-Site Phase Stripping} (\id{onsite_phase_stripping}): Every phase $\varphi \in \Cdk{k+1}{\ell}$ differs from an on-site linear phase $c_0 + \sum_{i=1}^\ell c_i x_i$ (with $p^2 c_i \equiv 0 \pmod 1$) by a $p$-torsion phase ($p(\varphi - \text{linear}) \equiv 0 \pmod 1$).
+  \item[\textup{(5c)}] \textbf{Else--Nayak Type-I \& Type-II Anomaly Vanishing} (\id{else_nayak_typeI_typeII_vanishing}): For any $g = X(\mathbf{v}_g)D[f_g]$ and $h = X(\mathbf{v}_h)D[f_h]$ with $f_g, f_h \in \Cdk{k}{N}$, the orbit sum $\mathcal{O}_{\mathbf{v}_g} f_g$ is spatially constant (forcing the Type-I $3$-cocycle $\omega_I$ to vanish on restricted open-boundary operators), and the commutator phase $\gamma = \Delta_{\mathbf{v}_h} f_g - \Delta_{\mathbf{v}_g} f_h$ drops to level $k-1$ with identically vanishing orbit sums whenever $\gamma(\mathbf{0}) \equiv 0 \pmod 1$ (forcing the Type-II $3$-cocycle $\omega_{II}$ to vanish).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Sharp $k = p$ Carry SPT Saturation \tagLean{} \tagComp{}]\label{thm:spt-sat}
+For every prime $p \ge 2$ and chain length $L \ge 2$, define the nearest-neighbor carry edge phase $\theta(x, y) := \frac{1}{p}\mathbf{1}_{x > y}$, open-segment phase $\Phi_{\mathrm{seg}}(\mathbf{x}) = \sum_{i=0}^{L-2}\theta(x_i, x_{i+1})$, and closed-ring phase $\Phi_{\mathrm{ring}}(\mathbf{x}) = \Phi_{\mathrm{seg}}(\mathbf{x}) + \theta(x_{L-1}, x_0)$. Then (\id{else_nayak_k_eq_p_saturation}):
+\begin{enumerate}
+  \item Both $\Phi_{\mathrm{seg}}$ and $\Phi_{\mathrm{ring}}$ lie in $\Cdk{p}{L}$;
+  \item On a closed ring, the global all-ones shift orbit sum vanishes identically: $\mathcal{O}_{\mathbf{1}}\Phi_{\mathrm{ring}}(\mathbf{x}) \equiv 0 \pmod 1$ (defining a genuine $\Zp$ global symmetry on the closed chain);
+  \item On an open segment, the orbit sum localizes strictly to the two boundaries with non-trivial projective boundary charge:
+  \begin{equation}
+    (\mathcal{O}_{\mathbf{1}}\Phi_{\mathrm{seg}})(\mathbf{x}) \equiv \frac{x_{L-1} - x_0}{p} \pmod 1,
+  \end{equation}
+  whose left-boundary charge $-x_0/p$ fails to be invariant under $x_0 \mapsto x_0 + 1 \pmod p$, witnessing a non-trivial Else--Nayak $H^3(\Zp, U(1))$ boundary anomaly right at the threshold $k = p$.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[2-Gon Cancellation at $L = 2$ \tagComp{}]\label{rem:2gon}
+Independent exhaustive verification in our Rust, C++23, and Python engines revealed an instructive finite-size subtlety: while $\mathrm{level}(\Phi_{\mathrm{seg}}) = p$ for all $L \ge 2$ and $\mathrm{level}(\Phi_{\mathrm{ring}}) = p$ for every simple cycle $L \ge 3$, on the degenerate $2$-gon ($L = 2$) the reciprocal edges $(0,1)$ and $(1,0)$ combine into $\theta(x_0, x_1) + \theta(x_1, x_0) = \frac{1}{p}\mathbf{1}_{x_0 \neq x_1} \equiv \frac{1}{p}(x_0 - x_1)^{p-1} \pmod 1$, whose exact Clifford level drops to $p - 1$ (still consistent with $\Phi_{\mathrm{ring}} \in \Cdk{p}{2}$ in Theorem~\ref{thm:spt-sat}, Figure~\ref{fig:tqd}b).
+\end{remark}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_tqd_clifford_scaling.pdf}
+  \caption{\textbf{Theorems~\ref{thm:tqd} and~\ref{thm:spt-sat}: Cohomological Clifford-level separation and 1D carry SPT saturation.} (a)~Exact diagonal Clifford levels verified by Lean~4, Rust, Zig, C++23, and Python: Type-I and Type-II $3$-cocycle tetrahedron phases grow linearly as $p+1$, while non-abelian Type-III phases remain fixed at level~$3$. (b)~1D Else--Nayak carry SPT exact level saturates at $k = p$ on open segments ($L \ge 2$) and simple cycles ($L \ge 3$), exhibiting exact $2$-gon cancellation to level $p-1$ at $L = 2$ (Remark~\ref{rem:2gon}).}
+  \label{fig:tqd}
+\end{figure}
+
+\begin{conjecture}[Bulk Topological Phase Lower Bound, Conjecture~I.2 / V.4 of~\cite{fechisin2026clifford} \tagOpen{}]
+For any nontrivial $3$-cocycle $\omega \in H^3(\Zp^n, U(1))$ containing a Type-I or Type-II factor, no $2$D local $\XCdk{k}$ stabilizer Hamiltonian with $k < p$ realizes a ground state in the same gapped topological phase as $\mathcal{D}^\omega(\Zp^n)$.
+\end{conjecture}
+Theorems~\ref{thm:tqd}--\ref{thm:spt-sat} establish both the canonical wavefunction lower bound and the $1$D anomalous boundary obstruction, while leaving the general $2$D bulk phase-equivalence problem honestly flagged as \tagOpen{}.
+
+\section{Pillar 6: Quantum Geometry and Stabilizer R\'enyi Entropy Invariance}\label{sec:pillar6}
+
+Finally, we analyze the continuous information geometry and magic content of the Radon-encoded stabilizer states produced by Theorem~\ref{thm:conj-b5}. Given real deformation parameters $\boldsymbol{\theta} = (\theta_1,\dots,\theta_m)$ coupling to on-site Radon observables $\Phi_a : \Fp^\ell \to \mathbb{Q}$, consider the deformed phase-state manifold $|\psi(\boldsymbol{\theta})\rangle = p^{-\ell/2}\sum_{\mathbf{x}\in\Fp^\ell} \exp\!\big(i\sum_a \theta_a \Phi_a(\mathbf{x})\big)|\mathbf{x}\rangle$. The Quantum Geometric Tensor (QGT) is $Q_{ab} = \langle\partial_a\psi|\partial_b\psi\rangle - \langle\partial_a\psi|\psi\rangle\langle\psi|\partial_b\psi\rangle = g_{ab} - \frac{i}{2}\Omega_{ab}$, splitting into the Fubini--Study metric $g_{ab} = \mathrm{Re}\,Q_{ab}$~\cite{provost1980riemannian} and Berry curvature $\Omega_{ab} = -2\,\mathrm{Im}\,Q_{ab}$~\cite{berry1984quantal}.
+
+\begin{theorem}[Quantum Geometry \& Magic Invariance \tagLean{} \tagNum{}]\label{thm:pillar6}
+\mbox{}
+\begin{enumerate}
+  \item[\textup{(6a)}] \textbf{Exact QGT--Covariance Law and Zero Berry Curvature} (\id{radon_qgt_exact_covariance}): For all $p > 0$, $\ell \ge 0$, and phase observables $\Phi_a, \Phi_b : \Fp^\ell \to \mathbb{Q}$, the QGT is purely real and equals the uniform discrete covariance:
+  \begin{equation}
+    Q_{ab} = \mathrm{Cov}_{\mathbf{x}\sim\mathrm{Unif}(\Fp^\ell)}(\Phi_a(\mathbf{x}), \Phi_b(\mathbf{x})), \qquad \Omega_{ab} \equiv 0.
+  \end{equation}
+  \item[\textup{(6b)}] \textbf{Positive Semidefiniteness} (\id{radon_qgt_psd}): For every finite family $\{\Phi_a\}_{a=1}^m$ and coefficient vector $\mathbf{v} \in \mathbb{Q}^m$, $\sum_{a,b} v_a v_b\, g_{ab} \ge 0$.
+  \item[\textup{(6c)}] \textbf{Exact Weyl--Heisenberg Moment and SRE Invariance} (\id{weyl_moment_lift_invariance}): For any affine ancilla encoding $|\psi_{\mathrm{lift}}\rangle = \sum_{\mathbf{x}} \psi(\mathbf{x})|\mathbf{x}, A\mathbf{x}+\mathbf{d}\rangle$ ($A \in \Fp^{m\times\ell}$, $\mathbf{d} \in \Fp^m$) and any phase-invariant moment map $F$ (in particular $F(z) = |z|^{2\alpha}$), the summed $2\alpha$-th Weyl--Heisenberg moments rescale by exactly $p^m$:
+  \begin{equation}
+    \sum_{P \in \mathcal{P}_{\ell+m}} |\langle\psi_{\mathrm{lift}}|P|\psi_{\mathrm{lift}}\rangle|^{2\alpha}
+    = p^m \sum_{Q \in \mathcal{P}_\ell} |\langle\psi|Q|\psi\rangle|^{2\alpha}.
+  \end{equation}
+  Hence the Stabilizer R\'enyi Entropy $M_\alpha(|\psi\rangle) := \frac{1}{1-\alpha}\log_p\!\big(p^{-n}\sum_{P\in\mathcal{P}_n}|\langle\psi|P|\psi\rangle|^{2\alpha}\big)$~\cite{leone2022stabilizer} is \emph{strictly invariant} under all Radon and non-abelian Clifford ancilla lifts: $M_\alpha(|\psi_{\mathrm{lift}}\rangle) = M_\alpha(|\psi\rangle)$.
+\end{enumerate}
+\end{theorem}
+
+For the canonical $3$-qubit $|\CCZ_2\rangle$ state, the $64$-element Pauli spectrum consists of $1$ operator ($I$) with $|\langle P\rangle| = 1$, $28$ operators with $|\langle P\rangle| = \frac{1}{2}$, and $35$ operators with $\langle P\rangle = 0$ (satisfying Parseval's identity $1^2 + 28\cdot\frac{1}{4} = 8$), giving the closed-form R\'enyi-$2$ magic
+\begin{equation}
+  M_2(|\CCZ_2\rangle) = -\log_2\!\left(\frac{1 + 28 \cdot 2^{-4}}{8}\right) = \log_2\!\left(\frac{32}{11}\right) \approx 1.540568381363\ \text{bits},
+\end{equation}
+and exact slope $M'_2(|\CCZ_2\rangle) = \frac{14}{11} - \log_2(\frac{32}{11}) \approx -0.267841108635$ (Figure~\ref{fig:qgt}).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_qgt_sre_geometry.pdf}
+  \caption{\textbf{Theorem~\ref{thm:pillar6}: QGT covariance matrix and Stabilizer R\'enyi Entropy invariance.} (a)~Exact Fubini--Study metric $g_{ab}$ computed directly via QGTL on the $4$-parameter non-diagonal qutrit Radon manifold over $\mathbb{F}_3^2$ (matching exact covariance $g_{01} = 4/3$, $g_{11} = 26/9$ to $1.33\times 10^{-15}$ with Berry curvature $\Omega_{ab} \equiv 0$). (b)~Exact R\'enyi-$\alpha$ Stabilizer Entropy curve $M_\alpha(|\CCZ_2\rangle)$ with native Eshkol LLVM AD tangent at $\alpha = 2$, overlaid with identical $3$-, $4$-, and $5$-qubit encoded values from ISO~C11 and Moonlab~WASM.}
+  \label{fig:qgt}
+\end{figure}
+
+\section{Formal Verification and 10-Engine Polyglot Architecture}\label{sec:verification}
+
+\subsection{Zero-Mathlib Lean 4.35.0 Formalization and Palomar Contract}
+
+Our formalization under \texttt{lean/} comprises seven core library modules under \texttt{CliffordRadon/} (\id{Basic}, \id{OrbitDrop}, \id{NewtonLift}, \id{RadonUniversality}, \id{AncillaSeparation}, \id{TQDObstruction}, and \id{QuantumGeometry}) with zero external dependencies (zero Mathlib) and zero \texttt{sorry}. Following the Palomar Comparator architecture:
+\begin{itemize}
+  \item \id{Challenge.lean} defines all $19$ statement-only \texttt{Prop} specifications (\id{T1aStmt}--\id{T6cStmt}) plus their master conjunction \id{AllCliffordRadonTheoremsStmt}.
+  \item \id{PalomarChallenge.lean} (excluded from \id{defaultTargets}) supplies the signature contract; \id{PalomarSolution.lean} discharges all $20$ targets with zero \texttt{sorry}.
+  \item \id{CliffordRadon/NonVacuity.lean} constructs the faithful nontrivial phase ring (\texttt{one $\neq$ zero}) and nontrivial moment ring (\texttt{F 1 = 1}) and instantiates concrete witnesses across all six pillars.
+  \item \id{CliffordRadon/AdversarialTests.lean} proves $8$ concrete negative boundary refutations (e.g., $\varphi_{\omega_I} \notin \Cdk{2}{3}$ for $p=2$, $\varphi_{\omega_I} \notin \Cdk{3}{3}$ for $p=3$, $3$-ancilla $\CCZ_p$ impossibility for $p \in \{2,3,5\}$, and non-commutation of $g_0, g_1$ at $p=2$).
+  \item \id{VerifyAxioms.lean} audits \texttt{\#print axioms} across all $33$ exported declarations; every single declaration depends strictly on \texttt{[propext, Classical.choice, Quot.sound]}.
+\end{itemize}
+
+\subsection{10-Engine Polyglot Differential Verification}
+
+To ensure zero specification-drift blindspots between our abstract Lean definitions and physical quantum mechanics, we built and cross-checked $10$ independent computational engines via \id{engines/python/run_all_engines.py} (Table~\ref{tab:engines} and Figure~\ref{fig:qrng}).
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Summary of the 10-Engine Polyglot Differential Verification Suite.} All $10$ engines passed with $100\%$ cross-engine agreement; frozen JSON outputs reside in \id{data/cross_engine_verification.json}.}
+\label{tab:engines}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Engine} & \textbf{Scope Verified} & \textbf{Observed Quantitative Evidence} \\
+\midrule
+1. Lean 4.35.0 & 19 thms + ALL + 5 non-vac + 8 adv & 33/33 audited strictly in \texttt{[propext, Classical.choice, Quot.sound]} \\
+2. Rust 1.94 & \texttt{\#![forbid(unsafe\_code)]}; T1--T5 & 5/5 tests, 1{,}000 random cases, 0 clippy warnings \\
+3. Zig 0.17 & Exact \texttt{i128} $\QZ$ Radon, DFT-3, TQD & 3/3 unit suites + CLI exact match ($p \le 43$) \\
+4. ISO C11 & $6$q ($64$), $6$qt ($729$), $7$q ($128$) & Stab err $\le 7.3\times 10^{-16}$; $10^5$ fuzz err $= 0.0$ \\
+5. C++23 & $H^3(\Zp^3, U(1))$ pentagons; T4--T5 & Type-I/II lvl $p+1$, Type-III lvl $3$, $L=2$ drop $p-1$ \\
+6. NASM x86-64 & FWHT Walsh parity ($\ell = 2\dots 16$) & Bit-for-bit identical to C11 ref up to $65{,}536$ states \\
+7. Python Oracle & Exact \texttt{Fraction} + \texttt{Hypothesis} & 16/16 \texttt{pytest} PASS; \textbf{8/8 (100\%) mutants killed} \\
+8. Moonlab WASM & $7$q $T/T^\dagger$ Radon, $6$q non-ab, SRE & $7$q fid $= 1.000000000000000$; $\|[g_0,g_1]\|=2.0$ \\
+9. QGTL (C) & Fubini--Study $g_{ab}$, Berry $\Omega_{ab}$ & $g$ err $\le 1.33\times 10^{-15}$; $\Omega = 0$; hol.\ err $1.33\times 10^{-15}$ \\
+10. QRNG \& Eshkol & $10^5$-shot Born sampling; LLVM AD & $\chi^2_7=8.40$, $L_1=0.0096$; Eshkol AD err $\le 2.8\times 10^{-16}$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig4_qrng_tqd_born_spectrum.pdf}
+  \caption{\textbf{QRNG deterministic $100{,}000$-shot dual-basis Born sampling of the $\mathbb{Z}_3$ Type-I TQD state.} Seeded \id{quantum_rng} simulation reproduces the exact non-uniform $27$-outcome dual-$X$ magic interference spectrum with $L_1 = 0.009615$ ($\max_k |\hat{p}_k - p_k| = 0.003266$), while $100{,}000$ shots of the $7$-qubit abelian Radon $\CCZ_2$ preparation yield $0$ parity-syndrome violations and $\chi^2_7 = 8.3962$.}
+  \label{fig:qrng}
+\end{figure}
+
+\section{Claims Ledger and Transparency Statement}\label{sec:claims}
+
+Table~\ref{tab:ledger} records every mathematical, computational, and open claim made in this paper with its exact verification tag and pointer to formal and computational artifacts.
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Master Claims Ledger.} Every claim is explicitly classified by verification boundary.}
+\label{tab:ledger}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}c>{\raggedright\arraybackslash}p{5.5cm}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{ID} & \textbf{Claim Summary} & \textbf{Status} & \textbf{Primary Formal / Engine Witness} \\
+\midrule
+C1 & $p$-scaling, orbit-sum, Radon drop, CGK lift & \tagLean{} \tagComp{} & \id{prove_t1a}--\id{prove_t1d}; Rust/Zig/Py \\
+C2 & Conjecture B.5 Eq.~(119) \& Eq.~(118) universal & \tagLean{} \tagComp{} & \id{prove_t2a}--\id{prove_t2c}; Rust/Zig/C11 \\
+C3a & Qubit $r_{\mathrm{ab}}(C^{\ell-1}Z) = 2^\ell - 1 - \ell$ exact & \tagLean{} \tagComp{} & \id{prove_t3a}; NASM x86-64 ($\ell \le 16$) \\
+C3b & Universal $6$-qudit non-abelian $\CCZ_p$ ($r=3$) & \tagLean{} \tagNum{} & \id{prove_t3b}; C11 ($6$q/$6$qt), Moonlab \\
+C3c & $p \equiv 1 \pmod 3 \implies r_{\mathrm{ab}}(\CCZ_p) = 3$ & \tagLean{} \tagComp{} & \id{prove_t3c}; Rust/Zig/Py ($p \le 43$) \\
+C3d & $p=3 \lor p \equiv 2 \pmod 3 \implies r_{\mathrm{ab}}(\CCZ_p) \ge 4$ & \tagLean{} \tagComp{} & \id{prove_t3d}; Rust exhaustive ($p \le 11$) \\
+C4 & Canonical Type-I TQD $\varphi_{\omega_I}$ exact level $p+1$ & \tagLean{} \tagComp{} & \id{prove_t4}; C++23/Rust/Zig/Py \\
+C5 & Exp-$p$ collapse, Else--Nayak vanish, $k=p$ sat. & \tagLean{} \tagComp{} & \id{prove_t5a}--\id{prove_t5d}; C++23/Rust \\
+C6 & $2$-gon ring ($L=2$) cancellation level $p-1$ & \tagComp{} & Rust, C++23, Python ($p \in \{2,3,5\}$) \\
+C7 & QGT $=$ Cov, $\Omega \equiv 0$, PSD, SRE invariance & \tagLean{} \tagNum{} & \id{prove_t6a}--\id{prove_t6c}; QGTL/Eshkol/C11 \\
+C8 & Bulk $2$D phase Conjecture V.4 of~\cite{fechisin2026clifford} & \tagOpen{} & Open beyond canonical/1D boundary results \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{AI-Assistance Disclosure.}
+This research was directed, reviewed, and audited by Alexander Stephen Donahue using AI-assisted formalization and polyglot software engineering tooling (Antigravity / Gemini). No mathematical theorem, citation, or numerical quantity relies on unverified AI output: all $19$ theorems and $13$ non-vacuity/adversarial witnesses are independently kernel-checked in Lean~4.35.0 with strictly standard axioms, all $19$ bibliographic references are live-verified non-retracted entries against Crossref and arXiv APIs (\texttt{data/citation\_audit.json}), and all numerical quantities are reproducibly computed from committed source code. No hardware quantum device, hardware entropy source, or peer-reviewed publication status is claimed.
+
+\bibliographystyle{unsrt}
+\bibliography{references}
+
+\end{document}

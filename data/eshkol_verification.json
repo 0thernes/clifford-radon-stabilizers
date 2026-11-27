@@ -1,0 +1,55 @@
+{
+  "engine": "eshkol-automatic-differentiation",
+  "backend": "eshkol-native-llvm-jit",
+  "version": "Eshkol Compiler v1.3.6-evolve",
+  "modules": [
+    "radon_qgt_ad.esk",
+    "sre_magic_ad.esk",
+    "tqd_cocycle_ad.esk"
+  ],
+  "checks": {
+    "RADON_QGT_BINARY": {
+      "computed": 0.25,
+      "exact_theory": 0.25,
+      "abs_err": 0.0,
+      "dual_cross_diff": 0.0,
+      "pass": true
+    },
+    "RADON_QGT_QUTRIT_SQ": {
+      "computed": 2.888888888888889,
+      "exact_theory": 2.888888888888889,
+      "abs_err": 0.0,
+      "dual_cross_diff": 0.0,
+      "pass": true
+    },
+    "SRE_M2_CCZ2": {
+      "computed": 1.540568381362703,
+      "exact_theory": 1.5405683813627027,
+      "abs_err": 2.220446049250313e-16,
+      "dual_cross_diff": 0.0,
+      "pass": true
+    },
+    "SRE_DM2_DALPHA": {
+      "computed": -0.26784110863543026,
+      "exact_theory": -0.26784110863543,
+      "abs_err": 2.7755575615628914e-16,
+      "dual_cross_diff": 5.551115123125783e-17,
+      "pass": true
+    },
+    "TQD_P2_FS_METRIC": {
+      "computed": 1.0794879813691485,
+      "exact_theory": 1.0794879813691485,
+      "abs_err": 0.0,
+      "dual_cross_diff": 0.0,
+      "pass": true
+    },
+    "TQD_P3_FS_METRIC": {
+      "computed": 1.9495514866349346,
+      "exact_theory": 1.9495514866349348,
+      "abs_err": 2.220446049250313e-16,
+      "dual_cross_diff": 0.0,
+      "pass": true
+    }
+  },
+  "status": "PASS"
+}

@@ -1,0 +1,34 @@
+name: Mathematical Finding or Soundness Audit
+description: Report a finding classified under the 10-class audit taxonomy (bug/error/issue/problem/concern/dilemma/conflict/gap/hole/blindspot).
+labels: ["concern"]
+body:
+  - type: dropdown
+    id: finding_class
+    attributes:
+      label: Finding Class
+      options:
+        - bug
+        - error
+        - issue
+        - problem
+        - concern
+        - dilemma
+        - conflict
+        - gap
+        - hole
+        - blindspot
+    validations:
+      required: true
+  - type: input
+    id: target
+    attributes:
+      label: Theorem ID or File Path
+      placeholder: "e.g., T3d / lean/CliffordRadon/AncillaSeparation.lean#L1800"
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Mathematical or Audit Analysis
+    validations:
+      required: true

@@ -1,0 +1,18 @@
+{
+  "engine": "qrng-tqd-magic-sampler",
+  "seed_replay_exact": true,
+  "first_word_hex": "0x2c22d81aad11aee0",
+  "radon_7q_magic_shots": {
+    "shots": 100000,
+    "syndrome_violations": 0,
+    "chi2_df7": 8.39616
+  },
+  "tqd_z3_dual_basis_shots": {
+    "shots": 100000,
+    "outcomes": 27,
+    "norm_sum": 1.0,
+    "l1_err": 0.009615,
+    "max_prob_err": 0.003266
+  },
+  "status": "PASS"
+}

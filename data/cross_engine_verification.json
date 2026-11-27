@@ -1,0 +1,798 @@
+{
+  "schema_version": "1.0.0",
+  "platform": "Windows-10-10.0.29704-SP0",
+  "engines_count": 10,
+  "differential_agreement": true,
+  "status": "PASS",
+  "engines": {
+    "rust": {
+      "engine": "rust-1.94-forbid-unsafe",
+      "mod3_phase_transition": [
+        {
+          "p": 2,
+          "p_mod_3": 2,
+          "r_ab_ccz": 4,
+          "r_nonab_ccz": 3,
+          "cube_root_omega": null,
+          "dft3_verified": false
+        },
+        {
+          "p": 3,
+          "p_mod_3": 0,
+          "r_ab_ccz": 4,
+          "r_nonab_ccz": 3,
+          "cube_root_omega": null,
+          "dft3_verified": false
+        },
+        {
+          "p": 5,
+          "p_mod_3": 2,
+          "r_ab_ccz": 4,
+          "r_nonab_ccz": 3,
+          "cube_root_omega": null,
+          "dft3_verified": false
+        },
+        {
+          "p": 7,
+          "p_mod_3": 1,
+          "r_ab_ccz": 3,
+          "r_nonab_ccz": 3,
+          "cube_root_omega": 2,
+          "dft3_verified": true
+        },
+        {
+          "p": 11,
+          "p_mod_3": 2,
+          "r_ab_ccz": 4,
+          "r_nonab_ccz": 3,
+          "cube_root_omega": null,
+          "dft3_verified": false
+        },
+        {
+          "p": 13,
+          "p_mod_3": 1,
+          "r_ab_ccz": 3,
+          "r_nonab_ccz": 3,
+          "cube_root_omega": 3,
+          "dft3_verified": true
+        },
+        {
+          "p": 17,
+          "p_mod_3": 2,
+          "r_ab_ccz": 4,
+          "r_nonab_ccz": 3,
+          "cube_root_omega": null,
+          "dft3_verified": false
+        },
+        {
+          "p": 19,
+          "p_mod_3": 1,
+          "r_ab_ccz": 3,
+          "r_nonab_ccz": 3,
+          "cube_root_omega": 7,
+          "dft3_verified": true
+        },
+        {
+          "p": 23,
+          "p_mod_3": 2,
+          "r_ab_ccz": 4,
+          "r_nonab_ccz": 3,
+          "cube_root_omega": null,
+          "dft3_verified": false
+        },
+        {
+          "p": 29,
+          "p_mod_3": 2,
+          "r_ab_ccz": 4,
+          "r_nonab_ccz": 3,
+          "cube_root_omega": null,
+          "dft3_verified": false
+        },
+        {
+          "p": 31,
+          "p_mod_3": 1,
+          "r_ab_ccz": 3,
+          "r_nonab_ccz": 3,
+          "cube_root_omega": 5,
+          "dft3_verified": true
+        },
+        {
+          "p": 37,
+          "p_mod_3": 1,
+          "r_ab_ccz": 3,
+          "r_nonab_ccz": 3,
+          "cube_root_omega": 10,
+          "dft3_verified": true
+        },
+        {
+          "p": 41,
+          "p_mod_3": 2,
+          "r_ab_ccz": 4,
+          "r_nonab_ccz": 3,
+          "cube_root_omega": null,
+          "dft3_verified": false
+        },
+        {
+          "p": 43,
+          "p_mod_3": 1,
+          "r_ab_ccz": 3,
+          "r_nonab_ccz": 3,
+          "cube_root_omega": 6,
+          "dft3_verified": true
+        }
+      ],
+      "tqd_type1_levels": [
+        {
+          "p": 2,
+          "exact_level": 3,
+          "radon_ancillas": 4,
+          "max_onsite_level": 3
+        },
+        {
+          "p": 3,
+          "exact_level": 4,
+          "radon_ancillas": 10,
+          "max_onsite_level": 4
+        },
+        {
+          "p": 5,
+          "exact_level": 6,
+          "radon_ancillas": 28,
+          "max_onsite_level": 6
+        }
+      ],
+      "carry_spt_saturation": [
+        {
+          "p": 2,
+          "L": 2,
+          "segment_level": 2,
+          "ring_level": 1
+        },
+        {
+          "p": 2,
+          "L": 3,
+          "segment_level": 2,
+          "ring_level": 2
+        },
+        {
+          "p": 3,
+          "L": 2,
+          "segment_level": 3,
+          "ring_level": 2
+        },
+        {
+          "p": 3,
+          "L": 3,
+          "segment_level": 3,
+          "ring_level": 3
+        },
+        {
+          "p": 5,
+          "L": 2,
+          "segment_level": 5,
+          "ring_level": 4
+        },
+        {
+          "p": 5,
+          "L": 3,
+          "segment_level": 5,
+          "ring_level": 5
+        }
+      ],
+      "status": "PASS"
+    },
+    "zig": {
+      "engine": "zig-0.17-exact-radon",
+      "radon_eq119": [
+        {
+          "p": 2,
+          "ell": 2,
+          "exact_level": 2,
+          "num_dirs": 3,
+          "max_gate_level": 2,
+          "pass": true
+        },
+        {
+          "p": 2,
+          "ell": 3,
+          "exact_level": 3,
+          "num_dirs": 7,
+          "max_gate_level": 3,
+          "pass": true
+        },
+        {
+          "p": 2,
+          "ell": 4,
+          "exact_level": 4,
+          "num_dirs": 15,
+          "max_gate_level": 4,
+          "pass": true
+        },
+        {
+          "p": 3,
+          "ell": 2,
+          "exact_level": 2,
+          "num_dirs": 4,
+          "max_gate_level": 2,
+          "pass": true
+        },
+        {
+          "p": 3,
+          "ell": 3,
+          "exact_level": 3,
+          "num_dirs": 13,
+          "max_gate_level": 3,
+          "pass": true
+        },
+        {
+          "p": 5,
+          "ell": 2,
+          "exact_level": 2,
+          "num_dirs": 6,
+          "max_gate_level": 2,
+          "pass": true
+        }
+      ],
+      "dft3_collapse": [
+        {
+          "p": 7,
+          "omega": 2,
+          "pass": true
+        },
+        {
+          "p": 13,
+          "omega": 3,
+          "pass": true
+        },
+        {
+          "p": 19,
+          "omega": 7,
+          "pass": true
+        },
+        {
+          "p": 31,
+          "omega": 5,
+          "pass": true
+        },
+        {
+          "p": 37,
+          "omega": 10,
+          "pass": true
+        },
+        {
+          "p": 43,
+          "omega": 6,
+          "pass": true
+        }
+      ],
+      "tqd_type1": [
+        {
+          "p": 2,
+          "exact_level": 3,
+          "num_dirs": 7,
+          "max_gate_level": 3,
+          "pass": true
+        },
+        {
+          "p": 3,
+          "exact_level": 4,
+          "num_dirs": 13,
+          "max_gate_level": 4,
+          "pass": true
+        },
+        {
+          "p": 5,
+          "exact_level": 6,
+          "num_dirs": 31,
+          "max_gate_level": 6,
+          "pass": true
+        }
+      ],
+      "status": "PASS"
+    },
+    "c11": {
+      "engine": "iso-c11-statevector-verifier",
+      "nonab_6qubit_ccz2": {
+        "dim": 64,
+        "max_stab_err": 1.225e-16,
+        "comm_g0_g1_norm": 2.0,
+        "pass": true
+      },
+      "nonab_6qutrit_ccz3": {
+        "dim": 729,
+        "max_stab_err": 7.328e-16,
+        "comm_g0_g1_norm": 1.732051,
+        "pass": true
+      },
+      "abelian_7qubit_radon_ccz2": {
+        "dim": 128,
+        "max_stab_err": 0.0,
+        "max_comm_err": 0.0,
+        "pass": true
+      },
+      "sre_m2_invariance": {
+        "m2_3q": 1.540568381363,
+        "m2_4q": 1.540568381363,
+        "m2_5q": 1.540568381363,
+        "exact_log2_32_11": 1.540568381363,
+        "max_diff": 2.22e-16,
+        "pass": true
+      },
+      "fuzz_radon": {
+        "cases": 100000,
+        "max_err": 0.0,
+        "pass": true
+      },
+      "status": "PASS"
+    },
+    "cpp23": {
+      "engine": "cpp23-tqd-cocycle-verifier",
+      "reports": [
+        {
+          "p": 2,
+          "pentagon_I": true,
+          "pentagon_II": true,
+          "pentagon_III": true,
+          "level_typeI": 3,
+          "level_typeII": 3,
+          "level_typeIII": 3,
+          "carry_seg_L3": 2,
+          "carry_ring_L3": 2,
+          "carry_ring_L2": 1,
+          "pass": true
+        },
+        {
+          "p": 3,
+          "pentagon_I": true,
+          "pentagon_II": true,
+          "pentagon_III": true,
+          "level_typeI": 4,
+          "level_typeII": 4,
+          "level_typeIII": 3,
+          "carry_seg_L3": 3,
+          "carry_ring_L3": 3,
+          "carry_ring_L2": 2,
+          "pass": true
+        },
+        {
+          "p": 5,
+          "pentagon_I": true,
+          "pentagon_II": true,
+          "pentagon_III": true,
+          "level_typeI": 6,
+          "level_typeII": 6,
+          "level_typeIII": 3,
+          "carry_seg_L3": 5,
+          "carry_ring_L3": 5,
+          "carry_ring_L2": 4,
+          "pass": true
+        }
+      ],
+      "status": "PASS"
+    },
+    "asm": {
+      "engine": "nasm-x86_64-fwht-radon",
+      "theorem_3a_cases": [
+        {
+          "ell": 2,
+          "dim": 4,
+          "odd_walsh_dirs": 3,
+          "r_ab_lower_bound": 1,
+          "asm_eq_c11": true,
+          "involution_ok": true
+        },
+        {
+          "ell": 3,
+          "dim": 8,
+          "odd_walsh_dirs": 7,
+          "r_ab_lower_bound": 4,
+          "asm_eq_c11": true,
+          "involution_ok": true
+        },
+        {
+          "ell": 4,
+          "dim": 16,
+          "odd_walsh_dirs": 15,
+          "r_ab_lower_bound": 11,
+          "asm_eq_c11": true,
+          "involution_ok": true
+        },
+        {
+          "ell": 5,
+          "dim": 32,
+          "odd_walsh_dirs": 31,
+          "r_ab_lower_bound": 26,
+          "asm_eq_c11": true,
+          "involution_ok": true
+        },
+        {
+          "ell": 6,
+          "dim": 64,
+          "odd_walsh_dirs": 63,
+          "r_ab_lower_bound": 57,
+          "asm_eq_c11": true,
+          "involution_ok": true
+        },
+        {
+          "ell": 7,
+          "dim": 128,
+          "odd_walsh_dirs": 127,
+          "r_ab_lower_bound": 120,
+          "asm_eq_c11": true,
+          "involution_ok": true
+        },
+        {
+          "ell": 8,
+          "dim": 256,
+          "odd_walsh_dirs": 255,
+          "r_ab_lower_bound": 247,
+          "asm_eq_c11": true,
+          "involution_ok": true
+        },
+        {
+          "ell": 9,
+          "dim": 512,
+          "odd_walsh_dirs": 511,
+          "r_ab_lower_bound": 502,
+          "asm_eq_c11": true,
+          "involution_ok": true
+        },
+        {
+          "ell": 10,
+          "dim": 1024,
+          "odd_walsh_dirs": 1023,
+          "r_ab_lower_bound": 1013,
+          "asm_eq_c11": true,
+          "involution_ok": true
+        },
+        {
+          "ell": 11,
+          "dim": 2048,
+          "odd_walsh_dirs": 2047,
+          "r_ab_lower_bound": 2036,
+          "asm_eq_c11": true,
+          "involution_ok": true
+        },
+        {
+          "ell": 12,
+          "dim": 4096,
+          "odd_walsh_dirs": 4095,
+          "r_ab_lower_bound": 4083,
+          "asm_eq_c11": true,
+          "involution_ok": true
+        },
+        {
+          "ell": 13,
+          "dim": 8192,
+          "odd_walsh_dirs": 8191,
+          "r_ab_lower_bound": 8178,
+          "asm_eq_c11": true,
+          "involution_ok": true
+        },
+        {
+          "ell": 14,
+          "dim": 16384,
+          "odd_walsh_dirs": 16383,
+          "r_ab_lower_bound": 16369,
+          "asm_eq_c11": true,
+          "involution_ok": true
+        },
+        {
+          "ell": 15,
+          "dim": 32768,
+          "odd_walsh_dirs": 32767,
+          "r_ab_lower_bound": 32752,
+          "asm_eq_c11": true,
+          "involution_ok": true
+        },
+        {
+          "ell": 16,
+          "dim": 65536,
+          "odd_walsh_dirs": 65535,
+          "r_ab_lower_bound": 65519,
+          "asm_eq_c11": true,
+          "involution_ok": true
+        }
+      ],
+      "status": "PASS"
+    },
+    "python_oracle": {
+      "engine": "python3-exact-fraction-oracle",
+      "radon_eq119": [
+        {
+          "p": 2,
+          "ell": 2,
+          "exact_level": 2,
+          "num_dirs": 3,
+          "max_gate_level": 2,
+          "pass": true
+        },
+        {
+          "p": 2,
+          "ell": 3,
+          "exact_level": 3,
+          "num_dirs": 7,
+          "max_gate_level": 3,
+          "pass": true
+        },
+        {
+          "p": 2,
+          "ell": 4,
+          "exact_level": 4,
+          "num_dirs": 15,
+          "max_gate_level": 4,
+          "pass": true
+        },
+        {
+          "p": 3,
+          "ell": 2,
+          "exact_level": 2,
+          "num_dirs": 4,
+          "max_gate_level": 2,
+          "pass": true
+        },
+        {
+          "p": 3,
+          "ell": 3,
+          "exact_level": 3,
+          "num_dirs": 13,
+          "max_gate_level": 3,
+          "pass": true
+        },
+        {
+          "p": 5,
+          "ell": 2,
+          "exact_level": 2,
+          "num_dirs": 6,
+          "max_gate_level": 2,
+          "pass": true
+        }
+      ],
+      "dft3_collapse": [
+        {
+          "p": 7,
+          "omega": 2,
+          "std_level": 3,
+          "anc_level": 3,
+          "pass": true
+        },
+        {
+          "p": 13,
+          "omega": 3,
+          "std_level": 3,
+          "anc_level": 3,
+          "pass": true
+        },
+        {
+          "p": 19,
+          "omega": 7,
+          "std_level": 3,
+          "anc_level": 3,
+          "pass": true
+        },
+        {
+          "p": 31,
+          "omega": 5,
+          "std_level": 3,
+          "anc_level": 3,
+          "pass": true
+        },
+        {
+          "p": 37,
+          "omega": 10,
+          "std_level": 3,
+          "anc_level": 3,
+          "pass": true
+        },
+        {
+          "p": 43,
+          "omega": 6,
+          "std_level": 3,
+          "anc_level": 3,
+          "pass": true
+        }
+      ],
+      "tqd_type1": [
+        {
+          "p": 2,
+          "ell": 3,
+          "exact_level": 3,
+          "num_dirs": 7,
+          "max_gate_level": 3,
+          "pass": true,
+          "expected_level": 3
+        },
+        {
+          "p": 3,
+          "ell": 3,
+          "exact_level": 4,
+          "num_dirs": 13,
+          "max_gate_level": 4,
+          "pass": true,
+          "expected_level": 4
+        },
+        {
+          "p": 5,
+          "ell": 3,
+          "exact_level": 6,
+          "num_dirs": 31,
+          "max_gate_level": 6,
+          "pass": true,
+          "expected_level": 6
+        }
+      ],
+      "carry_spt": [
+        {
+          "p": 2,
+          "L": 2,
+          "segment_level": 2,
+          "ring_level": 1,
+          "expected_ring_level": 1,
+          "orbit_anomaly_ok": true,
+          "pass": true
+        },
+        {
+          "p": 2,
+          "L": 3,
+          "segment_level": 2,
+          "ring_level": 2,
+          "expected_ring_level": 2,
+          "orbit_anomaly_ok": true,
+          "pass": true
+        },
+        {
+          "p": 3,
+          "L": 2,
+          "segment_level": 3,
+          "ring_level": 2,
+          "expected_ring_level": 2,
+          "orbit_anomaly_ok": true,
+          "pass": true
+        },
+        {
+          "p": 3,
+          "L": 3,
+          "segment_level": 3,
+          "ring_level": 3,
+          "expected_ring_level": 3,
+          "orbit_anomaly_ok": true,
+          "pass": true
+        },
+        {
+          "p": 5,
+          "L": 2,
+          "segment_level": 5,
+          "ring_level": 4,
+          "expected_ring_level": 4,
+          "orbit_anomaly_ok": true,
+          "pass": true
+        }
+      ],
+      "qgt_exact_cov": {
+        "binary_F2_3_diag_quarter": true,
+        "qutrit_F3_2_g01_4_3_g11_26_9": true
+      },
+      "sre_m2_ccz2_exact": "log2(32/11)",
+      "status": "PASS"
+    },
+    "moonlab": {
+      "engine": "moonlab-wasm-v1.2.1",
+      "radon_7q_synthesis": {
+        "qubits": 7,
+        "t_gates": 4,
+        "tdg_gates": 3,
+        "wasm_fidelity": 1.0000000000000004,
+        "direct_overlap_abs2": 1.0000000000000004
+      },
+      "nonab_6q_stabilizers": {
+        "qubits": 6,
+        "fid_g0": 1.0000000000000004,
+        "fid_g1": 1.0000000000000004,
+        "fid_g2": 1.0000000000000004,
+        "comm_g0_g1_norm": 2
+      },
+      "sre_m2_invariance": {
+        "m2_3q_ccz2": 1.5405683813627022,
+        "m2_4q_encoded": 1.5405683813627022,
+        "exact_log2_32_11": 1.5405683813627027,
+        "abs_err": 4.440892098500626e-16
+      },
+      "status": "PASS"
+    },
+    "qgtl": {
+      "engine": "qgtl-differential-geometry",
+      "binary_radon_F2_3": {
+        "params": 7,
+        "dim": 8,
+        "max_metric_err": 5.551e-17,
+        "max_berry_err": 0.0,
+        "holonomy_err": 1.333e-15,
+        "pass": true
+      },
+      "qutrit_nondiag_F3_2": {
+        "params": 4,
+        "dim": 9,
+        "g01_exact": 1.333333333333,
+        "max_metric_err": 1.332e-15,
+        "max_berry_err": 0.0,
+        "psd_ok": true,
+        "pass": true
+      },
+      "qgtl_metric_evaluations": 2,
+      "status": "PASS"
+    },
+    "qrng": {
+      "engine": "qrng-tqd-magic-sampler",
+      "seed_replay_exact": true,
+      "first_word_hex": "0x2c22d81aad11aee0",
+      "radon_7q_magic_shots": {
+        "shots": 100000,
+        "syndrome_violations": 0,
+        "chi2_df7": 8.39616
+      },
+      "tqd_z3_dual_basis_shots": {
+        "shots": 100000,
+        "outcomes": 27,
+        "norm_sum": 1.0,
+        "l1_err": 0.009615,
+        "max_prob_err": 0.003266
+      },
+      "status": "PASS"
+    },
+    "eshkol": {
+      "engine": "eshkol-automatic-differentiation",
+      "backend": "eshkol-native-llvm-jit",
+      "version": "Eshkol Compiler v1.3.6-evolve",
+      "modules": [
+        "radon_qgt_ad.esk",
+        "sre_magic_ad.esk",
+        "tqd_cocycle_ad.esk"
+      ],
+      "checks": {
+        "RADON_QGT_BINARY": {
+          "computed": 0.25,
+          "exact_theory": 0.25,
+          "abs_err": 0.0,
+          "dual_cross_diff": 0.0,
+          "pass": true
+        },
+        "RADON_QGT_QUTRIT_SQ": {
+          "computed": 2.888888888888889,
+          "exact_theory": 2.888888888888889,
+          "abs_err": 0.0,
+          "dual_cross_diff": 0.0,
+          "pass": true
+        },
+        "SRE_M2_CCZ2": {
+          "computed": 1.540568381362703,
+          "exact_theory": 1.5405683813627027,
+          "abs_err": 2.220446049250313e-16,
+          "dual_cross_diff": 0.0,
+          "pass": true
+        },
+        "SRE_DM2_DALPHA": {
+          "computed": -0.26784110863543026,
+          "exact_theory": -0.26784110863543,
+          "abs_err": 2.7755575615628914e-16,
+          "dual_cross_diff": 5.551115123125783e-17,
+          "pass": true
+        },
+        "TQD_P2_FS_METRIC": {
+          "computed": 1.0794879813691485,
+          "exact_theory": 1.0794879813691485,
+          "abs_err": 0.0,
+          "dual_cross_diff": 0.0,
+          "pass": true
+        },
+        "TQD_P3_FS_METRIC": {
+          "computed": 1.9495514866349346,
+          "exact_theory": 1.9495514866349348,
+          "abs_err": 2.220446049250313e-16,
+          "dual_cross_diff": 0.0,
+          "pass": true
+        }
+      },
+      "status": "PASS"
+    }
+  }
+}

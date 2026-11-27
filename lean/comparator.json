@@ -1,0 +1,32 @@
+{
+  "challenge_module": "PalomarChallenge",
+  "solution_module": "PalomarSolution",
+  "theorem_names": [
+    "CliffordRadon.Palomar.prove_t1a",
+    "CliffordRadon.Palomar.prove_t1b",
+    "CliffordRadon.Palomar.prove_t1c",
+    "CliffordRadon.Palomar.prove_t1d",
+    "CliffordRadon.Palomar.prove_t2a",
+    "CliffordRadon.Palomar.prove_t2b",
+    "CliffordRadon.Palomar.prove_t2c",
+    "CliffordRadon.Palomar.prove_t3a",
+    "CliffordRadon.Palomar.prove_t3b",
+    "CliffordRadon.Palomar.prove_t3c",
+    "CliffordRadon.Palomar.prove_t3d",
+    "CliffordRadon.Palomar.prove_t4",
+    "CliffordRadon.Palomar.prove_t5a",
+    "CliffordRadon.Palomar.prove_t5b",
+    "CliffordRadon.Palomar.prove_t5c",
+    "CliffordRadon.Palomar.prove_t5d",
+    "CliffordRadon.Palomar.prove_t6a",
+    "CliffordRadon.Palomar.prove_t6b",
+    "CliffordRadon.Palomar.prove_t6c",
+    "CliffordRadon.Palomar.prove_all_clifford_radon_theorems"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

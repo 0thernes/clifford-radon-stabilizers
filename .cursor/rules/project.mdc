@@ -1,0 +1,6 @@
+---
+description: Canonical verification rules for Clifford-Radon Stabilizers
+globs: ["**/*"]
+alwaysApply: true
+---
+Follow `AGENTS.md` as the canonical instruction source. Maintain zero `sorry` outside `lean/PalomarChallenge.lean`, strictly standard Lean axioms `[propext, Classical.choice, Quot.sound]`, 10-engine polyglot agreement (`python engines/python/run_all_engines.py`), and honest epistemic classification in `CLAIMS.md`.
