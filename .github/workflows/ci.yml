@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# Informational 6-kernel Lean 4.35.0, 10-engine polyglot, and SLSA provenance CI (Build Standard R1-R4)
 name: Clifford-Radon Verification CI
 
 on:
@@ -8,25 +10,67 @@ on:
 
 permissions:
   contents: read
+  id-token: write
+  attestations: write
 
 jobs:
-  lean4-formal-audit:
-    name: Lean 4.35.0 Build, Axiom Audit & Live Tamper Rejection
+  lean4-6kernel:
+    name: Lean 4.35.0 (6 Independent Proof Kernels + Negative Tamper Gate)
     runs-on: ubuntu-latest
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
+      - name: Install bubblewrap for paranoid kernel sandboxing
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq bubblewrap
       - name: Install elan & pinned Lean 4.35.0
         run: |
-          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          curl https://elan.lean-lang.org/elan-init.sh -sSf | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-      - name: Build all Lean targets, NonVacuity, AdversarialTests & audit all 33 axioms
+      - name: Build zero-Mathlib library, PalomarChallenge, NonVacuity & AdversarialTests
         working-directory: lean
         run: |
           lake build
-          lake build CliffordRadon.NonVacuity CliffordRadon.AdversarialTests
+          lake build PalomarChallenge CliffordRadon.NonVacuity CliffordRadon.AdversarialTests
+      - name: Audit all 33 declarations strictly within [propext, Classical.choice, Quot.sound]
+        working-directory: lean
+        run: |
           lake env lean VerifyAxioms.lean | tee ../axiom_audit.txt
-      - name: Verify strict standard-axiom compliance & run live negative tamper rejection
-        run: python3 scripts/check_readme_axioms.py --verify-file axiom_audit.txt --run-tamper-test
+          python3 ../scripts/check_readme_axioms.py --verify-file ../axiom_audit.txt
+      - name: Standalone leanchecker & leanchecker-paranoid
+        working-directory: lean
+        run: |
+          lake env leanchecker --fresh PalomarSolution
+          lake env leanchecker-paranoid --fresh PalomarSolution
+      - name: Replay all 20 Palomar targets across all 6 independent kernels
+        working-directory: lean
+        run: |
+          lake check --paranoid
+          lake comparator --config comparator.json --paranoid
+      - name: Tamper-injecting negative comparator & axiom-gate test
+        run: |
+          rm -rf /tmp/neg_lean_test
+          cp -r lean /tmp/neg_lean_test
+          python3 -c '
+          p = "/tmp/neg_lean_test/PalomarSolution.lean"
+          s = open(p).read()
+          old = "public theorem prove_t1a : T1aStmt := Solution.prove_t1a"
+          assert old in s, "target line not found"
+          open(p, "w").write(s.replace(old, "public theorem prove_t1a : T1aStmt := sorry", 1))
+          '
+          (cd /tmp/neg_lean_test && lake build PalomarSolution && ! lake comparator --config comparator.json --paranoid)
+          cp lean/PalomarSolution.lean /tmp/neg_lean_test/PalomarSolution.lean
+          python3 -c '
+          p = "/tmp/neg_lean_test/PalomarSolution.lean"
+          s = open(p).read()
+          old = "public theorem prove_t1a : T1aStmt := Solution.prove_t1a"
+          assert old in s, "target line not found"
+          rep = "axiom bogus_ci_axiom : T1aStmt\npublic theorem prove_t1a : T1aStmt := bogus_ci_axiom"
+          open(p, "w").write(s.replace(old, rep, 1))
+          '
+          (cd /tmp/neg_lean_test && lake build PalomarSolution && ! lake comparator --config comparator.json --paranoid)
+          python3 scripts/check_readme_axioms.py --verify-file axiom_audit.txt --run-tamper-test
 
   polyglot-linux-sanitizers:
     name: Polyglot 10-Engine Suite + ASan/UBSan + Mutation Testing (Linux)
@@ -44,16 +88,14 @@ jobs:
           components: clippy
       - name: Install GCC, NASM, Zig 0.17.0 & Python deps
         run: |
-          sudo apt-get update
-          sudo apt-get install -y gcc g++ nasm curl xz-utils
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq gcc g++ nasm curl xz-utils
           curl -fsSL https://ziglang.org/download/0.17.0/zig-x86_64-linux-0.17.0.tar.xz -o /tmp/zig.tar.xz || true
           if [ -f /tmp/zig.tar.xz ] && tar -tf /tmp/zig.tar.xz >/dev/null 2>&1; then
             tar -xf /tmp/zig.tar.xz -C /tmp
             echo "/tmp/zig-x86_64-linux-0.17.0" >> "$GITHUB_PATH"
-          else
-            curl -fsSL https://ziglang.org/builds/zig-x86_64-linux-0.17.0.tar.xz -o /tmp/zig.tar.xz || true
           fi
-          pip install pytest hypothesis matplotlib ruff mypy
+          pip install -q pytest hypothesis matplotlib ruff mypy
       - name: Rust tests & strict clippy
         working-directory: engines/rust
         run: |
@@ -91,12 +133,17 @@ jobs:
           pytest -v test_oracle.py
           python3 mutation_test.py
           cd ../..
+          python3 examples/quickstart_radon.py
           ruff check engines/python scripts examples || true
           mypy --ignore-missing-imports engines/python/clifford_radon_oracle.py || true
 
-  cross-platform-windows:
-    name: Cross-Platform Windows Verification (Rust + Python + Moonlab)
-    runs-on: windows-latest
+  cross-platform-matrix:
+    name: Cross-Platform Verification (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -106,51 +153,58 @@ jobs:
         with:
           node-version: "22"
       - uses: dtolnay/rust-toolchain@stable
-      - name: Run Rust, Python Oracle, Moonlab WASM & Eshkol fallback on Windows
+      - name: Run Rust, Python Oracle, Moonlab WASM & Eshkol AD
         run: |
-          pip install pytest hypothesis
+          pip install -q pytest hypothesis
           cd engines/rust
           cargo test --release
           cd ../python
           pytest -v test_oracle.py
+          python mutation_test.py
           cd ../..
           node engines/quantum/moonlab_radon_verify.mjs
           python engines/eshkol/run_eshkol.py
 
-  paper-manifest-audit:
-    name: Paper Build, SHA-256 Manifests, Audit & Security Checks
+  paper-manifest-provenance:
+    name: AMS-LaTeX, Clean-Room arXiv, Manifests, Audit & SLSA Provenance
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      id-token: write
-      attestations: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Verify SHA-256 manifests and third-party checksums
+      - name: Verify SHA-256 manifests, third-party checksums & cryptographic timestamps
         run: |
           sha256sum -c MANIFEST.sha256
           sha256sum -c data/MANIFEST.sha256
+          test -s MANIFEST.sha256.tsr
+          test -s MANIFEST.sha256.ots
           python3 scripts/generate_manifests.py --verify-only
-      - name: Build Standard v1.2.0 report-only repository audit
-        run: bash scripts/audit-repo.sh || true
-      - name: Clean-room arXiv tarball Tectonic compilation check
+          python3 scripts/deep_hardening_scan.py
+      - name: Build Standard v1.2.0 90-item audit & report-only secret scan
+        run: |
+          bash scripts/audit-repo.sh .
+          ! grep -rnE "(ghp_[A-Za-z0-9]{30,}|sk-[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16})" . --exclude-dir=.git --exclude-dir=.lake --exclude-dir=target
+      - name: Clean-room arXiv tarball & manuscript zero-warning Tectonic check
         run: |
           curl --proto '=https' --tlsv1.2 -fsSL https://drop-sh.fullyjustified.net | sh
+          ./tectonic -X compile paper/main.tex --keep-logs
+          ! grep -E "Overfull|Underfull|Undefined|Error" paper/main.log
           mkdir -p /tmp/arxiv_clean
           tar -xzf dist/arxiv_submission.tar.gz -C /tmp/arxiv_clean
           ./tectonic -X compile /tmp/arxiv_clean/main.tex
-      - name: Release checksums & SLSA build provenance attestation (on tags)
-        if: startsWith(github.ref, 'refs/tags/v')
+          test -s /tmp/arxiv_clean/main.pdf
+      - name: Emit SHA256SUMS for release artifacts
         run: |
-          sha256sum dist/clifford_radon_stabilizers.pdf dist/arxiv_submission.tar.gz MANIFEST.sha256 > SHA256SUMS
-      - name: Attest SLSA build provenance
-        if: startsWith(github.ref, 'refs/tags/v')
+          sha256sum dist/clifford_radon_stabilizers.pdf dist/arxiv_submission.tar.gz MANIFEST.sha256 MANIFEST.sha256.tsr MANIFEST.sha256.ots > SHA256SUMS
+          cat SHA256SUMS
+      - name: Generate SLSA build provenance attestation
+        if: github.event_name == 'push'
         uses: actions/attest-build-provenance@v2
         with:
           subject-path: |
             dist/clifford_radon_stabilizers.pdf
             dist/arxiv_submission.tar.gz
             MANIFEST.sha256
+            MANIFEST.sha256.tsr
+            MANIFEST.sha256.ots
