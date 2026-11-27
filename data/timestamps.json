@@ -1,18 +1,18 @@
 {
   "target": "MANIFEST.sha256",
-  "manifest_sha256": "e844984093573df2711934b86634677a1928d482890e097a7d538a96ef82fd93",
+  "manifest_sha256": "4a443bf6436faa942d133ce3ead4013cadc8df98a1f0c89051ff1a292f442881",
   "rfc3161_digicert": {
     "tsa_url": "http://timestamp.digicert.com",
     "status": "STAMPED",
     "file": "MANIFEST.sha256.tsr",
-    "bytes": 5995,
-    "tsr_sha256": "c462fdb03c5de3033829e5bbc754eacb469d8c09f474efbc4494d6d93ca1c3c4"
+    "bytes": 5996,
+    "tsr_sha256": "933152abac821a56c8e2fb4e74a0fdda2cc699f3553c4e53a910f662c8d873a3"
   },
   "opentimestamps": {
     "calendar": "https://a.pool.opentimestamps.org/digest",
     "status": "STAMPED_PENDING_BTC_ANCHOR",
     "file": "MANIFEST.sha256.ots",
-    "bytes": 342,
-    "ots_sha256": "e5f8f43f23e5e04399c0ec068780c12919f6ea8801d6ce71121718893f683c22"
+    "bytes": 272,
+    "ots_sha256": "12affeb9d69b21da91d824ea24587b02c6bf296c798adc2dc81ad55ef8d15e23"
   }
 }

@@ -8,6 +8,7 @@ verify third_party/SHA256SUMS.json, and write LF-normalized MANIFEST.sha256 + da
 from __future__ import annotations
 
 import argparse
+import gzip
 import hashlib
 import json
 import shutil
@@ -112,16 +113,18 @@ def package_dist() -> None:
     ]
     for fig in sorted((PAPER_DIR / "figures").glob("*.pdf")):
         files_to_pack.append((fig, f"figures/{fig.name}"))
-    with tarfile.open(tar_path, "w:gz", format=tarfile.GNU_FORMAT) as tf:
-        for src, arcname in files_to_pack:
-            ti = tf.gettarinfo(str(src), arcname=arcname)
-            ti.uid = 0
-            ti.gid = 0
-            ti.uname = ""
-            ti.gname = ""
-            ti.mtime = 1795737600  # deterministic timestamp
-            with src.open("rb") as f:
-                tf.addfile(ti, f)
+    with tar_path.open("wb") as raw_gz:
+        with gzip.GzipFile(filename="", mode="wb", fileobj=raw_gz, mtime=1795737600) as gz:
+            with tarfile.open(fileobj=gz, mode="w", format=tarfile.GNU_FORMAT) as tf:
+                for src, arcname in files_to_pack:
+                    ti = tf.gettarinfo(str(src), arcname=arcname)
+                    ti.uid = 0
+                    ti.gid = 0
+                    ti.uname = ""
+                    ti.gname = ""
+                    ti.mtime = 1795737600  # deterministic timestamp
+                    with src.open("rb") as f:
+                        tf.addfile(ti, f)
     print(f"Packaged frozen PDF ({dst_pdf.stat().st_size} bytes) and arXiv tarball ({tar_path.stat().st_size} bytes)")
 
 
