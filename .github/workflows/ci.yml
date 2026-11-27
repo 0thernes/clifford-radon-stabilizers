@@ -90,7 +90,7 @@ jobs:
       - name: Install GCC, NASM, CBMC, Zig 0.17.0 & Python deps
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq gcc g++ nasm cbmc curl xz-utils
+          sudo apt-get install -y -qq gcc g++ nasm cbmc z3 curl xz-utils
           curl -fsSL https://ziglang.org/download/0.17.0/zig-x86_64-linux-0.17.0.tar.xz -o /tmp/zig.tar.xz || true
           if [ -f /tmp/zig.tar.xz ] && tar -tf /tmp/zig.tar.xz >/dev/null 2>&1; then
             tar -xf /tmp/zig.tar.xz -C /tmp
@@ -109,7 +109,7 @@ jobs:
           /tmp/stab_verify_asan --fuzz 100000 --json > /dev/null
           g++ -std=c++23 -Wall -Wextra -Werror -O2 -fsanitize=address,undefined engines/cpp23/tqd_cocycle.cpp -o /tmp/tqd_cocycle_asan
           /tmp/tqd_cocycle_asan --json > /dev/null
-          cbmc -DCBMC engines/c11/fuzz_radon.c --bounds-check --pointer-check --signed-overflow-check --unwind 12 --unwinding-assertions
+          cbmc --z3 -DCBMC engines/c11/fuzz_radon.c --bounds-check --pointer-check --signed-overflow-check --unwind 12 --unwinding-assertions
       - name: x86-64 NASM Assembly (ELF64) vs ISO C11 Differential Check
         working-directory: engines/asm
         run: |

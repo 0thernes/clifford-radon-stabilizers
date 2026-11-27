@@ -21,7 +21,7 @@ fuzz: fuzz_radon.c
 	./fuzz_radon -runs=100000
 
 cbmc: fuzz_radon.c
-	cbmc -DCBMC fuzz_radon.c --bounds-check --pointer-check --signed-overflow-check --unwind 12 --unwinding-assertions
+	cbmc --z3 -DCBMC fuzz_radon.c --bounds-check --pointer-check --signed-overflow-check --unwind 12 --unwinding-assertions
 
 clean:
 	rm -f stab_verify stab_verify_asan fuzz_radon

@@ -97,7 +97,7 @@ cd engines/rust && cargo test --release && cargo run --release -- --json && cd .
 cd engines/zig && zig build test && zig build run -- --json && cd ../..
 
 # Symbolic CBMC memory-safety & arithmetic check (Linux/WSL with cbmc installed)
-cbmc -DCBMC engines/c11/fuzz_radon.c --bounds-check --pointer-check --signed-overflow-check --unwind 12 --unwinding-assertions
+cbmc --z3 -DCBMC engines/c11/fuzz_radon.c --bounds-check --pointer-check --signed-overflow-check --unwind 12 --unwinding-assertions
 
 # Moonlab WASM v1.2.1 circuit & stabilizer verifier
 node engines/quantum/moonlab_radon_verify.mjs --json
