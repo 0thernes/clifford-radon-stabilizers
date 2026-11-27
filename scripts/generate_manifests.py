@@ -126,8 +126,10 @@ def package_dist() -> None:
 
 
 def generate_manifests() -> None:
-    # 1. data/MANIFEST.sha256
-    data_files = sorted(p for p in DATA_DIR.glob("*.json") if p.is_file())
+    # 1. data/MANIFEST.sha256 (exclude timestamps.json, which seals MANIFEST.sha256 post-hoc)
+    data_files = sorted(
+        p for p in DATA_DIR.glob("*.json") if p.is_file() and p.name != "timestamps.json"
+    )
     data_lines = [f"{sha256_file(p)}  {p.relative_to(ROOT).as_posix()}" for p in data_files]
     (DATA_DIR / "MANIFEST.sha256").write_bytes(("\n".join(data_lines) + "\n").encode("utf-8"))
 

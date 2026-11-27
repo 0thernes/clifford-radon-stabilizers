@@ -119,7 +119,7 @@ jobs:
           node engines/quantum/moonlab_radon_verify.mjs --json > /dev/null
           gcc -std=c11 -O2 -fsanitize=address,undefined -Ithird_party/qgtl/include -Ithird_party/qgtl/stub engines/quantum/qgtl_radon_metric.c third_party/qgtl/src/quantum_geometric/distributed/differential_geometry.c -lm -o /tmp/qgtl_asan
           /tmp/qgtl_asan --json > /dev/null
-          gcc -std=c11 -O2 -fsanitize=address,undefined -D_USE_MATH_DEFINES -DM_PI=3.14159265358979323846 -DM_E=2.71828182845904523536 -Ithird_party/quantum_rng/src/quantum_rng -Ithird_party/quantum_rng/src/common engines/quantum/qrng_tqd_magic.c third_party/quantum_rng/src/quantum_rng/quantum_rng.c -lm -o /tmp/qrng_asan
+          gcc -std=gnu11 -D_GNU_SOURCE -O2 -fsanitize=address,undefined -D_USE_MATH_DEFINES -DM_PI=3.14159265358979323846 -DM_E=2.71828182845904523536 -Ithird_party/quantum_rng/src/quantum_rng -Ithird_party/quantum_rng/src/common engines/quantum/qrng_tqd_magic.c third_party/quantum_rng/src/quantum_rng/quantum_rng.c -lm -o /tmp/qrng_asan
           /tmp/qrng_asan --json > /dev/null
           python3 engines/eshkol/run_eshkol.py --json > /dev/null
       - name: Zig 0.17 unit tests (when Zig binary installed)

@@ -125,7 +125,7 @@ def main() -> int:
     if not qrng_bin.exists():
         subprocess.run(
             [
-                "gcc", "-std=c11", "-O2",
+                "gcc", "-std=gnu11", "-D_GNU_SOURCE", "-O2",
                 "-D_USE_MATH_DEFINES", "-DM_PI=3.14159265358979323846", "-DM_E=2.71828182845904523536",
                 "-Ithird_party/quantum_rng/src/quantum_rng", "-Ithird_party/quantum_rng/src/common",
                 "engines/quantum/qrng_tqd_magic.c",
