@@ -1,20 +1,20 @@
 {
   "schema_version": "1.1.0",
   "target": "MANIFEST.sha256",
-  "manifest_sha256": "8a65c76d94c3c868b685fc25150a0ba795cc9a8789485e4587abea1bc6ecf892",
+  "manifest_sha256": "42077d6bd390ab3f8170d87a73bbf6124c41f6a0786d74f1de3638fa171dfc0d",
   "rfc3161_digicert": {
     "tsa_url": "http://timestamp.digicert.com",
     "status": "STAMPED_AND_VERIFIED",
     "file": "MANIFEST.sha256.tsr",
     "bytes": 5996,
-    "tsr_sha256": "364de10e9c604885d1293ea4328de2435825643f472aba0027ddf68a99f61c76",
+    "tsr_sha256": "144fbe91720247e8ff05cb0c143cf0e8fda0539611ace092b4b3d8b9823e13c7",
     "verification": {
       "verified": true,
       "der_imprint_match": true,
       "openssl_checked": true,
       "openssl_status_granted": true,
       "openssl_digest_match": true,
-      "timestamp_utc": "Nov 27 19:15:44 2026 GMT"
+      "timestamp_utc": "Nov 27 19:46:47 2026 GMT"
     }
   },
   "opentimestamps": {
@@ -23,25 +23,25 @@
     "calendars_attempted": 3,
     "file": "MANIFEST.sha256.ots",
     "bytes": 272,
-    "ots_sha256": "67a4dbbd0f5fc000e67d966488b4c2b3ab27a9aa93696f9013e46be9999aeb7a",
+    "ots_sha256": "3bfc6954862d8feca92a988d606f0801c6712edd1fa11b8934f978b43981c53b",
     "calendars": [
       {
         "calendar": "https://a.pool.opentimestamps.org/digest",
         "status": "STAMPED_PENDING_BTC_ANCHOR",
         "bytes": 272,
-        "ots_sha256": "67a4dbbd0f5fc000e67d966488b4c2b3ab27a9aa93696f9013e46be9999aeb7a"
+        "ots_sha256": "3bfc6954862d8feca92a988d606f0801c6712edd1fa11b8934f978b43981c53b"
       },
       {
         "calendar": "https://b.pool.opentimestamps.org/digest",
         "status": "STAMPED_PENDING_BTC_ANCHOR",
-        "bytes": 340,
-        "ots_sha256": "036fcb29e4cffdcbaa6c9fe59c067d24424720870a1d2cc1997c52d1316bcd02"
+        "bytes": 270,
+        "ots_sha256": "518fb8f568e9b2672740601dedbc443534d181a81169b429981547c6d70dfee5"
       },
       {
         "calendar": "https://alice.btc.calendar.opentimestamps.org/digest",
         "status": "STAMPED_PENDING_BTC_ANCHOR",
         "bytes": 237,
-        "ots_sha256": "6e87bc56cec48c52fd55396608a09ef39096b0e3d4064d9bcc7cc16fc8cbba04"
+        "ots_sha256": "bf331bd036df84acb94876a181a43d1960cea1e25ccf7ed2f0b182ffd5eafc1f"
       }
     ]
   }
