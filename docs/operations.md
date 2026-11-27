@@ -6,7 +6,7 @@
 2. **Master Research Archive Mirror:** Registered as a pinned git submodule + frozen PDF + SHA-256 digest in `https://github.com/0thernes/0thernes-research-archive` (`registry/PAPERS.json`, `RESULTS.md`, `EVIDENCE.md`).
 3. **Offline Git Bundle Backup:** Local backup bundles can be exported at any release tag via:
    ```bash
-   git bundle create clifford-radon-stabilizers-v1.0.0.bundle --all
+   git bundle create clifford-radon-stabilizers-v1.1.0.bundle --all
    ```
 4. **Long-Term Preservation & Cryptographic Timestamps:**
    - LF-normalized `MANIFEST.sha256` and `data/MANIFEST.sha256` cover all source, proof, figure, data, and release artifacts.

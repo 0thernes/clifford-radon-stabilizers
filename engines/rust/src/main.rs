@@ -23,7 +23,11 @@ fn main() {
             if p <= 11 {
                 assert!(!check_ccz_3ancilla_solvable_exhaustive(p));
             }
-            if p >= 5 {
+            if p == 2 {
+                verify_p2_4ancilla_radon().expect("p=2 4-ancilla Walsh-Radon");
+            } else if p == 3 {
+                verify_p3_4ancilla_cubic().expect("p=3 4-ancilla Z/9Z cubic");
+            } else {
                 verify_4ancilla_polarization(p).expect("4-ancilla polarization");
             }
             (4usize, None, false)

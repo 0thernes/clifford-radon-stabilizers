@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-# Informational 6-kernel Lean 4.35.0, 10-engine polyglot, and SLSA provenance CI (Build Standard R1-R4)
+# Informational 6-kernel Lean 4.35.0, 10-engine polyglot, CBMC, TLA+, stats, and SLSA provenance CI (Build Standard R1-R4)
 name: Clifford-Radon Verification CI
 
 on:
@@ -15,7 +15,7 @@ permissions:
 
 jobs:
   lean4-6kernel:
-    name: Lean 4.35.0 (6 Independent Proof Kernels + Negative Tamper Gate)
+    name: Lean 4.35.0 (6 Independent Proof Kernels + 929-Decl Sweep + Tamper Gate)
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -33,17 +33,18 @@ jobs:
         run: |
           lake build
           lake build PalomarChallenge CliffordRadon.NonVacuity CliffordRadon.AdversarialTests
-      - name: Audit all 33 declarations strictly within [propext, Classical.choice, Quot.sound]
+      - name: Audit all 37 named decls + exhaustive 929-decl Lean.collectAxioms sweep
         working-directory: lean
         run: |
           lake env lean VerifyAxioms.lean | tee ../axiom_audit.txt
           python3 ../scripts/check_readme_axioms.py --verify-file ../axiom_audit.txt
+          lake env lean VerifyAllDecls.lean
       - name: Standalone leanchecker & leanchecker-paranoid
         working-directory: lean
         run: |
           lake env leanchecker --fresh PalomarSolution
           lake env leanchecker-paranoid --fresh PalomarSolution
-      - name: Replay all 20 Palomar targets across all 6 independent kernels
+      - name: Replay all 23 Palomar targets across all 6 independent kernels
         working-directory: lean
         run: |
           lake check --paranoid
@@ -73,7 +74,7 @@ jobs:
           python3 scripts/check_readme_axioms.py --verify-file axiom_audit.txt --run-tamper-test
 
   polyglot-linux-sanitizers:
-    name: Polyglot 10-Engine Suite + ASan/UBSan + Mutation Testing (Linux)
+    name: Polyglot 10-Engine Suite + ASan/UBSan + CBMC + TLA+ + Mutation (Linux)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -86,35 +87,36 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: clippy
-      - name: Install GCC, NASM, Zig 0.17.0 & Python deps
+      - name: Install GCC, NASM, CBMC, Zig 0.17.0 & Python deps
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq gcc g++ nasm curl xz-utils
+          sudo apt-get install -y -qq gcc g++ nasm cbmc curl xz-utils
           curl -fsSL https://ziglang.org/download/0.17.0/zig-x86_64-linux-0.17.0.tar.xz -o /tmp/zig.tar.xz || true
           if [ -f /tmp/zig.tar.xz ] && tar -tf /tmp/zig.tar.xz >/dev/null 2>&1; then
             tar -xf /tmp/zig.tar.xz -C /tmp
             echo "/tmp/zig-x86_64-linux-0.17.0" >> "$GITHUB_PATH"
           fi
-          pip install -q pytest hypothesis matplotlib ruff mypy
+          pip install -q pytest hypothesis matplotlib ruff mypy pyyaml jsonschema types-PyYAML
       - name: Rust tests & strict clippy
         working-directory: engines/rust
         run: |
           cargo test --release
           cargo clippy --all-targets -- -D warnings
           cargo run --release -- --json > /dev/null
-      - name: ISO C11 + C++23 with ASan & UBSan + 100k Fuzzing
+      - name: ISO C11 + C++23 with ASan & UBSan + 100k Fuzzing + Symbolic CBMC
         run: |
           gcc -std=c11 -Wall -Wextra -Werror -O2 -fsanitize=address,undefined engines/c11/stab_verify.c -lm -o /tmp/stab_verify_asan
           /tmp/stab_verify_asan --fuzz 100000 --json > /dev/null
           g++ -std=c++23 -Wall -Wextra -Werror -O2 -fsanitize=address,undefined engines/cpp23/tqd_cocycle.cpp -o /tmp/tqd_cocycle_asan
           /tmp/tqd_cocycle_asan --json > /dev/null
+          cbmc -DCBMC engines/c11/fuzz_radon.c --bounds-check --pointer-check --signed-overflow-check
       - name: x86-64 NASM Assembly (ELF64) vs ISO C11 Differential Check
         working-directory: engines/asm
         run: |
           nasm -f elf64 walsh_radon_x64.asm -o walsh_radon_x64.o
           gcc -std=c11 -Wall -Wextra -Werror -O2 -fsanitize=address,undefined asm_bench_verify.c walsh_radon_fallback.c walsh_radon_x64.o -o asm_bench_verify
           ./asm_bench_verify --json > /dev/null
-      - name: Moonlab WASM, QGTL (ASan+UBSan), QRNG (ASan+UBSan), and Eshkol AD
+      - name: Moonlab WASM, QGTL (ASan+UBSan), QRNG (ASan+UBSan), Eshkol AD, TLA+ & 20-Seed Stats
         run: |
           node engines/quantum/moonlab_radon_verify.mjs --json > /dev/null
           gcc -std=c11 -O2 -fsanitize=address,undefined -Ithird_party/qgtl/include -Ithird_party/qgtl/stub engines/quantum/qgtl_radon_metric.c third_party/qgtl/src/quantum_geometric/distributed/differential_geometry.c -lm -o /tmp/qgtl_asan
@@ -122,20 +124,20 @@ jobs:
           gcc -std=gnu11 -D_GNU_SOURCE -O2 -fsanitize=address,undefined -D_USE_MATH_DEFINES -DM_PI=3.14159265358979323846 -DM_E=2.71828182845904523536 -Ithird_party/quantum_rng/src/quantum_rng -Ithird_party/quantum_rng/src/common engines/quantum/qrng_tqd_magic.c third_party/quantum_rng/src/quantum_rng/quantum_rng.c -lm -o /tmp/qrng_asan
           /tmp/qrng_asan --json > /dev/null
           python3 engines/eshkol/run_eshkol.py --json > /dev/null
+          python3 scripts/check_tla_model.py
+          python3 scripts/run_stats_study.py
       - name: Zig 0.17 unit tests (when Zig binary installed)
         run: |
           if command -v zig >/dev/null 2>&1; then
             cd engines/zig && zig build test && zig build run -- --json > /dev/null
           fi
-      - name: Python exact Fraction oracle, Hypothesis, 100% mutation suite & static analysis
+      - name: Python exact oracle, integrity tests, 9/9 mutation suite & zero-error ruff/mypy
         run: |
-          cd engines/python
-          pytest -v test_oracle.py
-          python3 mutation_test.py
-          cd ../..
+          pytest -v engines/python/test_oracle.py tests/test_repo_integrity.py
+          python3 engines/python/mutation_test.py
           python3 examples/quickstart_radon.py
-          ruff check engines/python scripts examples || true
-          mypy --ignore-missing-imports engines/python/clifford_radon_oracle.py || true
+          ruff check engines/python scripts examples tests
+          mypy engines/python scripts examples tests
 
   cross-platform-matrix:
     name: Cross-Platform Verification (${{ matrix.os }})
@@ -153,33 +155,33 @@ jobs:
         with:
           node-version: "22"
       - uses: dtolnay/rust-toolchain@stable
-      - name: Run Rust, Python Oracle, Moonlab WASM & Eshkol AD
+      - name: Run Rust, Python Oracle, Integrity, TLA+, Moonlab WASM & Eshkol AD
         run: |
-          pip install -q pytest hypothesis
+          pip install -q pytest hypothesis pyyaml jsonschema
           cd engines/rust
           cargo test --release
-          cd ../python
-          pytest -v test_oracle.py
-          python mutation_test.py
           cd ../..
+          pytest -v engines/python/test_oracle.py tests/test_repo_integrity.py
+          python engines/python/mutation_test.py
+          python scripts/check_tla_model.py
           node engines/quantum/moonlab_radon_verify.mjs
           python engines/eshkol/run_eshkol.py
 
   paper-manifest-provenance:
-    name: AMS-LaTeX, Clean-Room arXiv, Manifests, Audit & SLSA Provenance
+    name: AMS-LaTeX, Clean-Room arXiv, Manifests, Timestamps, Audit & SLSA Provenance
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Verify SHA-256 manifests, third-party checksums & cryptographic timestamps
+      - name: Verify SHA-256 manifests, RFC 3161 + OTS timestamps, citation parity & deep scan
         run: |
           sha256sum -c MANIFEST.sha256
           sha256sum -c data/MANIFEST.sha256
-          test -s MANIFEST.sha256.tsr
-          test -s MANIFEST.sha256.ots
           python3 scripts/generate_manifests.py --verify-only
+          python3 scripts/stamp_timestamps.py --verify --negative-test
+          python3 scripts/check_citations.py --parity-only
           python3 scripts/deep_hardening_scan.py
       - name: Build Standard v1.2.0 90-item audit & report-only secret scan
         run: |

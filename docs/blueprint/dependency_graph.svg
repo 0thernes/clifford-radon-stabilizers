@@ -33,12 +33,12 @@
   <text x="560" y="228" text-anchor="middle" fill="#ffffff" font-family="system-ui,sans-serif" font-size="13" font-weight="700">TQDObstruction (T4, T5a-T5d)</text>
   <text x="560" y="246" text-anchor="middle" fill="#e2e8f0" font-family="system-ui,sans-serif" font-size="10.5">Type-I TQD p+1 &amp; Else-Nayak SPT</text>
   <rect x="75" y="308" width="270" height="52" rx="8" fill="#9e1c5c" stroke="#0f172a" stroke-width="1.2"/>
-  <text x="210" y="330" text-anchor="middle" fill="#ffffff" font-family="system-ui,sans-serif" font-size="13" font-weight="700">AncillaSeparation (T3a-T3d)</text>
-  <text x="210" y="348" text-anchor="middle" fill="#e2e8f0" font-family="system-ui,sans-serif" font-size="10.5">Mod-3 Phase Trans. &amp; 6-Qudit CCZ</text>
-  <rect x="200" y="408" width="420" height="52" rx="8" fill="#114b36" stroke="#0f172a" stroke-width="1.2"/>
+  <text x="210" y="330" text-anchor="middle" fill="#ffffff" font-family="system-ui,sans-serif" font-size="13" font-weight="700">AncillaSeparation (T3a-T3g)</text>
+  <text x="210" y="348" text-anchor="middle" fill="#e2e8f0" font-family="system-ui,sans-serif" font-size="10.5">Exact Mod-3 Dichotomy &amp; 6-Qudit CCZ</text>
+  <rect x="180" y="408" width="460" height="52" rx="8" fill="#114b36" stroke="#0f172a" stroke-width="1.2"/>
   <text x="410" y="430" text-anchor="middle" fill="#ffffff" font-family="system-ui,sans-serif" font-size="13" font-weight="700">Challenge + PalomarSolution</text>
-  <text x="410" y="448" text-anchor="middle" fill="#e2e8f0" font-family="system-ui,sans-serif" font-size="10.5">20 Palomar Comparator Targets</text>
+  <text x="410" y="448" text-anchor="middle" fill="#e2e8f0" font-family="system-ui,sans-serif" font-size="10.5">23 Palomar Comparator Targets</text>
   <rect x="275" y="500" width="270" height="52" rx="8" fill="#22292f" stroke="#0f172a" stroke-width="1.2"/>
-  <text x="410" y="522" text-anchor="middle" fill="#ffffff" font-family="system-ui,sans-serif" font-size="13" font-weight="700">NonVacuity + Adversarial + VerifyAxioms</text>
-  <text x="410" y="540" text-anchor="middle" fill="#e2e8f0" font-family="system-ui,sans-serif" font-size="10.5">33/33 [propext, Classical.choice, Quot.sound]</text>
+  <text x="410" y="522" text-anchor="middle" fill="#ffffff" font-family="system-ui,sans-serif" font-size="13" font-weight="700">NonVacuity + Adversarial + VerifyAllDecls</text>
+  <text x="410" y="540" text-anchor="middle" fill="#e2e8f0" font-family="system-ui,sans-serif" font-size="10.5">37 named + ALL decls [propext, Classical.choice, Quot.sound]</text>
 </svg>

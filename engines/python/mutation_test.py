@@ -15,18 +15,18 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
-from typing import List, Tuple
 
-MUTANTS: List[Tuple[str, str, str]] = [
+MUTANTS: list[tuple[str, str, str]] = [
     ("M1_cgk_wrong_exponent", "p_pow = p ** (ell - 1)", "p_pow = p ** ell"),
     ("M2_radon_wrong_c_ortho", "c_ortho = 0 if ell == 1 else (p ** (ell - 1) - 1) // (p - 1)", "c_ortho = 0"),
     ("M3_dft3_wrong_inv18", "inv18 = pow(18, p - 2, p)", "inv18 = pow(12, p - 2, p)"),
     ("M4_tqd_drop_carry", "carry = (b + c) // p", "carry = (b + c) % p"),
     ("M5_carry_spt_shift_ineq", "return Fraction(1, p) if x > y else Fraction(0)", "return Fraction(1, p) if x > y + 1 else Fraction(0)"),
-    ("M6_qgt_drop_mean_sub", "val = sum((observables[a][i] - means[a]) * (observables[b][i] - means[b]) for i in range(n)) / n",
-     "val = sum(observables[a][i] * observables[b][i] for i in range(n)) / n"),
+    ("M6_qgt_drop_mean_sub", "acc += (observables[a][i] - means[a]) * (observables[b][i] - means[b])",
+     "acc += observables[a][i] * observables[b][i]"),
     ("M7_clifford_level_off_by_one", "return lvl", "return lvl + 1"),
     ("M8_mod1_identity_broken", "return Fraction(q.numerator % q.denominator, q.denominator)", "return q"),
+    ("M9_p3_4ancilla_wrong_sign", "+ f_neg[(x + y + z) % 3]", "+ f_pos[(x + y + z) % 3]"),
 ]
 
 

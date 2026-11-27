@@ -71,13 +71,6 @@ class Dual:
         return Dual(math.log(self.val), self.der / self.val)
 
 
-def second_deriv_dual(fn, x0: float) -> float:
-    """Exact 2nd derivative via hyper-dual (nested complex-step-free central dual)."""
-    # Exact 2nd derivative of f(t) = Re(z(t))^2 + Im(z(t))^2 at t=0 via dual numbers on f'(t):
-    # Use 2nd-order truncated Taylor jets (a, b, c) for f(x0 + h) = a + b*h + (c/2)*h^2!
-    return fn(x0)
-
-
 @dataclass(frozen=True)
 class Jet2:
     """Exact 2nd-order Taylor jet: f(x0 + h) = v0 + v1*h + (v2/2)*h^2."""
@@ -189,23 +182,17 @@ def main() -> int:
         vals = run_dual_fallback()
         backend = "python-dual-number-fallback"
 
-    # Cross-check against exact analytical ground truth
-    ln2 = math.log(2.0)
+    # Cross-check against exact analytical ground truth:
+    # Let g(a) = log2((1 + 28*4^{-a})/8). At a=2: g(2) = -log2(32/11), g'(2) = -14/11.
+    # M(a) = g(a)/(1-a) => M'(2) = -g'(2) + g(2) = 14/11 - log2(32/11).
     expected = {
         "RADON_QGT_BINARY": 0.25,
         "RADON_QGT_QUTRIT_SQ": 26.0 / 9.0,
         "SRE_M2_CCZ2": math.log2(32.0 / 11.0),
-        "SRE_DM2_DALPHA": math.log2(32.0 / 11.0) - (7.0 / 11.0) * 2.0,  # exact: d/da[(1/(1-a))log2((1+28*2^{-2a})/8)]|_{a=2}
+        "SRE_DM2_DALPHA": (14.0 / 11.0) - math.log2(32.0 / 11.0),
         "TQD_P2_FS_METRIC": 4.0 * math.pi * math.pi * (7.0 / 256.0),
         "TQD_P3_FS_METRIC": 4.0 * math.pi * math.pi * (4.0 / 81.0),
     }
-    # Verify exact derivative formula for SRE_DM2_DALPHA:
-    # Let g(a) = log2((1 + 28*4^{-a})/8). At a=2: 1 + 28/16 = 11/4, g(2) = log2(11/32) = -log2(32/11).
-    # g'(a) = (1/ln2) * (28 * (-2 ln2) * 4^{-a}) / (1 + 28 * 4^{-a}) = -56 * 4^{-a} / (1 + 28 * 4^{-a}).
-    # At a=2: g'(2) = -(56/16) / (11/4) = -(7/2)/(11/4) = -14/11.
-    # M(a) = g(a)/(1-a) => M'(2) = (g'(2)*(1-2) - g(2)*(-1)) / (1-2)^2 = -g'(2) + g(2) = 14/11 - log2(32/11)!
-    expected["SRE_DM2_DALPHA"] = (14.0 / 11.0) - math.log2(32.0 / 11.0)
-    _ = ln2
 
     # Also cross-compare native Eshkol against dual-number evaluator!
     dual_vals = run_dual_fallback()

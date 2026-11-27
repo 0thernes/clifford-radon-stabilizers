@@ -1,9 +1,18 @@
-# Build Standard v1.2.0 repository profile (`repo.yaml`)
+# SPDX-License-Identifier: Apache-2.0
+# Build Standard for LLMs v1.2.0 — Validated against repo-standard.schema.json (Draft 2020-12)
+standard: "1.2.0"
+name: "clifford-radon-stabilizers"
+description: "Machine-checked Lean 4.35.0 formalization (zero Mathlib, 23 Palomar targets) and 10-engine polyglot verification suite for Clifford-hierarchy stabilizer codes, finite-field Radon universality, modulo-3 ancilla transitions, and TQD obstructions."
+owner: "0thernes"
+year: 2026
+project_type: "research"
+stack: ["rust", "zig", "c-cpp", "python", "node", "other"] # other: Lean 4.35.0, NASM x86-64, Eshkol, AMS-LaTeX
+
 flags:
   public: true
-  package: false
+  package: true
   visual: true
-  ui: false
+  ui: true
   native: true
   ai: false
   personal_data: false
@@ -18,18 +27,20 @@ flags:
   formal: true
 
 items:
-  A19: { status: done, note: "GitHub About description, homepage URL, and research topics configured on public repo" }
-  B03: { status: done, note: "Deterministic pinned seeds (SplitMix64, xoshiro256**, QRNG seeded replay verified bit-exact) + deterministic LF manifests" }
-  B05: { status: done, note: "Every claim C1-C8 in CLAIMS.md has explicit falsifiable test and refutation criteria" }
-  B06: { status: done, note: "8 Lean adversarial boundary refutations (AdversarialTests.lean) + live negative axiom tamper rejection" }
-  B07: { status: done, note: "Regression tests added for exact M_2 = log2(32/11), L=2 2-gon cancellation level p-1, and 6-qubit stabilizer fidelity" }
-  B08: { status: done, note: "Frozen golden JSON outputs in data/ with SHA-256 verification in data/MANIFEST.sha256" }
-  B11: { status: done, note: "10-engine polyglot differential harness (engines/python/run_all_engines.py) asserts 100% cross-engine agreement" }
-  B12: { status: done, note: "Clean-room Python exact Fraction oracle (engines/python/clifford_radon_oracle.py) serves as independent reference oracle" }
-  B14: { status: done, note: "Metamorphic invariants verified across affine Clifford lifts (SRE invariance) and prime scalings (p-mul level drop)" }
-  B20: { status: done, note: "Exact i128/Fraction arithmetic in algebraic engines; IEEE-754 statevector & QGTL errors bounded <= 1.33e-15" }
-  B24: { status: done, note: "Core theorems formalized in Lean 4.35.0 (zero Mathlib) and cross-verified in #![forbid(unsafe_code)] Rust & Zig" }
-  B28: { status: done, note: "QRNG 100k-shot controls verified with uniform baseline vs exact dual-basis magic spectrum and exact seeded replay" }
-  B29: { status: done, note: "Chi-squared goodness-of-fit test (chi2_df7 = 8.3962, p ~ 0.30) and exact L1=0.009615 Born convergence check" }
-  B30: { status: done, note: "Exact effect sizes reported: ancilla separation r_ab - r_nonab >= 1 for p=3, p==2 mod 3; TQD level gap (p+1)-3 = p-2" }
-  B31: { status: done, note: "Exhaustive deterministic enumeration across all prime dimensions p <= 43 and ell <= 16 eliminates multiple-testing p-hacking" }
+  A19: { status: done, note: "GitHub About description, homepage URL, and 10 topics configured live via gh repo edit." }
+  A38: { status: done, note: "WCAG 2.2 AA static observatory & blueprint (skip link, aria-live, keyboard focus-visible, prefers-reduced-motion, strict CSP, en-US locale)." }
+  B03: { status: done, note: "Deterministic SplitMix64 (Rust), xoshiro256** (C11), seeded quantum_rng exact replay check, derandomized Hypothesis, and deterministic tar/gzip mtime." }
+  B05: { status: done, note: "Every claim C1-C8 in CLAIMS.md has falsifiable Lean theorems/refutations and polyglot engine tests." }
+  B06: { status: done, note: "8 Lean adversarial refutations, C11/QRNG negative 1-bit-flip syndrome control, TLA+ negative mutant, timestamp negative tamper test, and pytest ValueError tests." }
+  B07: { status: done, note: "Named regression tests in tests/test_repo_integrity.py and engines/python/test_oracle.py covering RT-01 through RT-12." }
+  B08: { status: done, note: "Golden algebraic/numerical assertions in tests/test_repo_integrity.py verified against frozen data/*.json and SHA-256 manifests." }
+  B11: { status: done, note: "10-engine differential harness (engines/python/run_all_engines.py) cross-verifies Rust, Zig, C11, C++23, NASM x64, Python, Moonlab, QGTL, QRNG, and Eshkol." }
+  B12: { status: done, note: "Clean-room arbitrary-precision Python Fraction oracle (engines/python/clifford_radon_oracle.py) cross-validates all native engines." }
+  B14: { status: done, note: "Metamorphic invariance tests in engines/python/test_oracle.py (global phase shift, domain translation, phase negation preserve exact Clifford level)." }
+  B20: { status: done, note: "Exact integer/QPhase arithmetic in Lean/Rust/Zig/C++23/NASM/Python; complex double tolerances <= 1e-12 verified against analytical exact values in C11/Moonlab/QGTL/Eshkol." }
+  B24: { status: n/a, note: "Formal proofs are machine-checked in Lean 4.35.0 (B22); native engines are Rust/Zig/C/C++/ASM rather than Verus/F*/Dafny." }
+  B28: { status: done, note: "Pre-registered 20-seed paired + true-null control QRNG study (scripts/run_stats_study.py -> data/stats_study.json, 400,000 shots per arm)." }
+  B29: { status: done, note: "Two-sided 10,000-resample paired sign-flip permutation significance tests across H1, H2, and true-null calibration arm H0." }
+  B30: { status: done, note: "Mean differences, paired Cohen's d_z, and seeded 10,000-resample bootstrap 95% confidence intervals in data/stats_study.json." }
+  B31: { status: done, note: "Holm-Bonferroni family-wise error rate correction (alpha=0.01) across all three pre-registered hypotheses." }
+  B44: { status: partial, note: "Clean-clone automated replication verified on Ubuntu, macOS, and Windows CI runners and author workstation; external third-party human replication pending (see REPLICATION.md)." }

@@ -1,7 +1,11 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
 # Copyright (c) 2026 Alexander Stephen Donahue
-"""Strict Lean 4 axiom auditor, README/CLAIMS consistency checker, and live negative tamper rejection test."""
+"""Verify Lean 4.35.0 `#print axioms` output against strictly standard axioms
+`{propext, Classical.choice, Quot.sound}`, enforce verbatim parity with the
+`README.md` `#print axioms` disclosure block (Playbook v1.3 #4), and run a
+live negative tamper test injecting a forged axiom to confirm rejection.
+"""
 
 from __future__ import annotations
 
@@ -11,82 +15,127 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-
 ROOT = Path(__file__).resolve().parents[1]
 LEAN_DIR = ROOT / "lean"
-PERMITTED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
-EXPECTED_DECL_COUNT = 33
+README_PATH = ROOT / "README.md"
+
+ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
+
+EXPECTED_DECLS = [
+    "CliffordRadon.Palomar.prove_t1a",
+    "CliffordRadon.Palomar.prove_t1b",
+    "CliffordRadon.Palomar.prove_t1c",
+    "CliffordRadon.Palomar.prove_t1d",
+    "CliffordRadon.Palomar.prove_t2a",
+    "CliffordRadon.Palomar.prove_t2b",
+    "CliffordRadon.Palomar.prove_t2c",
+    "CliffordRadon.Palomar.prove_t3a",
+    "CliffordRadon.Palomar.prove_t3b",
+    "CliffordRadon.Palomar.prove_t3c",
+    "CliffordRadon.Palomar.prove_t3d",
+    "CliffordRadon.Palomar.prove_t3e",
+    "CliffordRadon.Palomar.prove_t3f",
+    "CliffordRadon.Palomar.prove_t3g",
+    "CliffordRadon.Palomar.prove_t4",
+    "CliffordRadon.Palomar.prove_t5a",
+    "CliffordRadon.Palomar.prove_t5b",
+    "CliffordRadon.Palomar.prove_t5c",
+    "CliffordRadon.Palomar.prove_t5d",
+    "CliffordRadon.Palomar.prove_t6a",
+    "CliffordRadon.Palomar.prove_t6b",
+    "CliffordRadon.Palomar.prove_t6c",
+    "CliffordRadon.Palomar.prove_all_clifford_radon_theorems",
+    "CliffordRadon.faithfulMomentRing_chi_nontriv",
+    "CliffordRadon.nonvacuity_pillar1_orbit_and_cgk",
+    "CliffordRadon.nonvacuity_pillar2_conjecture_B5",
+    "CliffordRadon.nonvacuity_pillar3_ancilla_transition",
+    "CliffordRadon.nonvacuity_pillar4_5_tqd_and_spt",
+    "CliffordRadon.nonvacuity_pillar6_qgt_and_sre",
+    "CliffordRadon.refute_tqd_p2_in_level2",
+    "CliffordRadon.refute_tqd_p3_in_level3",
+    "CliffordRadon.refute_ccz2_3ancilla",
+    "CliffordRadon.refute_ccz3_3ancilla",
+    "CliffordRadon.refute_ccz5_3ancilla",
+    "CliffordRadon.refute_qubit_ccz_trivial_direction",
+    "CliffordRadon.refute_carry_p2_open_constant",
+    "CliffordRadon.refute_nonabelian_ccz_commutes_p2",
+]
+
+AXIOM_LINE_RE = re.compile(r"^'([^']+)'\s+depends on axioms:\s*\[([^\]]*)\]\s*$")
+NO_AXIOM_RE = re.compile(r"^'([^']+)'\s+does not depend on any axioms\s*$")
 
 
-def check_axiom_output(text: str) -> None:
-    pattern = re.compile(r"^'([^']+)' depends on axioms: \[([^\]]*)\]$", re.M)
-    matches = pattern.findall(text)
-    if len(matches) != EXPECTED_DECL_COUNT:
-        raise AssertionError(
-            f"Expected {EXPECTED_DECL_COUNT} audited declarations, found {len(matches)}"
-        )
-    for decl, ax_str in matches:
-        axioms = {a.strip() for a in ax_str.split(",") if a.strip()}
-        forbidden = axioms - PERMITTED_AXIOMS
+def parse_axiom_output(text: str) -> dict[str, set[str]]:
+    found: dict[str, set[str]] = {}
+    for raw in text.splitlines():
+        line = raw.strip()
+        m1 = AXIOM_LINE_RE.match(line)
+        if m1:
+            axs = {a.strip() for a in m1.group(2).split(",") if a.strip()}
+            found[m1.group(1)] = axs
+            continue
+        m2 = NO_AXIOM_RE.match(line)
+        if m2:
+            found[m2.group(1)] = set()
+    return found
+
+
+def verify_axiom_text(text: str, check_readme: bool = True) -> None:
+    parsed = parse_axiom_output(text)
+    missing = [d for d in EXPECTED_DECLS if d not in parsed]
+    if missing:
+        raise AssertionError(f"Missing expected #print axioms declarations: {missing}")
+
+    for decl, axs in parsed.items():
+        forbidden = axs - ALLOWED_AXIOMS
         if forbidden:
-            raise AssertionError(f"Declaration '{decl}' uses forbidden axioms: {sorted(forbidden)}")
-    print(f"AXIOM AUDIT PASS: {len(matches)}/{EXPECTED_DECL_COUNT} declarations strictly within {sorted(PERMITTED_AXIOMS)}")
+            raise AssertionError(f"Forbidden axioms in {decl}: {sorted(forbidden)}")
+
+    if check_readme and README_PATH.exists():
+        readme = README_PATH.read_text(encoding="utf-8")
+        # Require verbatim axiom lines for every audited declaration inside README.md!
+        live_lines = [ln.strip() for ln in text.splitlines() if AXIOM_LINE_RE.match(ln.strip()) or NO_AXIOM_RE.match(ln.strip())]
+        missing_in_readme = [ln for ln in live_lines if ln not in readme]
+        if missing_in_readme:
+            raise AssertionError(
+                f"README.md verbatim #print axioms block out of sync ({len(missing_in_readme)} lines missing, first: {missing_in_readme[0]})"
+            )
 
 
 def run_live_negative_tamper_test() -> None:
-    """Injects a custom `axiom forged_tamper : False` in a temporary Lean file importing PalomarSolution
-    and verifies that our axiom checker strictly REJECTS the tampered proof."""
-    tamper_src = (
-        "module\n"
-        "import Challenge\n"
-        "axiom forged_tamper : False\n"
-        "theorem tampered_t4 : Challenge.T4Stmt := False.elim forged_tamper\n"
-        "#print axioms tampered_t4\n"
-    )
-    with tempfile.NamedTemporaryFile("w", suffix=".lean", dir=str(LEAN_DIR), delete=False, encoding="utf-8") as tf:
-        tf.write(tamper_src)
-        tmp_path = Path(tf.name)
-    try:
+    with tempfile.TemporaryDirectory(prefix="axiom_tamper_") as tmp:
+        tamper_file = Path(tmp) / "TamperProbe.lean"
+        tamper_file.write_text(
+            "axiom forged_tamper : False\n"
+            "theorem tampered_probe : False := forged_tamper\n"
+            "#print axioms tampered_probe\n",
+            encoding="utf-8",
+        )
         proc = subprocess.run(
-            ["lake", "env", "lean", str(tmp_path)],
+            ["lake", "env", "lean", str(tamper_file)],
             cwd=str(LEAN_DIR),
             capture_output=True,
             text=True,
             check=True,
         )
-        out = proc.stdout + "\n" + proc.stderr
-        m = re.search(r"'[^']*tampered_t4' depends on axioms: \[([^\]]*)\]", out)
-        if not m:
-            raise AssertionError(f"Tamper test did not emit #print axioms output: {out}")
-        axioms = {a.strip() for a in m.group(1).split(",") if a.strip()}
-        forbidden = axioms - PERMITTED_AXIOMS
-        if "forged_tamper" not in forbidden:
-            raise AssertionError(f"Tamper detector failed to catch forged_tamper: {axioms}")
-        print(f"LIVE NEGATIVE TAMPER TEST PASS: forged axiom strictly rejected ({sorted(forbidden)})")
-    finally:
-        tmp_path.unlink(missing_ok=True)
-
-
-def check_readme_and_claims() -> None:
-    readme = (ROOT / "README.md").read_text(encoding="utf-8")
-    claims = (ROOT / "CLAIMS.md").read_text(encoding="utf-8")
-    for token in ("propext", "Classical.choice", "Quot.sound", "33 / 33", "[OPEN]"):
-        if token not in readme:
-            raise AssertionError(f"README.md missing required transparency/axiom token: {token}")
-    for token in ("propext", "Classical.choice", "Quot.sound", "What Would Prove Us Wrong", "[OPEN]"):
-        if token not in claims:
-            raise AssertionError(f"CLAIMS.md missing required token: {token}")
-    print("README.md & CLAIMS.md axiom/boundary consistency: PASS")
+        parsed = parse_axiom_output(proc.stdout)
+        probe_matches = {k: v for k, v in parsed.items() if k.endswith("tampered_probe")}
+        if not probe_matches:
+            raise AssertionError(f"Tamper test could not parse output:\n{proc.stdout}")
+        rejected = any(bool(axs - ALLOWED_AXIOMS) for axs in probe_matches.values())
+        if not rejected:
+            raise AssertionError("NEGATIVE TAMPER TEST FAILED: forged_tamper was NOT rejected!")
 
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--verify-file", type=Path, default=None, help="Path to saved VerifyAxioms.lean output")
-    parser.add_argument("--run-tamper-test", action="store_true", help="Run live negative axiom tamper rejection test")
+    parser.add_argument("--verify-file", type=Path, help="Pre-captured VerifyAxioms.lean stdout file")
+    parser.add_argument("--skip-readme", action="store_true", help="Skip README verbatim check")
+    parser.add_argument("--run-tamper-test", action="store_true", help="Run live forged-axiom negative test")
     args = parser.parse_args()
 
-    if args.verify_file is not None:
-        text = args.verify_file.read_text(encoding="utf-8")
+    if args.verify_file:
+        out = args.verify_file.read_text(encoding="utf-8")
     else:
         proc = subprocess.run(
             ["lake", "env", "lean", "VerifyAxioms.lean"],
@@ -95,12 +144,14 @@ def main() -> int:
             text=True,
             check=True,
         )
-        text = proc.stdout + "\n" + proc.stderr
+        out = proc.stdout
 
-    check_axiom_output(text)
-    check_readme_and_claims()
+    verify_axiom_text(out, check_readme=not args.skip_readme)
+    print(f"Axiom Gate PASS: {len(EXPECTED_DECLS)}/{len(EXPECTED_DECLS)} declarations strictly within {sorted(ALLOWED_AXIOMS)}.")
+
     if args.run_tamper_test:
         run_live_negative_tamper_test()
+        print("Live Negative Tamper Gate PASS: injected `forged_tamper` axiom strictly rejected.")
     return 0
 
 

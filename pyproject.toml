@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "clifford-radon-stabilizers"
+version = "1.1.0"
+description = "Lean 4.35.0 formalization and 10-engine polyglot verification suite for Clifford-hierarchy stabilizer codes, finite-field Radon universality, and twisted quantum double obstructions."
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "Apache-2.0"}
+authors = [
+  {name = "Alexander Stephen Donahue", email = "0_0@0thernes.art"}
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+  "hypothesis>=6.100",
+  "matplotlib>=3.8",
+  "numpy>=1.26",
+  "pyyaml>=6.0",
+  "jsonschema>=4.20",
+  "ruff>=0.6",
+  "mypy>=1.10",
+]
+
+[tool.setuptools]
+py-modules = []
+
+[tool.ruff]
+target-version = "py39"
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.9"
+ignore_missing_imports = true
+warn_unused_ignores = true
+
+[tool.pytest.ini_options]
+testpaths = ["engines/python", "tests"]
+pythonpath = ["engines/python"]

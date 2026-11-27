@@ -1,0 +1,53 @@
+# SPDX-License-Identifier: Apache-2.0
+# Palomar / Playbook v1.3 Formalization Manifest
+schema_version: "1.0"
+name: "clifford-radon-stabilizers"
+version: "1.1.0"
+author: "Alexander Stephen Donahue"
+orcid: "0009-0006-8168-9648"
+license: "Apache-2.0"
+lean_toolchain: "leanprover/lean4:v4.35.0"
+mathlib_dependency: false
+external_lake_dependencies: []
+lean_root: "lean"
+challenge_module: "PalomarChallenge"
+solution_module: "PalomarSolution"
+statement_only_module: "Challenge"
+comparator_config: "lean/comparator.json"
+axiom_audit_files:
+  - "lean/VerifyAxioms.lean"
+  - "lean/VerifyAllDecls.lean"
+non_vacuity_module: "CliffordRadon.NonVacuity"
+adversarial_tests_module: "CliffordRadon.AdversarialTests"
+statement_fidelity_doc: "lean/STATEMENT_FIDELITY.md"
+permitted_axioms:
+  - "propext"
+  - "Classical.choice"
+  - "Quot.sound"
+target_count: 23
+targets:
+  - "CliffordRadon.Palomar.prove_t1a"
+  - "CliffordRadon.Palomar.prove_t1b"
+  - "CliffordRadon.Palomar.prove_t1c"
+  - "CliffordRadon.Palomar.prove_t1d"
+  - "CliffordRadon.Palomar.prove_t2a"
+  - "CliffordRadon.Palomar.prove_t2b"
+  - "CliffordRadon.Palomar.prove_t2c"
+  - "CliffordRadon.Palomar.prove_t3a"
+  - "CliffordRadon.Palomar.prove_t3b"
+  - "CliffordRadon.Palomar.prove_t3c"
+  - "CliffordRadon.Palomar.prove_t3d"
+  - "CliffordRadon.Palomar.prove_t3e"
+  - "CliffordRadon.Palomar.prove_t3f"
+  - "CliffordRadon.Palomar.prove_t3g"
+  - "CliffordRadon.Palomar.prove_t4"
+  - "CliffordRadon.Palomar.prove_t5a"
+  - "CliffordRadon.Palomar.prove_t5b"
+  - "CliffordRadon.Palomar.prove_t5c"
+  - "CliffordRadon.Palomar.prove_t5d"
+  - "CliffordRadon.Palomar.prove_t6a"
+  - "CliffordRadon.Palomar.prove_t6b"
+  - "CliffordRadon.Palomar.prove_t6c"
+  - "CliffordRadon.Palomar.prove_all_clifford_radon_theorems"
+open_problems_explicitly_unclaimed:
+  - "Conjecture V.4 (Conjecture I.2) of Fechisin et al. arXiv:2610.00464v1 (bulk 2D FDQC phase lower bound)"

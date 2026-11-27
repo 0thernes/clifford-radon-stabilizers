@@ -9,11 +9,13 @@ import CliffordRadon.AdversarialTests
 /-!
 # Strict Kernel Axiom Audit (`VerifyAxioms.lean`)
 
-Prints exact transitive axiom footprints for all 20 Palomar headline targets
-(`T1a`–`T6c` + `ALL`), all 5 pillar non-vacuity witnesses, and all 8 adversarial
-boundary refutations (33 declarations total). Every single declaration must depend
-ONLY on a subset of `{propext, Classical.choice, Quot.sound}` (zero `sorryAx`,
-zero `Lean.ofReduceBool`, zero custom axioms).
+Prints exact transitive axiom footprints for all 23 Palomar headline targets
+(`T1a`–`T6c`, including `T3e` universal 4-ancilla upper bound, `T3f` universal
+2-ancilla impossibility, `T3g` affine-shift mod-3 obstruction, plus `ALL`),
+all 6 non-vacuity witnesses (including faithful-character `MomentRing`), and
+all 8 adversarial boundary refutations (37 named declarations total). Every
+single declaration must depend ONLY on a subset of `{propext, Classical.choice, Quot.sound}`
+(zero `sorryAx`, zero `Lean.ofReduceBool`, zero custom axioms).
 -/
 
 #print axioms CliffordRadon.Palomar.prove_t1a
@@ -27,6 +29,9 @@ zero `Lean.ofReduceBool`, zero custom axioms).
 #print axioms CliffordRadon.Palomar.prove_t3b
 #print axioms CliffordRadon.Palomar.prove_t3c
 #print axioms CliffordRadon.Palomar.prove_t3d
+#print axioms CliffordRadon.Palomar.prove_t3e
+#print axioms CliffordRadon.Palomar.prove_t3f
+#print axioms CliffordRadon.Palomar.prove_t3g
 #print axioms CliffordRadon.Palomar.prove_t4
 #print axioms CliffordRadon.Palomar.prove_t5a
 #print axioms CliffordRadon.Palomar.prove_t5b
@@ -37,6 +42,7 @@ zero `Lean.ofReduceBool`, zero custom axioms).
 #print axioms CliffordRadon.Palomar.prove_t6c
 #print axioms CliffordRadon.Palomar.prove_all_clifford_radon_theorems
 
+#print axioms CliffordRadon.faithfulMomentRing_chi_nontriv
 #print axioms CliffordRadon.nonvacuity_pillar1_orbit_and_cgk
 #print axioms CliffordRadon.nonvacuity_pillar2_conjecture_B5
 #print axioms CliffordRadon.nonvacuity_pillar3_ancilla_transition

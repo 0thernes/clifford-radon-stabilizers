@@ -1946,6 +1946,185 @@ theorem ccz_mod3_dft_collapse {p : Nat} (hp : IsPrime p) (hp1 : p % 3 = 1) :
 /-! ## 4. Theorem 3d: Modulo-3 Phase Transition — Negative Branch (`p = 3` or `p ≡ 2 (mod 3) ⇒ r_{ab} ≥ 4`) -/
 
 /--
+**2-Term / Support-Nonvanishing Lemma over `𝔽_p` (ALL primes `p`)**:
+In any solution to the 7 mixed cubic equations with 3 directions over `𝔽_p`, EVERY single
+term `lam m * a m * b m * c m` MUST be nonzero mod `p`. In particular, no 2-ancilla solution
+exists for ANY prime `p` (even when `p ≡ 1 (mod 3)`!).
+-/
+private theorem seven_eq_all_nonzero {p : Nat} (hp : IsPrime p)
+    (lam a b c : Fin 3 → Nat)
+    (h111 : (lam 0 * a 0 * b 0 * c 0 + lam 1 * a 1 * b 1 * c 1 + lam 2 * a 2 * b 2 * c 2) % p = 1)
+    (h210 : (lam 0 * a 0 * a 0 * b 0 + lam 1 * a 1 * a 1 * b 1 + lam 2 * a 2 * a 2 * b 2) % p = 0)
+    (h120 : (lam 0 * a 0 * b 0 * b 0 + lam 1 * a 1 * b 1 * b 1 + lam 2 * a 2 * b 2 * b 2) % p = 0)
+    (h201 : (lam 0 * a 0 * a 0 * c 0 + lam 1 * a 1 * a 1 * c 1 + lam 2 * a 2 * a 2 * c 2) % p = 0)
+    (h102 : (lam 0 * a 0 * c 0 * c 0 + lam 1 * a 1 * c 1 * c 1 + lam 2 * a 2 * c 2 * c 2) % p = 0)
+    (h021 : (lam 0 * b 0 * b 0 * c 0 + lam 1 * b 1 * b 1 * c 1 + lam 2 * b 2 * b 2 * c 2) % p = 0)
+    (h012 : (lam 0 * b 0 * c 0 * c 0 + lam 1 * b 1 * c 1 * c 1 + lam 2 * b 2 * c 2 * c 2) % p = 0) :
+    ∀ m : Fin 3, ¬ ((p : Int) ∣ ((lam m : Int) * (a m : Int) * (b m : Int) * (c m : Int))) := by
+  have hp_int_dvd_mul : ∀ x y : Int, (p : Int) ∣ x * y → (p : Int) ∣ x ∨ (p : Int) ∣ y := by
+    intro x y ⟨k, hk⟩
+    have hna : p ∣ x.natAbs * y.natAbs := by
+      refine ⟨k.natAbs, ?_⟩
+      have := congrArg Int.natAbs hk
+      rw [Int.natAbs_mul, Int.natAbs_mul, Int.natAbs_natCast] at this; exact this
+    rcases hp.dvd_mul hna with ⟨q, hq⟩ | ⟨q, hq⟩
+    · left
+      by_cases hx : x ≥ 0
+      · have h1 : ((x.natAbs : Nat) : Int) = x := by omega
+        rw [hq, Int.natCast_mul] at h1; exact ⟨(q : Int), by omega⟩
+      · have h1 : ((x.natAbs : Nat) : Int) = -x := by omega
+        rw [hq, Int.natCast_mul] at h1; exact ⟨-(q : Int), by grind⟩
+    · right
+      by_cases hy : y ≥ 0
+      · have h1 : ((y.natAbs : Nat) : Int) = y := by omega
+        rw [hq, Int.natCast_mul] at h1; exact ⟨(q : Int), by omega⟩
+      · have h1 : ((y.natAbs : Nat) : Int) = -y := by omega
+        rw [hq, Int.natCast_mul] at h1; exact ⟨-(q : Int), by grind⟩
+  have hmod_to_dvd : ∀ n : Nat, n % p = 0 → (p : Int) ∣ (n : Int) := by
+    intro n h0
+    obtain ⟨k, hk⟩ := Nat.dvd_of_mod_eq_zero h0
+    exact ⟨(k : Int), by rw [hk, Int.natCast_mul]⟩
+  have hnot_dvd_one : ¬ ((p : Int) ∣ (1 : Int)) := by
+    rintro ⟨k, hk⟩; have hp2 := hp.1
+    by_cases hk1 : k ≥ 1
+    · have : (p : Int) * k ≥ (p : Int) * 1 := Int.mul_le_mul_of_nonneg_left hk1 (by omega); omega
+    · by_cases hkm : k ≤ -1
+      · have : (p : Int) * k ≤ (p : Int) * (-1) := Int.mul_le_mul_of_nonneg_left hkm (by omega); omega
+      · have hk0 : k = 0 := by omega
+        rw [hk0] at hk; simp at hk
+  let L : Fin 3 → Int := fun m => (lam m : Int)
+  let A : Fin 3 → Int := fun m => (a m : Int)
+  let B : Fin 3 → Int := fun m => (b m : Int)
+  let C : Fin 3 → Int := fun m => (c m : Int)
+  have e111 : (p : Int) ∣ (L 0 * A 0 * B 0 * C 0 + L 1 * A 1 * B 1 * C 1 + L 2 * A 2 * B 2 * C 2 - 1) := by
+    have hdm := Nat.div_add_mod (lam 0 * a 0 * b 0 * c 0 + lam 1 * a 1 * b 1 * c 1 + lam 2 * a 2 * b 2 * c 2) p
+    rw [h111] at hdm
+    have hc : ((p * ((lam 0 * a 0 * b 0 * c 0 + lam 1 * a 1 * b 1 * c 1 + lam 2 * a 2 * b 2 * c 2) / p) + 1 : Nat) : Int) =
+              ((lam 0 * a 0 * b 0 * c 0 + lam 1 * a 1 * b 1 * c 1 + lam 2 * a 2 * b 2 * c 2 : Nat) : Int) := congrArg Nat.cast hdm
+    simp only [Int.natCast_add, Int.natCast_mul] at hc
+    exact ⟨((lam 0 * a 0 * b 0 * c 0 + lam 1 * a 1 * b 1 * c 1 + lam 2 * a 2 * b 2 * c 2) / p : Nat), by dsimp only [L, A, B, C]; grind⟩
+  have e210 : (p : Int) ∣ (L 0 * A 0 * A 0 * B 0 + L 1 * A 1 * A 1 * B 1 + L 2 * A 2 * A 2 * B 2) := by
+    have := hmod_to_dvd _ h210; simp only [Int.natCast_add, Int.natCast_mul] at this; exact this
+  have e120 : (p : Int) ∣ (L 0 * A 0 * B 0 * B 0 + L 1 * A 1 * B 1 * B 1 + L 2 * A 2 * B 2 * B 2) := by
+    have := hmod_to_dvd _ h120; simp only [Int.natCast_add, Int.natCast_mul] at this; exact this
+  have e201 : (p : Int) ∣ (L 0 * A 0 * A 0 * C 0 + L 1 * A 1 * A 1 * C 1 + L 2 * A 2 * A 2 * C 2) := by
+    have := hmod_to_dvd _ h201; simp only [Int.natCast_add, Int.natCast_mul] at this; exact this
+  have e102 : (p : Int) ∣ (L 0 * A 0 * C 0 * C 0 + L 1 * A 1 * C 1 * C 1 + L 2 * A 2 * C 2 * C 2) := by
+    have := hmod_to_dvd _ h102; simp only [Int.natCast_add, Int.natCast_mul] at this; exact this
+  have e021 : (p : Int) ∣ (L 0 * B 0 * B 0 * C 0 + L 1 * B 1 * B 1 * C 1 + L 2 * B 2 * B 2 * C 2) := by
+    have := hmod_to_dvd _ h021; simp only [Int.natCast_add, Int.natCast_mul] at this; exact this
+  have e012 : (p : Int) ∣ (L 0 * B 0 * C 0 * C 0 + L 1 * B 1 * C 1 * C 1 + L 2 * B 2 * C 2 * C 2) := by
+    have := hmod_to_dvd _ h012; simp only [Int.natCast_add, Int.natCast_mul] at this; exact this
+  have h2term : ∀ (l1 a1 b1 c1 l2 a2 b2 c2 : Int),
+      (p : Int) ∣ (l1 * a1 * b1 * c1 + l2 * a2 * b2 * c2 - 1) →
+      (p : Int) ∣ (l1 * a1 * a1 * b1 + l2 * a2 * a2 * b2) →
+      (p : Int) ∣ (l1 * a1 * b1 * b1 + l2 * a2 * b2 * b2) →
+      (p : Int) ∣ (l1 * a1 * a1 * c1 + l2 * a2 * a2 * c2) →
+      (p : Int) ∣ (l1 * a1 * c1 * c1 + l2 * a2 * c2 * c2) →
+      False := by
+    intro l1 a1 b1 c1 l2 a2 b2 c2 h1 h2 h3 h4 h5
+    have hdetC : (p : Int) ∣ (l2 * a2 * c2 * (a2 * c1 - a1 * c2)) := by
+      obtain ⟨k4, hk4⟩ := h4; obtain ⟨k5, hk5⟩ := h5; refine ⟨c1 * k4 - a1 * k5, ?_⟩; grind
+    have hterm_nz : ∀ (u1 v1 w1 z1 u2 v2 w2 z2 : Int),
+        (p : Int) ∣ (u1 * v1 * w1 * z1 + u2 * v2 * w2 * z2 - 1) →
+        (p : Int) ∣ (u1 * v1 * v1 * w1 + u2 * v2 * v2 * w2) →
+        (p : Int) ∣ (u1 * v1 * v1 * z1 + u2 * v2 * v2 * z2) →
+        ¬ ((p : Int) ∣ (u2 * v2 * w2 * z2)) := by
+      intro u1 v1 w1 z1 u2 v2 w2 z2 g1 g2 g3 hd2
+      have hd1 : (p : Int) ∣ (u1 * v1 * w1 * z1 - 1) := by
+        obtain ⟨k1, hk1⟩ := g1; obtain ⟨k2, hk2⟩ := hd2; exact ⟨k1 - k2, by grind⟩
+      have hnz1 : ¬ ((p : Int) ∣ (u1 * v1 * w1 * z1)) := fun h => by
+        obtain ⟨k1, hk1⟩ := hd1; obtain ⟨k2, hk2⟩ := h; exact hnot_dvd_one ⟨k2 - k1, by grind⟩
+      have hnz_v1 : ¬ ((p : Int) ∣ v1) := fun h => hnz1 (by obtain ⟨k, hk⟩ := h; exact ⟨k * u1 * w1 * z1, by grind⟩)
+      have hnz_u1v1w1 : ¬ ((p : Int) ∣ (u1 * v1 * w1)) := fun h => hnz1 (by obtain ⟨k, hk⟩ := h; exact ⟨k * z1, by grind⟩)
+      have hnz_u1v1z1 : ¬ ((p : Int) ∣ (u1 * v1 * z1)) := fun h => hnz1 (by obtain ⟨k, hk⟩ := h; exact ⟨k * w1, by grind⟩)
+      rcases hp_int_dvd_mul _ _ hd2 with h123 | hz2
+      · rcases hp_int_dvd_mul _ _ h123 with h12 | hw2
+        · have : (p : Int) ∣ v1 * (u1 * v1 * w1) := by
+            obtain ⟨k2, hk2⟩ := g2; obtain ⟨k0, hk0⟩ := h12; exact ⟨k2 - k0 * v2 * w2, by grind⟩
+          rcases hp_int_dvd_mul _ _ this with hv1 | hrest
+          · exact hnz_v1 hv1
+          · exact hnz_u1v1w1 hrest
+        · have : (p : Int) ∣ v1 * (u1 * v1 * w1) := by
+            obtain ⟨k2, hk2⟩ := g2; obtain ⟨k0, hk0⟩ := hw2; exact ⟨k2 - k0 * u2 * v2 * v2, by grind⟩
+          rcases hp_int_dvd_mul _ _ this with hv1 | hrest
+          · exact hnz_v1 hv1
+          · exact hnz_u1v1w1 hrest
+      · have : (p : Int) ∣ v1 * (u1 * v1 * z1) := by
+          obtain ⟨k3, hk3⟩ := g3; obtain ⟨k0, hk0⟩ := hz2; exact ⟨k3 - k0 * u2 * v2 * v2, by grind⟩
+        rcases hp_int_dvd_mul _ _ this with hv1 | hrest
+        · exact hnz_v1 hv1
+        · exact hnz_u1v1z1 hrest
+    have hnz2 : ¬ ((p : Int) ∣ (l2 * a2 * b2 * c2)) := hterm_nz l1 a1 b1 c1 l2 a2 b2 c2 h1 h2 h4
+    have hnz_l2a2c2 : ¬ ((p : Int) ∣ (l2 * a2 * c2)) := fun h => hnz2 (by obtain ⟨k, hk⟩ := h; exact ⟨k * b2, by grind⟩)
+    have hpropC : (p : Int) ∣ (a2 * c1 - a1 * c2) := (hp_int_dvd_mul _ _ hdetC).resolve_left hnz_l2a2c2
+    have hkill : (p : Int) ∣ (a1 * a2 * (l1 * a1 * b1 * c1 + l2 * a2 * b2 * c2)) := by
+      obtain ⟨k2, hk2⟩ := h2; obtain ⟨kC, hkC⟩ := hpropC
+      refine ⟨a2 * c1 * k2 - l2 * a2 * a2 * b2 * kC, ?_⟩; grind
+    have ha1a2 : (p : Int) ∣ (a1 * a2) := by
+      obtain ⟨k1, hk1⟩ := h1; obtain ⟨kk, hkk⟩ := hkill; exact ⟨kk - a1 * a2 * k1, by grind⟩
+    have hnz1 : ¬ ((p : Int) ∣ (l1 * a1 * b1 * c1)) :=
+      hterm_nz l2 a2 b2 c2 l1 a1 b1 c1
+        (by obtain ⟨k, hk⟩ := h1; exact ⟨k, by grind⟩)
+        (by obtain ⟨k, hk⟩ := h2; exact ⟨k, by grind⟩)
+        (by obtain ⟨k, hk⟩ := h4; exact ⟨k, by grind⟩)
+    rcases hp_int_dvd_mul _ _ ha1a2 with ha1 | ha2
+    · exact hnz1 (by obtain ⟨k, hk⟩ := ha1; exact ⟨k * l1 * b1 * c1, by grind⟩)
+    · exact hnz2 (by obtain ⟨k, hk⟩ := ha2; exact ⟨k * l2 * b2 * c2, by grind⟩)
+  intro m hm
+  have hkill_idx : ∀ (i j k : Fin 3),
+      (p : Int) ∣ (L i * A i * B i * C i + L j * A j * B j * C j + L k * A k * B k * C k - 1) →
+      (p : Int) ∣ (L i * A i * A i * B i + L j * A j * A j * B j + L k * A k * A k * B k) →
+      (p : Int) ∣ (L i * A i * B i * B i + L j * A j * B j * B j + L k * A k * B k * B k) →
+      (p : Int) ∣ (L i * A i * A i * C i + L j * A j * A j * C j + L k * A k * A k * C k) →
+      (p : Int) ∣ (L i * A i * C i * C i + L j * A j * C j * C j + L k * A k * C k * C k) →
+      (p : Int) ∣ (L i * B i * B i * C i + L j * B j * B j * C j + L k * B k * B k * C k) →
+      (p : Int) ∣ (L i * B i * C i * C i + L j * B j * C j * C j + L k * B k * C k * C k) →
+      (p : Int) ∣ (L k * A k * B k * C k) → False := by
+    intro i j k g1 g2 g3 g4 g5 g6 g7 hdk
+    rcases hp_int_dvd_mul _ _ hdk with hlab | hck
+    · rcases hp_int_dvd_mul _ _ hlab with hla | hbk
+      · exact h2term (L i) (A i) (B i) (C i) (L j) (A j) (B j) (C j)
+          (by obtain ⟨q1, hq1⟩ := g1; obtain ⟨q0, hq0⟩ := hdk; exact ⟨q1 - q0, by grind⟩)
+          (by obtain ⟨q2, hq2⟩ := g2; obtain ⟨q0, hq0⟩ := hla; exact ⟨q2 - q0 * A k * B k, by grind⟩)
+          (by obtain ⟨q3, hq3⟩ := g3; obtain ⟨q0, hq0⟩ := hla; exact ⟨q3 - q0 * B k * B k, by grind⟩)
+          (by obtain ⟨q4, hq4⟩ := g4; obtain ⟨q0, hq0⟩ := hla; exact ⟨q4 - q0 * A k * C k, by grind⟩)
+          (by obtain ⟨q5, hq5⟩ := g5; obtain ⟨q0, hq0⟩ := hla; exact ⟨q5 - q0 * C k * C k, by grind⟩)
+      · exact h2term (L i) (B i) (A i) (C i) (L j) (B j) (A j) (C j)
+          (by obtain ⟨q1, hq1⟩ := g1; obtain ⟨q0, hq0⟩ := hdk; exact ⟨q1 - q0, by grind⟩)
+          (by obtain ⟨q3, hq3⟩ := g3; obtain ⟨q0, hq0⟩ := hbk; exact ⟨q3 - q0 * L k * A k * B k, by grind⟩)
+          (by obtain ⟨q2, hq2⟩ := g2; obtain ⟨q0, hq0⟩ := hbk; exact ⟨q2 - q0 * L k * A k * A k, by grind⟩)
+          (by obtain ⟨q6, hq6⟩ := g6; obtain ⟨q0, hq0⟩ := hbk; exact ⟨q6 - q0 * L k * B k * C k, by grind⟩)
+          (by obtain ⟨q7, hq7⟩ := g7; obtain ⟨q0, hq0⟩ := hbk; exact ⟨q7 - q0 * L k * C k * C k, by grind⟩)
+    · exact h2term (L i) (C i) (A i) (B i) (L j) (C j) (A j) (B j)
+        (by obtain ⟨q1, hq1⟩ := g1; obtain ⟨q0, hq0⟩ := hdk; exact ⟨q1 - q0, by grind⟩)
+        (by obtain ⟨q5, hq5⟩ := g5; obtain ⟨q0, hq0⟩ := hck; exact ⟨q5 - q0 * L k * A k * C k, by grind⟩)
+        (by obtain ⟨q4, hq4⟩ := g4; obtain ⟨q0, hq0⟩ := hck; exact ⟨q4 - q0 * L k * A k * A k, by grind⟩)
+        (by obtain ⟨q7, hq7⟩ := g7; obtain ⟨q0, hq0⟩ := hck; exact ⟨q7 - q0 * L k * B k * C k, by grind⟩)
+        (by obtain ⟨q6, hq6⟩ := g6; obtain ⟨q0, hq0⟩ := hck; exact ⟨q6 - q0 * L k * B k * B k, by grind⟩)
+  match m with
+  | ⟨0, _⟩ =>
+    exact hkill_idx 1 2 0
+      (by obtain ⟨q, hq⟩ := e111; exact ⟨q, by grind⟩)
+      (by obtain ⟨q, hq⟩ := e210; exact ⟨q, by grind⟩)
+      (by obtain ⟨q, hq⟩ := e120; exact ⟨q, by grind⟩)
+      (by obtain ⟨q, hq⟩ := e201; exact ⟨q, by grind⟩)
+      (by obtain ⟨q, hq⟩ := e102; exact ⟨q, by grind⟩)
+      (by obtain ⟨q, hq⟩ := e021; exact ⟨q, by grind⟩)
+      (by obtain ⟨q, hq⟩ := e012; exact ⟨q, by grind⟩) hm
+  | ⟨1, _⟩ =>
+    exact hkill_idx 0 2 1
+      (by obtain ⟨q, hq⟩ := e111; exact ⟨q, by grind⟩)
+      (by obtain ⟨q, hq⟩ := e210; exact ⟨q, by grind⟩)
+      (by obtain ⟨q, hq⟩ := e120; exact ⟨q, by grind⟩)
+      (by obtain ⟨q, hq⟩ := e201; exact ⟨q, by grind⟩)
+      (by obtain ⟨q, hq⟩ := e102; exact ⟨q, by grind⟩)
+      (by obtain ⟨q, hq⟩ := e021; exact ⟨q, by grind⟩)
+      (by obtain ⟨q, hq⟩ := e012; exact ⟨q, by grind⟩) hm
+  | ⟨2, _⟩ =>
+    exact hkill_idx 0 1 2 e111 e210 e120 e201 e102 e021 e012 hm
+
+/--
 **Core 7-Equation Cubic Annihilator Obstruction over `𝔽_p`**:
 If `p` is an odd prime with `p = 3` or `p % 3 = 2`, there do NOT exist weights `λ_1, λ_2, λ_3`
 and 3 directions `(a_m, b_m, c_m)` in `𝔽_p^3` satisfying the 7 mixed cubic equations:
@@ -2519,13 +2698,10 @@ theorem single_site_level3_trilinear {p : Nat} (hp : IsPrime p) (f : Vec p 1 →
   simp only [Int.natCast_mul]; grind
 
 /--
-**Theorem 3d (Modulo-3 Phase Transition — Negative Branch: `p = 3` or `p ≡ 2 (mod 3) ⇒ r_{ab}(CCZ_p) ≥ 4`)**:
-For `p = 3` and **every prime `p ≡ 2 (mod 3)`**, NO 3-ancilla level-3 Eq. (119) decomposition of
-`CCZ_p` exists! Combined with Theorem 3b (`r_{nonab}(CCZ_p) = 3`), this establishes the **exact
-strict separation** `r_{ab}(CCZ_p) = 4 > 3 = r_{nonab}(CCZ_p)` whenever `p = 3` or `p ≡ 2 (mod 3)`,
-contrasting sharply with Theorem 3c (`r_{ab}(CCZ_p) = 3` for all `p ≡ 1 (mod 3)`)!
+Extract the 7 mixed cubic equations over `𝔽_p` from ANY 3-ancilla level-3 decomposition of `CCZ_p`
+(for **every** prime `p`, with NO `p % 3` assumption).
 -/
-theorem ccz_mod3_obstruction {p : Nat} (hp : IsPrime p) (hmod : p = 3 ∨ p % 3 = 2)
+private theorem ccz_3anc_extract_seven_eqs {p : Nat} (hp : IsPrime p)
     (c0 : QPhase) (N : Fin 3 → Vec p 3) (f_std f_anc : Fin 3 → Vec p 1 → QPhase)
     (hf_std : ∀ i : Fin 3, InDiagClifford p 1 hp.pos 3 (f_std i))
     (hf_anc : ∀ b : Fin 3, InDiagClifford p 1 hp.pos 3 (f_anc b))
@@ -2533,7 +2709,17 @@ theorem ccz_mod3_obstruction {p : Nat} (hp : IsPrime p) (hmod : p = 3 ∨ p % 3 
       QPhase.EqMod1 (cczPhase hp.pos x)
         (c0 + QPhase.sumList (List.finRange 3) (fun i => f_std i (fun _ => x i)) +
               QPhase.sumList (List.finRange 3) (fun b => f_anc b (fun _ => vecDot hp.pos (N b) x)))) :
-    False := by
+    ∃ lam : Fin 3 → Nat,
+      let a : Fin 3 → Nat := fun m => (N m 0).val
+      let b : Fin 3 → Nat := fun m => (N m 1).val
+      let c : Fin 3 → Nat := fun m => (N m 2).val
+      ((lam 0 * a 0 * b 0 * c 0 + lam 1 * a 1 * b 1 * c 1 + lam 2 * a 2 * b 2 * c 2) % p = 1) ∧
+      ((lam 0 * a 0 * a 0 * b 0 + lam 1 * a 1 * a 1 * b 1 + lam 2 * a 2 * a 2 * b 2) % p = 0) ∧
+      ((lam 0 * a 0 * b 0 * b 0 + lam 1 * a 1 * b 1 * b 1 + lam 2 * a 2 * b 2 * b 2) % p = 0) ∧
+      ((lam 0 * a 0 * a 0 * c 0 + lam 1 * a 1 * a 1 * c 1 + lam 2 * a 2 * a 2 * c 2) % p = 0) ∧
+      ((lam 0 * a 0 * c 0 * c 0 + lam 1 * a 1 * c 1 * c 1 + lam 2 * a 2 * c 2 * c 2) % p = 0) ∧
+      ((lam 0 * b 0 * b 0 * c 0 + lam 1 * b 1 * b 1 * c 1 + lam 2 * b 2 * b 2 * c 2) % p = 0) ∧
+      ((lam 0 * b 0 * c 0 * c 0 + lam 1 * b 1 * c 1 * c 1 + lam 2 * b 2 * c 2 * c 2) % p = 0) := by
   have hp2 : p ≥ 2 := hp.1
   -- Extract exact residue `lam b ∈ {0, ..., p - 1}` for each ancilla's cubic derivative `κ_b ≡ lam b / p (mod 1)`!
   let e1 : Vec p 1 := fun _ => ⟨1, by omega⟩
@@ -2908,6 +3094,480 @@ theorem ccz_mod3_obstruction {p : Nat} (hp : IsPrime p) (hmod : p = 3 ∨ p % 3 
     have hr : ∀ m : Fin 3, lam m * b m * c m * c m = lam m * (N m 2).val * (N m 2).val * (N m 1).val := by
       intro m; dsimp only [b, c]; grind
     rw [hr 0, hr 1, hr 2]; exact h
-  exact seven_eq_obstruction_mod3 hp hmod lam a b c h111 h210 h120 h201 h102 h021 h012
+  exact ⟨lam, h111, h210, h120, h201, h102, h021, h012⟩
+
+/--
+**Theorem 3d (Modulo-3 Phase Transition — Negative Branch: `p = 3` or `p ≡ 2 (mod 3) ⇒ r_{ab}(CCZ_p) ≥ 4`)**:
+For `p = 3` and **every prime `p ≡ 2 (mod 3)`**, NO 3-ancilla level-3 Eq. (119) decomposition of
+`CCZ_p` exists! Combined with Theorem 3b (`r_{nonab}(CCZ_p) = 3`) and Theorem 3e (`r_{ab}(CCZ_p) ≤ 4`),
+this establishes the **exact strict separation** `r_{ab}(CCZ_p) = 4 > 3 = r_{nonab}(CCZ_p)` whenever
+`p = 3` or `p ≡ 2 (mod 3)`, contrasting sharply with Theorem 3c + 3f (`r_{ab}(CCZ_p) = 3` for `p ≡ 1 (mod 3)`).
+-/
+theorem ccz_mod3_obstruction {p : Nat} (hp : IsPrime p) (hmod : p = 3 ∨ p % 3 = 2)
+    (c0 : QPhase) (N : Fin 3 → Vec p 3) (f_std f_anc : Fin 3 → Vec p 1 → QPhase)
+    (hf_std : ∀ i : Fin 3, InDiagClifford p 1 hp.pos 3 (f_std i))
+    (hf_anc : ∀ b : Fin 3, InDiagClifford p 1 hp.pos 3 (f_anc b))
+    (hdecomp : ∀ x : Vec p 3,
+      QPhase.EqMod1 (cczPhase hp.pos x)
+        (c0 + QPhase.sumList (List.finRange 3) (fun i => f_std i (fun _ => x i)) +
+              QPhase.sumList (List.finRange 3) (fun b => f_anc b (fun _ => vecDot hp.pos (N b) x)))) :
+    False := by
+  obtain ⟨lam, h111, h210, h120, h201, h102, h021, h012⟩ :=
+    ccz_3anc_extract_seven_eqs hp c0 N f_std f_anc hf_std hf_anc hdecomp
+  exact seven_eq_obstruction_mod3 hp hmod lam (fun m => (N m 0).val) (fun m => (N m 1).val) (fun m => (N m 2).val)
+    h111 h210 h120 h201 h102 h021 h012
+
+/-!
+## 6. Complete Exact Dichotomy: Universal 4-Ancilla Upper Bound (`T3e`), Universal 2-Ancilla Obstruction (`T3f`), and Affine-Shift Mod-3 Obstruction (`T3g`)
+-/
+
+private theorem pol4_lin_aux (P X Y Z inv24 q24 c0 c1 c2 c3 k1 k2 k3 a0 a1 a2 a3 b0 b1 b2 b3 : Int)
+    (h24 : 24 * inv24 - 1 = q24 * P)
+    (e0 : a0 - b0 = c0 * P)
+    (e1 : a1 - b1 = (c1 + k1) * P)
+    (e2 : a2 - b2 = (c2 + k2) * P)
+    (e3 : a3 - b3 = (c3 + k3) * P)
+    (e4 : b0 + b1 - b2 - b3 = 24 * X * Y * Z) :
+    X * Y * Z - (inv24 * a0 + inv24 * a1 + (-inv24) * a2 + (-inv24) * a3) =
+    (-(q24 * X * Y * Z + inv24 * (c0 + c1 - c2 - c3 + k1 - k2 - k3))) * P := by
+  grind
+
+private theorem pol4_alg_aux (P X Y Z L0 L1 L2 L3 inv24 q24 c0 c1 c2 c3 : Int)
+    (h24 : 24 * inv24 - 1 = q24 * P)
+    (h0 : L0 ^ 3 - (X + Y + Z) ^ 3 = c0 * P)
+    (h1 : L1 ^ 3 - (X + (P - 1) * Y + (P - 1) * Z) ^ 3 = c1 * P)
+    (h2 : L2 ^ 3 - (X + Y + (P - 1) * Z) ^ 3 = c2 * P)
+    (h3 : L3 ^ 3 - (X + (P - 1) * Y + Z) ^ 3 = c3 * P) :
+    ∃ K : Int, X * Y * Z - (inv24 * L0 ^ 3 + inv24 * L1 ^ 3 + (-inv24) * L2 ^ 3 + (-inv24) * L3 ^ 3) = K * P := by
+  have hid : (X + Y + Z) ^ 3 + (X - Y - Z) ^ 3 - (X + Y - Z) ^ 3 - (X - Y + Z) ^ 3 = 24 * X * Y * Z := by
+    grind
+  have h1p : ∃ k1 : Int, (X + (P - 1) * Y + (P - 1) * Z) ^ 3 - (X - Y - Z) ^ 3 = k1 * P := by
+    refine ⟨(Y + Z) * ((X + (P - 1) * Y + (P - 1) * Z) ^ 2 + (X + (P - 1) * Y + (P - 1) * Z) * (X - Y - Z) + (X - Y - Z) ^ 2), ?_⟩
+    grind
+  have h2p : ∃ k2 : Int, (X + Y + (P - 1) * Z) ^ 3 - (X + Y - Z) ^ 3 = k2 * P := by
+    refine ⟨Z * ((X + Y + (P - 1) * Z) ^ 2 + (X + Y + (P - 1) * Z) * (X + Y - Z) + (X + Y - Z) ^ 2), ?_⟩
+    grind
+  have h3p : ∃ k3 : Int, (X + (P - 1) * Y + Z) ^ 3 - (X - Y + Z) ^ 3 = k3 * P := by
+    refine ⟨Y * ((X + (P - 1) * Y + Z) ^ 2 + (X + (P - 1) * Y + Z) * (X - Y + Z) + (X - Y + Z) ^ 2), ?_⟩
+    grind
+  obtain ⟨k1, hk1⟩ := h1p
+  obtain ⟨k2, hk2⟩ := h2p
+  obtain ⟨k3, hk3⟩ := h3p
+  refine ⟨-(q24 * X * Y * Z + inv24 * (c0 + c1 - c2 - c3 + k1 - k2 - k3)), ?_⟩
+  exact pol4_lin_aux P X Y Z inv24 q24 c0 c1 c2 c3 k1 k2 k3
+    (L0 ^ 3) (L1 ^ 3) (L2 ^ 3) (L3 ^ 3)
+    ((X + Y + Z) ^ 3) ((X - Y - Z) ^ 3) ((X + Y - Z) ^ 3) ((X - Y + Z) ^ 3)
+    h24 h0 (by grind) (by grind) (by grind) hid
+
+private theorem finRange_four :
+    List.finRange 4 = [⟨0, by omega⟩, ⟨1, by omega⟩, ⟨2, by omega⟩, ⟨3, by omega⟩] := rfl
+
+private theorem finRange_two :
+    List.finRange 2 = [⟨0, by omega⟩, ⟨1, by omega⟩] := rfl
+
+private theorem mkFrac_add_eqMod1 (a b : Int) (d : Nat) (hd : d > 0) :
+    QPhase.EqMod1 (QPhase.mkFrac a d hd + QPhase.mkFrac b d hd) (QPhase.mkFrac (a + b) d hd) := by
+  apply QPhase.eqMod1_of_eqQ; unfold QPhase.EqQ
+  change (a * (d : Int) + b * (d : Int)) * (d : Int) = (a + b) * ((d * d : Nat) : Int)
+  simp only [Int.natCast_mul]; grind
+
+private theorem p2_eighth_level3 (s : Int) :
+    InDiagClifford 2 1 (by omega) 3 (fun u => QPhase.mkFrac (s * ((u ⟨0, by omega⟩).val : Int)) 8 (by omega)) := by
+  let a1 : Vec 2 1 := fun _ => ⟨1, by omega⟩
+  have hL : InDiagClifford 2 1 isPrime_two.pos 3 (binomPhase isPrime_two.pos a1 3) :=
+    inDiagClifford_binomPhase isPrime_two 3 3 a1 (by omega) (by unfold multiDeg; simp [sumNat, a1])
+  refine inDiagClifford_congr ?_ (inDiagClifford_zsmul s hL)
+  intro u
+  have hbp : binomProd u a1 = (u ⟨0, by omega⟩).val := by unfold binomProd; simp [prodNat, a1, binom_one]
+  apply QPhase.eqMod1_of_eqQ; unfold binomPhase QPhase.zsmul QPhase.EqQ
+  dsimp only; rw [hbp]; rfl
+
+private theorem p3_cube_ninth_level3 (s : Int) :
+    InDiagClifford 3 1 (by omega) 3 (fun u => QPhase.mkFrac (s * (((u ⟨0, by omega⟩).val : Int) ^ 3)) 9 (by omega)) := by
+  -- For `u ∈ {0, 1, 2}`: `u^3 / 9 = u / 9 + 2 * C(u, 2) / 3 = binomPhase(a=1, r=2) + 2 * binomPhase(a=2, r=1)`!
+  have hp3 : IsPrime 3 :=
+    ⟨by omega, fun d hdvd => by
+      have hle := Nat.le_of_dvd (by omega) hdvd
+      have hpos : d ≥ 1 := Nat.pos_of_dvd_of_pos hdvd (by omega)
+      rcases hdvd with ⟨k, hk⟩
+      have : d = 1 ∨ d = 2 ∨ d = 3 := by omega
+      rcases this with rfl | rfl | rfl <;> omega⟩
+  let a1 : Vec 3 1 := fun _ => ⟨1, by omega⟩
+  let a2 : Vec 3 1 := fun _ => ⟨2, by omega⟩
+  have hL1 : InDiagClifford 3 1 hp3.pos 3 (binomPhase hp3.pos a1 2) :=
+    inDiagClifford_binomPhase hp3 3 2 a1 (by omega) (by unfold multiDeg; simp [sumNat, a1])
+  have hL2 : InDiagClifford 3 1 hp3.pos 3 (binomPhase hp3.pos a2 1) :=
+    inDiagClifford_binomPhase hp3 3 1 a2 (by omega) (by unfold multiDeg; simp [sumNat, a2])
+  have hcomb := inDiagClifford_zsmul s (inDiagClifford_add hL1 (inDiagClifford_zsmul 2 hL2))
+  refine inDiagClifford_congr ?_ hcomb
+  intro u
+  have hbp1 : binomProd u a1 = (u ⟨0, by omega⟩).val := by unfold binomProd; simp [prodNat, a1, binom_one]
+  have hbp2 : binomProd u a2 = binom (u ⟨0, by omega⟩).val 2 := by unfold binomProd; simp [prodNat, a2]
+  have hlt := (u ⟨0, by omega⟩).isLt
+  have hid : (((u ⟨0, by omega⟩).val : Int) ^ 3) =
+      ((u ⟨0, by omega⟩).val : Int) + 6 * (binom (u ⟨0, by omega⟩).val 2 : Int) := by
+    have hv : (u ⟨0, by omega⟩).val = 0 ∨ (u ⟨0, by omega⟩).val = 1 ∨ (u ⟨0, by omega⟩).val = 2 := by omega
+    rcases hv with h | h | h <;> rw [h] <;> decide
+  apply QPhase.eqMod1_of_eqQ; unfold binomPhase QPhase.zsmul QPhase.EqQ
+  dsimp only; rw [hbp1, hbp2]
+  change (s * (((u ⟨0, by omega⟩).val : Int) * ((3 ^ 1 : Nat) : Int) +
+              (2 * (binom (u ⟨0, by omega⟩).val 2 : Int)) * ((3 ^ 2 : Nat) : Int))) * 9 =
+         (s * (((u ⟨0, by omega⟩).val : Int) ^ 3)) * ((3 ^ 2 * 3 ^ 1 : Nat) : Int)
+  grind
+
+private theorem mkFrac_sum7_eqMod1 (A0 A1 A2 B0 B1 B2 B3 : Int) (d : Nat) (hd : d > 0) :
+    QPhase.EqMod1
+      ((QPhase.mkFrac A0 d hd + (QPhase.mkFrac A1 d hd + (QPhase.mkFrac A2 d hd + 0))) +
+       (QPhase.mkFrac B0 d hd + (QPhase.mkFrac B1 d hd + (QPhase.mkFrac B2 d hd + (QPhase.mkFrac B3 d hd + 0)))))
+      (QPhase.mkFrac (A0 + A1 + A2 + B0 + B1 + B2 + B3) d hd) := by
+  have hz : QPhase.EqMod1 (0 : QPhase) (QPhase.mkFrac 0 d hd) :=
+    QPhase.eqMod1_of_eqQ (by unfold QPhase.EqQ; change (0 : Int) * (d : Int) = 0 * 1; simp)
+  have hA2 := QPhase.eqMod1_trans (QPhase.eqMod1_add_congr (QPhase.eqMod1_refl _) hz) (mkFrac_add_eqMod1 A2 0 d hd)
+  have hA1 := QPhase.eqMod1_trans (QPhase.eqMod1_add_congr (QPhase.eqMod1_refl (QPhase.mkFrac A1 d hd)) hA2) (mkFrac_add_eqMod1 A1 (A2 + 0) d hd)
+  have hA := QPhase.eqMod1_trans (QPhase.eqMod1_add_congr (QPhase.eqMod1_refl (QPhase.mkFrac A0 d hd)) hA1) (mkFrac_add_eqMod1 A0 (A1 + (A2 + 0)) d hd)
+  have hB3 := QPhase.eqMod1_trans (QPhase.eqMod1_add_congr (QPhase.eqMod1_refl _) hz) (mkFrac_add_eqMod1 B3 0 d hd)
+  have hB2 := QPhase.eqMod1_trans (QPhase.eqMod1_add_congr (QPhase.eqMod1_refl (QPhase.mkFrac B2 d hd)) hB3) (mkFrac_add_eqMod1 B2 (B3 + 0) d hd)
+  have hB1 := QPhase.eqMod1_trans (QPhase.eqMod1_add_congr (QPhase.eqMod1_refl (QPhase.mkFrac B1 d hd)) hB2) (mkFrac_add_eqMod1 B1 (B2 + (B3 + 0)) d hd)
+  have hB := QPhase.eqMod1_trans (QPhase.eqMod1_add_congr (QPhase.eqMod1_refl (QPhase.mkFrac B0 d hd)) hB1) (mkFrac_add_eqMod1 B0 (B1 + (B2 + (B3 + 0))) d hd)
+  refine QPhase.eqMod1_trans (QPhase.eqMod1_add_congr hA hB) (QPhase.eqMod1_trans (mkFrac_add_eqMod1 _ _ d hd) ?_)
+  apply QPhase.eqMod1_of_eqQ; unfold QPhase.EqQ; grind
+
+/--
+**Theorem 3e (Universal 4-Ancilla Upper Bound `r_{ab}(CCZ_p) ≤ 4` for ALL primes `p`)**:
+Every prime qudit dimension `p` admits a 4-ancilla level-3 abelian decomposition of `CCZ_p`:
+- For `p = 2`: binary Walsh–Radon inclusion–exclusion over `ℤ / 8ℤ` (single-qubit `T/T†`).
+- For `p = 3`: ternary cubic inclusion–exclusion over `ℤ / 9ℤ`:
+  `xyz / 3 ≡ (1/9) [-x³ - y³ - z³ + (x+y)³ + (x+z)³ + (y+z)³ - (x+y+z)³] (mod 1)`.
+- For every prime `p ≥ 5`: symmetric 4-ancilla polarization over `𝔽_p` (ZERO standard-site gates!):
+  `xyz / p ≡ (24⁻¹ / p) [(x+y+z)³ + (x-y-z)³ - (x+y-z)³ - (x-y+z)³] (mod 1)`.
+-/
+theorem ccz_four_ancilla_upper {p : Nat} (hp : IsPrime p) :
+    ∃ (N : Fin 4 → Vec p 3) (f_std : Fin 3 → Vec p 1 → QPhase) (f_anc : Fin 4 → Vec p 1 → QPhase),
+      (∀ i : Fin 3, InDiagClifford p 1 hp.pos 3 (f_std i)) ∧
+      (∀ b : Fin 4, InDiagClifford p 1 hp.pos 3 (f_anc b)) ∧
+      ∀ x : Vec p 3,
+        QPhase.EqMod1 (cczPhase hp.pos x)
+          (QPhase.sumList (List.finRange 3) (fun i => f_std i (fun _ => x i)) +
+           QPhase.sumList (List.finRange 4) (fun b => f_anc b (fun _ => vecDot hp.pos (N b) x))) := by
+  have hp2 := hp.1
+  by_cases h2 : p = 2
+  · subst h2
+    let N : Fin 4 → Vec 2 3 := fun b i =>
+      if b.val = 0 then if i.val = 2 then ⟨0, by omega⟩ else ⟨1, by omega⟩
+      else if b.val = 1 then if i.val = 1 then ⟨0, by omega⟩ else ⟨1, by omega⟩
+      else if b.val = 2 then if i.val = 0 then ⟨0, by omega⟩ else ⟨1, by omega⟩
+      else ⟨1, by omega⟩
+    let f_std : Fin 3 → Vec 2 1 → QPhase := fun _ u => QPhase.mkFrac (1 * ((u ⟨0, by omega⟩).val : Int)) 8 (by omega)
+    let f_anc : Fin 4 → Vec 2 1 → QPhase := fun b u =>
+      if b.val < 3 then QPhase.mkFrac ((-1) * ((u ⟨0, by omega⟩).val : Int)) 8 (by omega)
+      else QPhase.mkFrac (1 * ((u ⟨0, by omega⟩).val : Int)) 8 (by omega)
+    refine ⟨N, f_std, f_anc, fun _ => p2_eighth_level3 1, fun b => ?_, fun x => ?_⟩
+    · dsimp only [f_anc]; by_cases hb : b.val < 3 <;> simp only [hb, ↓reduceIte]
+      · exact p2_eighth_level3 (-1)
+      · exact p2_eighth_level3 1
+    · rw [finRange_three, finRange_four]; simp only [QPhase.sumList]
+      dsimp only [f_std, f_anc]
+      refine QPhase.eqMod1_trans ?_ (QPhase.eqMod1_symm (mkFrac_sum7_eqMod1 _ _ _ _ _ _ _ 8 (by omega)))
+      have hfin2 : ∀ (x0 x1 x2 : Fin 2),
+          (4 * (x0.val * x1.val * x2.val : Int) -
+           (1 * (x0.val : Int) + 1 * (x1.val : Int) + 1 * (x2.val : Int) +
+            (-1) * (((x0.val + x1.val) % 2 : Nat) : Int) +
+            (-1) * (((x0.val + x2.val) % 2 : Nat) : Int) +
+            (-1) * (((x1.val + x2.val) % 2 : Nat) : Int) +
+            1 * (((x0.val + x1.val + x2.val) % 2 : Nat) : Int))) % 8 = 0 := by decide
+      have hmod := hfin2 (x ⟨0, by omega⟩) (x ⟨1, by omega⟩) (x ⟨2, by omega⟩)
+      have hdot0 : (vecDot (by omega : 2 > 0) (N ⟨0, by omega⟩) x).val = ((x ⟨0, by omega⟩).val + (x ⟨1, by omega⟩).val) % 2 := by
+        dsimp only [vecDot, N]; simp [sumNat]
+      have hdot1 : (vecDot (by omega : 2 > 0) (N ⟨1, by omega⟩) x).val = ((x ⟨0, by omega⟩).val + (x ⟨2, by omega⟩).val) % 2 := by
+        dsimp only [vecDot, N]; simp [sumNat]
+      have hdot2 : (vecDot (by omega : 2 > 0) (N ⟨2, by omega⟩) x).val = ((x ⟨1, by omega⟩).val + (x ⟨2, by omega⟩).val) % 2 := by
+        dsimp only [vecDot, N]; simp [sumNat]
+      have hdot3 : (vecDot (by omega : 2 > 0) (N ⟨3, by omega⟩) x).val = ((x ⟨0, by omega⟩).val + (x ⟨1, by omega⟩).val + (x ⟨2, by omega⟩).val) % 2 := by
+        dsimp only [vecDot, N]; simp [sumNat, Nat.add_assoc]
+      let S : Int := 1 * ((x ⟨0, by omega⟩).val : Int) + 1 * ((x ⟨1, by omega⟩).val : Int) + 1 * ((x ⟨2, by omega⟩).val : Int) +
+           (-1) * ((vecDot (by omega : 2 > 0) (N ⟨0, by omega⟩) x).val : Int) +
+           (-1) * ((vecDot (by omega : 2 > 0) (N ⟨1, by omega⟩) x).val : Int) +
+           (-1) * ((vecDot (by omega : 2 > 0) (N ⟨2, by omega⟩) x).val : Int) +
+           1 * ((vecDot (by omega : 2 > 0) (N ⟨3, by omega⟩) x).val : Int)
+      have hnum : (4 * ((x ⟨0, by omega⟩).val * (x ⟨1, by omega⟩).val * (x ⟨2, by omega⟩).val : Int) - S) % 8 = 0 := by
+        dsimp only [S]; rw [hdot0, hdot1, hdot2, hdot3]; exact hmod
+      have hdm := Int.mul_ediv_add_emod (4 * ((x ⟨0, by omega⟩).val * (x ⟨1, by omega⟩).val * (x ⟨2, by omega⟩).val : Int) - S) 8
+      rw [hnum, Int.add_zero] at hdm
+      refine ⟨(4 * ((x ⟨0, by omega⟩).val * (x ⟨1, by omega⟩).val * (x ⟨2, by omega⟩).val : Int) - S) / 8, ?_⟩
+      unfold cczPhase; dsimp only [QPhase.mkFrac]
+      change (((x ⟨0, by omega⟩).val * (x ⟨1, by omega⟩).val * (x ⟨2, by omega⟩).val : Nat) : Int) * 8 - S * 2 =
+             ((4 * ((x ⟨0, by omega⟩).val * (x ⟨1, by omega⟩).val * (x ⟨2, by omega⟩).val : Int) - S) / 8) * (2 * 8)
+      simp only [Int.natCast_mul]; grind
+  · by_cases h3 : p = 3
+    · subst h3
+      let N : Fin 4 → Vec 3 3 := fun b i =>
+        if b.val = 0 then if i.val = 2 then ⟨0, by omega⟩ else ⟨1, by omega⟩
+        else if b.val = 1 then if i.val = 1 then ⟨0, by omega⟩ else ⟨1, by omega⟩
+        else if b.val = 2 then if i.val = 0 then ⟨0, by omega⟩ else ⟨1, by omega⟩
+        else ⟨1, by omega⟩
+      let f_std : Fin 3 → Vec 3 1 → QPhase := fun _ u =>
+        QPhase.mkFrac ((-1) * (((u ⟨0, by omega⟩).val : Int) ^ 3)) 9 (by omega)
+      let f_anc : Fin 4 → Vec 3 1 → QPhase := fun b u =>
+        if b.val < 3 then QPhase.mkFrac (1 * (((u ⟨0, by omega⟩).val : Int) ^ 3)) 9 (by omega)
+        else QPhase.mkFrac ((-1) * (((u ⟨0, by omega⟩).val : Int) ^ 3)) 9 (by omega)
+      refine ⟨N, f_std, f_anc, fun _ => p3_cube_ninth_level3 (-1), fun b => ?_, fun x => ?_⟩
+      · dsimp only [f_anc]; by_cases hb : b.val < 3 <;> simp only [hb, ↓reduceIte]
+        · exact p3_cube_ninth_level3 1
+        · exact p3_cube_ninth_level3 (-1)
+      · rw [finRange_three, finRange_four]; simp only [QPhase.sumList]
+        dsimp only [f_std, f_anc]
+        refine QPhase.eqMod1_trans ?_ (QPhase.eqMod1_symm (mkFrac_sum7_eqMod1 _ _ _ _ _ _ _ 9 (by omega)))
+        have hfin3 : ∀ (x0 x1 x2 : Fin 3),
+            (3 * (x0.val * x1.val * x2.val : Int) -
+             ((-1) * ((x0.val : Int) ^ 3) + (-1) * ((x1.val : Int) ^ 3) + (-1) * ((x2.val : Int) ^ 3) +
+              1 * ((((x0.val + x1.val) % 3 : Nat) : Int) ^ 3) +
+              1 * ((((x0.val + x2.val) % 3 : Nat) : Int) ^ 3) +
+              1 * ((((x1.val + x2.val) % 3 : Nat) : Int) ^ 3) +
+              (-1) * ((((x0.val + x1.val + x2.val) % 3 : Nat) : Int) ^ 3))) % 9 = 0 := by decide
+        have hmod := hfin3 (x ⟨0, by omega⟩) (x ⟨1, by omega⟩) (x ⟨2, by omega⟩)
+        have hdot0 : (vecDot (by omega : 3 > 0) (N ⟨0, by omega⟩) x).val = ((x ⟨0, by omega⟩).val + (x ⟨1, by omega⟩).val) % 3 := by
+          dsimp only [vecDot, N]; simp [sumNat]
+        have hdot1 : (vecDot (by omega : 3 > 0) (N ⟨1, by omega⟩) x).val = ((x ⟨0, by omega⟩).val + (x ⟨2, by omega⟩).val) % 3 := by
+          dsimp only [vecDot, N]; simp [sumNat]
+        have hdot2 : (vecDot (by omega : 3 > 0) (N ⟨2, by omega⟩) x).val = ((x ⟨1, by omega⟩).val + (x ⟨2, by omega⟩).val) % 3 := by
+          dsimp only [vecDot, N]; simp [sumNat]
+        have hdot3 : (vecDot (by omega : 3 > 0) (N ⟨3, by omega⟩) x).val = ((x ⟨0, by omega⟩).val + (x ⟨1, by omega⟩).val + (x ⟨2, by omega⟩).val) % 3 := by
+          dsimp only [vecDot, N]; simp [sumNat, Nat.add_assoc]
+        let S : Int :=
+            (-1) * (((x ⟨0, by omega⟩).val : Int) ^ 3) + (-1) * (((x ⟨1, by omega⟩).val : Int) ^ 3) +
+            (-1) * (((x ⟨2, by omega⟩).val : Int) ^ 3) +
+            1 * (((vecDot (by omega : 3 > 0) (N ⟨0, by omega⟩) x).val : Int) ^ 3) +
+            1 * (((vecDot (by omega : 3 > 0) (N ⟨1, by omega⟩) x).val : Int) ^ 3) +
+            1 * (((vecDot (by omega : 3 > 0) (N ⟨2, by omega⟩) x).val : Int) ^ 3) +
+            (-1) * (((vecDot (by omega : 3 > 0) (N ⟨3, by omega⟩) x).val : Int) ^ 3)
+        have hnum : (3 * ((x ⟨0, by omega⟩).val * (x ⟨1, by omega⟩).val * (x ⟨2, by omega⟩).val : Int) - S) % 9 = 0 := by
+          dsimp only [S]; rw [hdot0, hdot1, hdot2, hdot3]; exact hmod
+        have hdm := Int.mul_ediv_add_emod (3 * ((x ⟨0, by omega⟩).val * (x ⟨1, by omega⟩).val * (x ⟨2, by omega⟩).val : Int) - S) 9
+        rw [hnum, Int.add_zero] at hdm
+        refine ⟨(3 * ((x ⟨0, by omega⟩).val * (x ⟨1, by omega⟩).val * (x ⟨2, by omega⟩).val : Int) - S) / 9, ?_⟩
+        unfold cczPhase; dsimp only [QPhase.mkFrac]
+        change (((x ⟨0, by omega⟩).val * (x ⟨1, by omega⟩).val * (x ⟨2, by omega⟩).val : Nat) : Int) * 9 - S * 3 =
+               ((3 * ((x ⟨0, by omega⟩).val * (x ⟨1, by omega⟩).val * (x ⟨2, by omega⟩).val : Int) - S) / 9) * (3 * 9)
+        simp only [Int.natCast_mul]; grind
+    · have hp5 : p ≥ 5 := by
+        by_cases hlt : p < 5
+        · have : p = 4 := by omega
+          subst this; rcases hp.2 2 (by decide) with h | h <;> omega
+        · omega
+      have h24_nz : 24 % p ≠ 0 := by
+        intro h0
+        have hdvd : p ∣ 24 := Nat.dvd_of_mod_eq_zero h0
+        have hfac : 24 = 2 * (2 * (2 * 3)) := rfl
+        rw [hfac] at hdvd
+        rcases hp.dvd_mul hdvd with h | h1
+        · have := Nat.le_of_dvd (by omega) h; omega
+        · rcases hp.dvd_mul h1 with h | h2
+          · have := Nat.le_of_dvd (by omega) h; omega
+          · rcases hp.dvd_mul h2 with h | h <;> (have := Nat.le_of_dvd (by omega) h; omega)
+      let inv24 : Nat := modInv p (24 % p)
+      have hinv24 := modInv_spec hp (by omega : 24 % p > 0) (Nat.mod_lt 24 hp.pos)
+      have h24_inv : (24 * inv24) % p = 1 := by
+        have h := hinv24.2; rw [Nat.mul_mod] at h ⊢; rwa [Nat.mod_mod] at h
+      have hcubic_lvl : ∀ (c : Int),
+          InDiagClifford p 1 hp.pos 3 (fun u => QPhase.mkFrac (c * (((u ⟨0, by omega⟩).val : Int) ^ 3)) p hp.pos) := by
+        intro c
+        have hu3 : ∀ u : Nat, u ^ 3 = 6 * binom u 3 + 6 * binom u 2 + binom u 1 := by
+          intro u; induction u with
+          | zero => simp [binom]
+          | succ n ihn =>
+            have hb1 : binom n 1 = n := binom_one n
+            have hb2 : 2 * binom n 2 = n * (n - 1) := by
+              clear ihn hb1; induction n with
+              | zero => simp [binom]
+              | succ k ihk =>
+                rw [binom, Nat.mul_add, ihk, binom_one]
+                cases k with
+                | zero => simp
+                | succ r => simp only [Nat.add_sub_cancel] at ihk ⊢; grind
+            have hb3_step : binom (n + 1) 3 = binom n 2 + binom n 3 := rfl
+            have hb2_step : binom (n + 1) 2 = binom n 1 + binom n 2 := rfl
+            have hb1_step : binom (n + 1) 1 = n + 1 := binom_one (n + 1)
+            rw [hb3_step, hb2_step, hb1_step]
+            have : (n + 1) ^ 3 = n ^ 3 + 3 * n * n + 3 * n + 1 := by simp [Nat.pow_succ]; grind
+            have h6b2 : 6 * binom n 2 = 3 * (2 * binom n 2) := by omega
+            rw [this, ihn]
+            cases n with
+            | zero => simp [binom]
+            | succ r => simp only [Nat.add_sub_cancel] at hb2; grind
+        let a1 : Vec p 1 := fun _ => ⟨1, by omega⟩
+        let a2 : Vec p 1 := fun _ => ⟨2, by omega⟩
+        let a3 : Vec p 1 := fun _ => ⟨3, by omega⟩
+        have hL1 : InDiagClifford p 1 hp.pos 3 (binomPhase hp.pos a1 1) :=
+          inDiagClifford_binomPhase hp 3 1 a1 (Nat.le_refl 1) (by unfold multiDeg; simp [sumNat, a1])
+        have hL2 : InDiagClifford p 1 hp.pos 3 (binomPhase hp.pos a2 1) :=
+          inDiagClifford_binomPhase hp 3 1 a2 (Nat.le_refl 1) (by unfold multiDeg; simp [sumNat, a2])
+        have hL3 : InDiagClifford p 1 hp.pos 3 (binomPhase hp.pos a3 1) :=
+          inDiagClifford_binomPhase hp 3 1 a3 (Nat.le_refl 1) (by unfold multiDeg; simp [sumNat, a3])
+        have hcomb := inDiagClifford_add (inDiagClifford_add (inDiagClifford_zsmul (6 * c) hL3) (inDiagClifford_zsmul (6 * c) hL2)) (inDiagClifford_zsmul c hL1)
+        refine inDiagClifford_congr ?_ hcomb
+        intro u
+        have hbp1 : binomProd u a1 = binom (u ⟨0, by omega⟩).val 1 := by unfold binomProd; simp [prodNat, a1]
+        have hbp2 : binomProd u a2 = binom (u ⟨0, by omega⟩).val 2 := by unfold binomProd; simp [prodNat, a2]
+        have hbp3 : binomProd u a3 = binom (u ⟨0, by omega⟩).val 3 := by unfold binomProd; simp [prodNat, a3]
+        have hu3_i : (((u ⟨0, by omega⟩).val : Int) ^ 3) =
+            6 * (binom (u ⟨0, by omega⟩).val 3 : Int) + 6 * (binom (u ⟨0, by omega⟩).val 2 : Int) + (binom (u ⟨0, by omega⟩).val 1 : Int) := by
+          have h := congrArg (Nat.cast (R := Int)) (hu3 (u ⟨0, by omega⟩).val)
+          simp only [Int.natCast_pow, Int.natCast_add, Int.natCast_mul] at h; exact h
+        apply QPhase.eqMod1_of_eqQ; unfold binomPhase QPhase.zsmul QPhase.EqQ
+        dsimp only; rw [hbp1, hbp2, hbp3]
+        change (((((6 * c * (binom (u ⟨0, by omega⟩).val 3 : Int)) * ((p ^ 1 : Nat) : Int) +
+                   (6 * c * (binom (u ⟨0, by omega⟩).val 2 : Int)) * ((p ^ 1 : Nat) : Int)) * ((p ^ 1 : Nat) : Int) +
+                  (c * (binom (u ⟨0, by omega⟩).val 1 : Int)) * ((p ^ 1 * p ^ 1 : Nat) : Int)) * (p : Int))) =
+               ((c * (((u ⟨0, by omega⟩).val : Int) ^ 3)) * (((p ^ 1 * p ^ 1) * p ^ 1 : Nat) : Int))
+        simp only [Nat.pow_one, Int.natCast_mul]; grind
+      let pm1 : Fin p := ⟨p - 1, by omega⟩
+      let one : Fin p := ⟨1, by omega⟩
+      let N : Fin 4 → Vec p 3 := fun b i =>
+        if b.val = 0 then one
+        else if b.val = 1 then if i.val = 0 then one else pm1
+        else if b.val = 2 then if i.val = 2 then pm1 else one
+        else if i.val = 1 then pm1 else one
+      let f_std : Fin 3 → Vec p 1 → QPhase := fun _ _ => 0
+      let f_anc : Fin 4 → Vec p 1 → QPhase := fun b u =>
+        if b.val < 2 then QPhase.mkFrac ((inv24 : Int) * (((u ⟨0, by omega⟩).val : Int) ^ 3)) p hp.pos
+        else QPhase.mkFrac ((-(inv24 : Int)) * (((u ⟨0, by omega⟩).val : Int) ^ 3)) p hp.pos
+      refine ⟨N, f_std, f_anc, fun _ => inDiagClifford_zero_fun hp.pos, fun b => ?_, fun x => ?_⟩
+      · dsimp only [f_anc]; by_cases hb : b.val < 2 <;> simp only [hb, ↓reduceIte]
+        · exact hcubic_lvl _
+        · exact hcubic_lvl _
+      · rw [finRange_three, finRange_four]; simp only [QPhase.sumList]
+        have hsum04 : ∀ B0 B1 B2 B3 : Int,
+            QPhase.EqMod1
+              ((0 + (0 + (0 + 0))) +
+               (QPhase.mkFrac B0 p hp.pos + (QPhase.mkFrac B1 p hp.pos + (QPhase.mkFrac B2 p hp.pos + (QPhase.mkFrac B3 p hp.pos + 0)))))
+              (QPhase.mkFrac (B0 + B1 + B2 + B3) p hp.pos) := by
+          intro B0 B1 B2 B3
+          have hz : QPhase.EqMod1 (0 : QPhase) (QPhase.mkFrac 0 p hp.pos) :=
+            QPhase.eqMod1_of_eqQ (by unfold QPhase.EqQ; change (0 : Int) * (p : Int) = 0 * 1; simp)
+          have h00 : QPhase.EqMod1 (0 + (0 + (0 + 0))) (QPhase.mkFrac 0 p hp.pos) :=
+            QPhase.eqMod1_of_eqQ (by unfold QPhase.EqQ; change (0 : Int) * (p : Int) = 0 * 1; simp)
+          have h3 := QPhase.eqMod1_trans (QPhase.eqMod1_add_congr (QPhase.eqMod1_refl (QPhase.mkFrac B3 p hp.pos)) hz) (mkFrac_add_eqMod1 B3 0 p hp.pos)
+          have h2 := QPhase.eqMod1_trans (QPhase.eqMod1_add_congr (QPhase.eqMod1_refl (QPhase.mkFrac B2 p hp.pos)) h3) (mkFrac_add_eqMod1 B2 (B3 + 0) p hp.pos)
+          have h1 := QPhase.eqMod1_trans (QPhase.eqMod1_add_congr (QPhase.eqMod1_refl (QPhase.mkFrac B1 p hp.pos)) h2) (mkFrac_add_eqMod1 B1 (B2 + (B3 + 0)) p hp.pos)
+          have h0 := QPhase.eqMod1_trans (QPhase.eqMod1_add_congr (QPhase.eqMod1_refl (QPhase.mkFrac B0 p hp.pos)) h1) (mkFrac_add_eqMod1 B0 (B1 + (B2 + (B3 + 0))) p hp.pos)
+          refine QPhase.eqMod1_trans (QPhase.eqMod1_add_congr h00 h0) (QPhase.eqMod1_trans (mkFrac_add_eqMod1 0 (B0 + (B1 + (B2 + (B3 + 0)))) p hp.pos) ?_)
+          apply QPhase.eqMod1_of_eqQ; unfold QPhase.EqQ; grind
+        dsimp only [f_std, f_anc]
+        refine QPhase.eqMod1_trans ?_ (QPhase.eqMod1_symm (hsum04 _ _ _ _))
+        let X : Nat := (x ⟨0, by omega⟩).val
+        let Y : Nat := (x ⟨1, by omega⟩).val
+        let Z : Nat := (x ⟨2, by omega⟩).val
+        have hL0 : (vecDot hp.pos (N ⟨0, by omega⟩) x).val = (X + Y + Z) % p := by
+          dsimp only [vecDot, N, one]; simp [sumNat, X, Y, Z, Nat.add_assoc]
+        have hL1 : (vecDot hp.pos (N ⟨1, by omega⟩) x).val = (X + (p - 1) * Y + (p - 1) * Z) % p := by
+          dsimp only [vecDot, N, one, pm1]; simp [sumNat, X, Y, Z, Nat.add_assoc]
+        have hL2 : (vecDot hp.pos (N ⟨2, by omega⟩) x).val = (X + Y + (p - 1) * Z) % p := by
+          dsimp only [vecDot, N, one, pm1]; simp [sumNat, X, Y, Z, Nat.add_assoc]
+        have hL3 : (vecDot hp.pos (N ⟨3, by omega⟩) x).val = (X + (p - 1) * Y + Z) % p := by
+          dsimp only [vecDot, N, one, pm1]; simp [sumNat, X, Y, Z, Nat.add_assoc]
+        have hmod_cube : ∀ A : Nat, ∃ q : Int, (((A % p : Nat) : Int) ^ 3) - ((A : Int) ^ 3) = q * (p : Int) := by
+          intro A
+          have hdm := Nat.div_add_mod A p
+          have hc : ((p * (A / p) + A % p : Nat) : Int) = (A : Int) := congrArg Nat.cast hdm
+          simp only [Int.natCast_add, Int.natCast_mul] at hc
+          let k : Int := ((A / p : Nat) : Int)
+          let r : Int := ((A % p : Nat) : Int)
+          refine ⟨-(k * (r * r + r * (A : Int) + (A : Int) * (A : Int))), ?_⟩
+          dsimp only [k, r]; grind
+        have h24_rel : ∃ q24 : Int, (24 : Int) * (inv24 : Int) - 1 = q24 * (p : Int) := by
+          have hdm := Nat.div_add_mod (24 * inv24) p; rw [h24_inv] at hdm
+          have hc : ((p * ((24 * inv24) / p) + 1 : Nat) : Int) = ((24 * inv24 : Nat) : Int) := congrArg Nat.cast hdm
+          simp only [Int.natCast_add, Int.natCast_mul] at hc
+          exact ⟨((24 * inv24) / p : Nat), by grind⟩
+        obtain ⟨q24, hq24⟩ := h24_rel
+        obtain ⟨c0, hc0⟩ := hmod_cube (X + Y + Z)
+        obtain ⟨c1, hc1⟩ := hmod_cube (X + (p - 1) * Y + (p - 1) * Z)
+        obtain ⟨c2, hc2⟩ := hmod_cube (X + Y + (p - 1) * Z)
+        obtain ⟨c3, hc3⟩ := hmod_cube (X + (p - 1) * Y + Z)
+        have hpm1_cast : ((p - 1 : Nat) : Int) = (p : Int) - 1 := by omega
+        simp only [Int.natCast_add, Int.natCast_mul, hpm1_cast] at hc0 hc1 hc2 hc3
+        obtain ⟨K, hK⟩ := pol4_alg_aux (p : Int) (X : Int) (Y : Int) (Z : Int)
+          (((X + Y + Z) % p : Nat) : Int)
+          (((X + (p - 1) * Y + (p - 1) * Z) % p : Nat) : Int)
+          (((X + Y + (p - 1) * Z) % p : Nat) : Int)
+          (((X + (p - 1) * Y + Z) % p : Nat) : Int)
+          (inv24 : Int) q24 c0 c1 c2 c3 hq24 hc0 hc1 hc2 hc3
+        refine ⟨K, ?_⟩
+        unfold cczPhase; dsimp only [QPhase.mkFrac]
+        rw [hL0, hL1, hL2, hL3]
+        change (((X * Y * Z : Nat) : Int) * (p : Int)) -
+               (((inv24 : Int) * (((((X + Y + Z) % p : Nat) : Int)) ^ 3) +
+                 (inv24 : Int) * (((((X + (p - 1) * Y + (p - 1) * Z) % p : Nat) : Int)) ^ 3) +
+                 (-(inv24 : Int)) * (((((X + Y + (p - 1) * Z) % p : Nat) : Int)) ^ 3) +
+                 (-(inv24 : Int)) * (((((X + (p - 1) * Y + Z) % p : Nat) : Int)) ^ 3)) * (p : Int)) =
+               K * ((p : Int) * (p : Int))
+        simp only [Int.natCast_mul]
+        rw [← Int.sub_mul, hK, Int.mul_assoc]
+
+/--
+**Theorem 3f (Universal 2-Ancilla Lower Bound `r_{ab}(CCZ_p) ≥ 3` for ALL primes `p`, with arbitrary affine shifts)**:
+For **every prime `p`** (including ALL `p ≡ 1 (mod 3)`!), NO 2-ancilla level-3 abelian decomposition
+of `CCZ_p` exists, even with arbitrary global phase `c0` and arbitrary affine shifts `N_b · x + d_b`.
+Combined with Theorem 3c (`ccz_mod3_dft_collapse`), this proves the **exact equality `r_{ab}(CCZ_p) = 3`**
+for every prime `p ≡ 1 (mod 3)`.
+-/
+theorem ccz_two_ancilla_impossible {p : Nat} (hp : IsPrime p)
+    (c0 : QPhase) (N : Fin 2 → Vec p 3) (d : Fin 2 → Fin p)
+    (f_std : Fin 3 → Vec p 1 → QPhase) (f_anc : Fin 2 → Vec p 1 → QPhase)
+    (hf_std : ∀ i : Fin 3, InDiagClifford p 1 hp.pos 3 (f_std i))
+    (hf_anc : ∀ b : Fin 2, InDiagClifford p 1 hp.pos 3 (f_anc b))
+    (hdecomp : ∀ x : Vec p 3,
+      QPhase.EqMod1 (cczPhase hp.pos x)
+        (c0 + QPhase.sumList (List.finRange 3) (fun i => f_std i (fun _ => x i)) +
+              QPhase.sumList (List.finRange 2) (fun b => f_anc b (fun _ =>
+                ⟨((vecDot hp.pos (N b) x).val + (d b).val) % p, Nat.mod_lt _ hp.pos⟩)))) :
+    False := by
+  let N' : Fin 3 → Vec p 3 := fun b => if h : b.val < 2 then N ⟨b.val, h⟩ else vecZero p 3 hp.pos
+  let g_anc' : Fin 3 → Vec p 1 → QPhase := fun b u =>
+    if h : b.val < 2 then f_anc ⟨b.val, h⟩ (vecAdd hp.pos u (fun _ => d ⟨b.val, h⟩)) else 0
+  have hg_anc' : ∀ b : Fin 3, InDiagClifford p 1 hp.pos 3 (g_anc' b) := by
+    intro b; dsimp only [g_anc']
+    by_cases h : b.val < 2
+    · simp only [h, ↓reduceDIte]; exact inDiagClifford_translate (fun _ => d ⟨b.val, h⟩) (hf_anc ⟨b.val, h⟩)
+    · simp only [h, ↓reduceDIte]; exact inDiagClifford_zero_fun hp.pos
+  have hdecomp' : ∀ x : Vec p 3,
+      QPhase.EqMod1 (cczPhase hp.pos x)
+        (c0 + QPhase.sumList (List.finRange 3) (fun i => f_std i (fun _ => x i)) +
+              QPhase.sumList (List.finRange 3) (fun b => g_anc' b (fun _ => vecDot hp.pos (N' b) x))) := by
+    intro x
+    refine QPhase.eqMod1_trans (hdecomp x) ?_
+    refine QPhase.eqMod1_add_congr (QPhase.eqMod1_refl _) ?_
+    rw [finRange_two, finRange_three]; simp only [QPhase.sumList, g_anc', N']
+    refine QPhase.eqMod1_add_congr (QPhase.eqMod1_refl _) ?_
+    refine QPhase.eqMod1_add_congr (QPhase.eqMod1_refl _) ?_
+    exact QPhase.eqMod1_symm (QPhase.eqMod1_add_zero 0)
+  obtain ⟨lam, h111, h210, h120, h201, h102, h021, h012⟩ :=
+    ccz_3anc_extract_seven_eqs hp c0 N' f_std g_anc' hf_std hg_anc' hdecomp'
+  have hnz2 := seven_eq_all_nonzero hp lam (fun m => (N' m 0).val) (fun m => (N' m 1).val) (fun m => (N' m 2).val)
+    h111 h210 h120 h201 h102 h021 h012 ⟨2, by omega⟩
+  have hzero2 : (N' ⟨2, by omega⟩ 0).val = 0 := rfl
+  exact hnz2 ⟨0, by rw [hzero2]; simp⟩
+
+/--
+**Theorem 3g (Affine-Shift Mod-3 Obstruction)**:
+Extends Theorem 3d (`ccz_mod3_obstruction`) to **arbitrary affine ancilla shifts** `N_b · x + d_b`
+for `p = 3` and every prime `p ≡ 2 (mod 3)`, by absorbing `d_b` into translated level-3 single-qudit gates
+via `inDiagClifford_translate`.
+-/
+theorem ccz_mod3_obstruction_affine {p : Nat} (hp : IsPrime p) (hmod : p = 3 ∨ p % 3 = 2)
+    (c0 : QPhase) (N : Fin 3 → Vec p 3) (d : Fin 3 → Fin p)
+    (f_std f_anc : Fin 3 → Vec p 1 → QPhase)
+    (hf_std : ∀ i : Fin 3, InDiagClifford p 1 hp.pos 3 (f_std i))
+    (hf_anc : ∀ b : Fin 3, InDiagClifford p 1 hp.pos 3 (f_anc b))
+    (hdecomp : ∀ x : Vec p 3,
+      QPhase.EqMod1 (cczPhase hp.pos x)
+        (c0 + QPhase.sumList (List.finRange 3) (fun i => f_std i (fun _ => x i)) +
+              QPhase.sumList (List.finRange 3) (fun b => f_anc b (fun _ =>
+                ⟨((vecDot hp.pos (N b) x).val + (d b).val) % p, Nat.mod_lt _ hp.pos⟩)))) :
+    False := by
+  let g_anc : Fin 3 → Vec p 1 → QPhase := fun b u => f_anc b (vecAdd hp.pos u (fun _ => d b))
+  have hg_anc : ∀ b : Fin 3, InDiagClifford p 1 hp.pos 3 (g_anc b) :=
+    fun b => inDiagClifford_translate (fun _ => d b) (hf_anc b)
+  exact ccz_mod3_obstruction hp hmod c0 N f_std g_anc hf_std hg_anc hdecomp
 
 end CliffordRadon

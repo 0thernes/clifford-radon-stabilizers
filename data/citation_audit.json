@@ -1,273 +1,241 @@
 {
-  "bib_file": "paper\\references.bib",
-  "total_checked": 19,
+  "schema_version": "1.1.0",
+  "bib_entries_count": 19,
+  "tex_cited_keys_count": 19,
+  "bijective_parity_ok": true,
+  "missing_in_bib": [],
+  "uncited_in_bib": [],
+  "verified_count": 19,
+  "retracted_count": 0,
   "all_verified_non_retracted": true,
   "entries": [
     {
-      "doi": "10.1038/46503",
-      "title": "Demonstrating the viability of universal quantum computation using teleportation and single-qubit operations",
-      "authors": [
-        "Gottesman",
-        "Chuang"
-      ],
-      "year": 1999,
-      "journal": "Nature",
-      "volume": "402",
-      "page": "390-393",
-      "retracted": false,
-      "verified": true
-    },
-    {
-      "doi": "10.1103/PhysRevA.95.012329",
-      "title": "Diagonal gates in the Clifford hierarchy",
-      "authors": [
-        "Cui",
-        "Gottesman",
-        "Krishna"
-      ],
-      "year": 2017,
-      "journal": "Physical Review A",
-      "volume": "95",
-      "page": "",
-      "retracted": false,
-      "verified": true
-    },
-    {
-      "doi": "10.1103/PhysRevA.77.042313",
-      "title": "Semi-Clifford operations, structure of\n                    <mml:math xmlns:mml=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\">\n                      <mml:mrow>\n                        <mml:msub>\n                          <mml:mi mathvariant=\"script\">C</mml:mi>\n                          <mml:mi>k</mml:mi>\n                        </mml:msub>\n                      </mml:mrow>\n                    </mml:math>\n                    hierarchy, and gate complexity for fault-tolerant quantum computation",
-      "authors": [
-        "Zeng",
-        "Chen",
-        "Chuang"
-      ],
-      "year": 2008,
-      "journal": "Physical Review A",
-      "volume": "77",
-      "page": "",
-      "retracted": false,
-      "verified": true
-    },
-    {
-      "doi": "10.1007/BF02096988",
-      "title": "Topological gauge theories and group cohomology",
-      "authors": [
-        "Dijkgraaf",
-        "Witten"
-      ],
-      "year": 1990,
-      "journal": "Communications in Mathematical Physics",
-      "volume": "129",
-      "page": "393-429",
-      "retracted": false,
-      "verified": true
-    },
-    {
-      "doi": "10.1103/PhysRevB.87.125114",
-      "title": "Twisted quantum double model of topological phases in two dimensions",
-      "authors": [
-        "Hu",
-        "Wan",
-        "Wu"
-      ],
-      "year": 2013,
-      "journal": "Physical Review B",
-      "volume": "87",
-      "page": "",
-      "retracted": false,
-      "verified": true
-    },
-    {
-      "doi": "10.1103/PhysRevB.90.235137",
-      "title": "Classifying symmetry-protected topological phases through the anomalous action of the symmetry on the edge",
-      "authors": [
-        "Else",
-        "Nayak"
-      ],
-      "year": 2014,
-      "journal": "Physical Review B",
-      "volume": "90",
-      "page": "",
-      "retracted": false,
-      "verified": true
-    },
-    {
-      "doi": "10.1103/PhysRevB.91.165119",
-      "title": "Topological invariants for gauge theories and symmetry-protected topological phases",
-      "authors": [
-        "Wang",
-        "Levin"
-      ],
-      "year": 2015,
-      "journal": "Physical Review B",
-      "volume": "91",
-      "page": "",
-      "retracted": false,
-      "verified": true
-    },
-    {
-      "doi": "10.1103/PhysRevB.87.155114",
-      "title": "Symmetry protected topological orders and the group cohomology of their symmetry group",
-      "authors": [
-        "Chen",
-        "Gu",
-        "Liu",
-        "Wen"
-      ],
-      "year": 2013,
-      "journal": "Physical Review B",
-      "volume": "87",
-      "page": "",
-      "retracted": false,
-      "verified": true
-    },
-    {
-      "doi": "10.1103/PhysRevLett.128.050402",
-      "title": "Stabilizer R\u00e9nyi Entropy",
-      "authors": [
-        "Leone",
-        "Oliviero",
-        "Hamma"
-      ],
-      "year": 2022,
-      "journal": "Physical Review Letters",
-      "volume": "128",
-      "page": "",
-      "retracted": false,
-      "verified": true
-    },
-    {
-      "doi": "10.1007/BF02193559",
-      "title": "Riemannian structure on manifolds of quantum states",
-      "authors": [
-        "Provost",
-        "Vallee"
-      ],
-      "year": 1980,
-      "journal": "Communications in Mathematical Physics",
-      "volume": "76",
-      "page": "289-301",
-      "retracted": false,
-      "verified": true
-    },
-    {
-      "doi": "10.1098/rspa.1984.0023",
-      "title": "Quantal phase factors accompanying adiabatic changes",
-      "authors": [
-        "Berry"
-      ],
-      "year": 1984,
-      "journal": "Proceedings of the Royal Society of London. A. Mathematical and Physical Sciences",
-      "volume": "392",
-      "page": "45-57",
-      "retracted": false,
-      "verified": true
-    },
-    {
-      "doi": "10.1103/PhysRevA.71.022316",
-      "title": "Universal quantum computation with ideal Clifford gates and noisy ancillas",
-      "authors": [
-        "Bravyi",
-        "Kitaev"
-      ],
-      "year": 2005,
-      "journal": "Physical Review A",
-      "volume": "71",
-      "page": "",
-      "retracted": false,
-      "verified": true
-    },
-    {
-      "doi": "10.1103/PhysRevX.2.041021",
-      "title": "Magic-State Distillation in All Prime Dimensions Using Quantum Reed-Muller Codes",
-      "authors": [
-        "Campbell",
-        "Anwar",
-        "Browne"
-      ],
-      "year": 2012,
-      "journal": "Physical Review X",
-      "volume": "2",
-      "page": "",
-      "retracted": false,
-      "verified": true
-    },
-    {
-      "doi": "10.1103/PhysRevLett.110.170503",
-      "title": "Classification of Topologically Protected Gates for Local Stabilizer Codes",
-      "authors": [
-        "Bravyi",
-        "K\u00f6nig"
-      ],
-      "year": 2013,
-      "journal": "Physical Review Letters",
-      "volume": "110",
-      "page": "",
-      "retracted": false,
-      "verified": true
-    },
-    {
-      "doi": "10.1103/PhysRevLett.102.110502",
-      "title": "Restrictions on Transversal Encoded Quantum Gate Sets",
-      "authors": [
-        "Eastin",
-        "Knill"
-      ],
-      "year": 2009,
-      "journal": "Physical Review Letters",
-      "volume": "102",
-      "page": "",
-      "retracted": false,
-      "verified": true
-    },
-    {
-      "doi": "10.1063/1.4920923",
-      "title": "A non-commuting stabilizer formalism",
-      "authors": [
-        "Ni",
-        "Buerschaper",
-        "Van den Nest"
-      ],
-      "year": 2015,
-      "journal": "Journal of Mathematical Physics",
-      "volume": "56",
-      "page": "",
-      "retracted": false,
-      "verified": true
-    },
-    {
-      "doi": "10.22331/q-2022-09-22-815",
-      "title": "The XP Stabiliser Formalism: a Generalisation of the Pauli Stabiliser Formalism with Arbitrary Phases",
-      "authors": [
-        "Webster",
-        "Brown",
-        "Bartlett"
-      ],
-      "year": 2022,
-      "journal": "Quantum",
-      "volume": "6",
-      "page": "815",
-      "retracted": false,
-      "verified": true
-    },
-    {
-      "doi": "10.1007/978-3-030-79876-5_37",
-      "title": "The Lean 4 Theorem Prover and Programming Language",
-      "authors": [
-        "Moura",
-        "Ullrich"
-      ],
-      "year": 2021,
-      "journal": "Lecture Notes in Computer Science",
-      "volume": "",
-      "page": "625-635",
-      "retracted": false,
-      "verified": true
-    },
-    {
+      "key": "fechisin2026clifford",
+      "doi": null,
       "eprint": "2610.00464v1",
-      "title": "Clifford-hierarchy stabilizer formalism with applications to twisted quantum doubles",
+      "bib_year": "2026",
+      "verified": true,
       "retracted": false,
-      "verified": true
+      "source": "arxiv",
+      "title_overlap": 1.0,
+      "author_match": true,
+      "resolved_title": "Clifford-hierarchy stabilizer formalism with applications to twisted quantum doubles"
+    },
+    {
+      "key": "gottesman1999demonstrating",
+      "doi": "10.1038/46503",
+      "eprint": null,
+      "bib_year": "1999",
+      "verified": true,
+      "retracted": false,
+      "source": "crossref",
+      "title_overlap": 1.0,
+      "author_match": true,
+      "resolved_title": "Demonstrating the viability of universal quantum computation using teleportation and single-qubit operations"
+    },
+    {
+      "key": "cui2017diagonal",
+      "doi": "10.1103/PhysRevA.95.012329",
+      "eprint": null,
+      "bib_year": "2017",
+      "verified": true,
+      "retracted": false,
+      "source": "crossref",
+      "title_overlap": 0.75,
+      "author_match": true,
+      "resolved_title": "Diagonal gates in the Clifford hierarchy"
+    },
+    {
+      "key": "zeng2008semiclifford",
+      "doi": "10.1103/PhysRevA.77.042313",
+      "eprint": null,
+      "bib_year": "2008",
+      "verified": true,
+      "retracted": false,
+      "source": "crossref",
+      "title_overlap": 0.909,
+      "author_match": true,
+      "resolved_title": "Semi-Clifford operations, structure of\n                    <mml:math xmlns:mml=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\">\n                      <mml:mrow>\n                        <mml:msub>\n                          <mml:mi mathvariant=\"script\">C</mml:mi>\n                          <mml:mi>k</mml:mi>\n                        </mml:msub>\n                      </mml:mrow>\n                    </mml:math>\n                    hierarchy, and gate complexity for fault-tolerant quantum computation"
+    },
+    {
+      "key": "dijkgraaf1990topological",
+      "doi": "10.1007/BF02096988",
+      "eprint": null,
+      "bib_year": "1990",
+      "verified": true,
+      "retracted": false,
+      "source": "crossref",
+      "title_overlap": 1.0,
+      "author_match": true,
+      "resolved_title": "Topological gauge theories and group cohomology"
+    },
+    {
+      "key": "hu2013twisted",
+      "doi": "10.1103/PhysRevB.87.125114",
+      "eprint": null,
+      "bib_year": "2013",
+      "verified": true,
+      "retracted": false,
+      "source": "crossref",
+      "title_overlap": 1.0,
+      "author_match": true,
+      "resolved_title": "Twisted quantum double model of topological phases in two dimensions"
+    },
+    {
+      "key": "else2014classifying",
+      "doi": "10.1103/PhysRevB.90.235137",
+      "eprint": null,
+      "bib_year": "2014",
+      "verified": true,
+      "retracted": false,
+      "source": "crossref",
+      "title_overlap": 1.0,
+      "author_match": true,
+      "resolved_title": "Classifying symmetry-protected topological phases through the anomalous action of the symmetry on the edge"
+    },
+    {
+      "key": "wang2015topological",
+      "doi": "10.1103/PhysRevB.91.165119",
+      "eprint": null,
+      "bib_year": "2015",
+      "verified": true,
+      "retracted": false,
+      "source": "crossref",
+      "title_overlap": 1.0,
+      "author_match": true,
+      "resolved_title": "Topological invariants for gauge theories and symmetry-protected topological phases"
+    },
+    {
+      "key": "chen2013symmetry",
+      "doi": "10.1103/PhysRevB.87.155114",
+      "eprint": null,
+      "bib_year": "2013",
+      "verified": true,
+      "retracted": false,
+      "source": "crossref",
+      "title_overlap": 1.0,
+      "author_match": true,
+      "resolved_title": "Symmetry protected topological orders and the group cohomology of their symmetry group"
+    },
+    {
+      "key": "leone2022stabilizer",
+      "doi": "10.1103/PhysRevLett.128.050402",
+      "eprint": null,
+      "bib_year": "2022",
+      "verified": true,
+      "retracted": false,
+      "source": "crossref",
+      "title_overlap": 0.667,
+      "author_match": true,
+      "resolved_title": "Stabilizer R\u00e9nyi Entropy"
+    },
+    {
+      "key": "provost1980riemannian",
+      "doi": "10.1007/BF02193559",
+      "eprint": null,
+      "bib_year": "1980",
+      "verified": true,
+      "retracted": false,
+      "source": "crossref",
+      "title_overlap": 1.0,
+      "author_match": true,
+      "resolved_title": "Riemannian structure on manifolds of quantum states"
+    },
+    {
+      "key": "berry1984quantal",
+      "doi": "10.1098/rspa.1984.0023",
+      "eprint": null,
+      "bib_year": "1984",
+      "verified": true,
+      "retracted": false,
+      "source": "crossref",
+      "title_overlap": 1.0,
+      "author_match": true,
+      "resolved_title": "Quantal phase factors accompanying adiabatic changes"
+    },
+    {
+      "key": "bravyi2005universal",
+      "doi": "10.1103/PhysRevA.71.022316",
+      "eprint": null,
+      "bib_year": "2005",
+      "verified": true,
+      "retracted": false,
+      "source": "crossref",
+      "title_overlap": 0.875,
+      "author_match": true,
+      "resolved_title": "Universal quantum computation with ideal Clifford gates and noisy ancillas"
+    },
+    {
+      "key": "campbell2012magic",
+      "doi": "10.1103/PhysRevX.2.041021",
+      "eprint": null,
+      "bib_year": "2012",
+      "verified": true,
+      "retracted": false,
+      "source": "crossref",
+      "title_overlap": 0.8,
+      "author_match": true,
+      "resolved_title": "Magic-State Distillation in All Prime Dimensions Using Quantum Reed-Muller Codes"
+    },
+    {
+      "key": "bravyi2013classification",
+      "doi": "10.1103/PhysRevLett.110.170503",
+      "eprint": null,
+      "bib_year": "2013",
+      "verified": true,
+      "retracted": false,
+      "source": "crossref",
+      "title_overlap": 1.0,
+      "author_match": true,
+      "resolved_title": "Classification of Topologically Protected Gates for Local Stabilizer Codes"
+    },
+    {
+      "key": "eastin2009restrictions",
+      "doi": "10.1103/PhysRevLett.102.110502",
+      "eprint": null,
+      "bib_year": "2009",
+      "verified": true,
+      "retracted": false,
+      "source": "crossref",
+      "title_overlap": 1.0,
+      "author_match": true,
+      "resolved_title": "Restrictions on Transversal Encoded Quantum Gate Sets"
+    },
+    {
+      "key": "ni2015noncommuting",
+      "doi": "10.1063/1.4920923",
+      "eprint": null,
+      "bib_year": "2015",
+      "verified": true,
+      "retracted": false,
+      "source": "crossref",
+      "title_overlap": 1.0,
+      "author_match": true,
+      "resolved_title": "A non-commuting stabilizer formalism"
+    },
+    {
+      "key": "webster2022xp",
+      "doi": "10.22331/q-2022-09-22-815",
+      "eprint": null,
+      "bib_year": "2022",
+      "verified": true,
+      "retracted": false,
+      "source": "crossref",
+      "title_overlap": 0.833,
+      "author_match": true,
+      "resolved_title": "The XP Stabiliser Formalism: a Generalisation of the Pauli Stabiliser Formalism with Arbitrary Phases"
+    },
+    {
+      "key": "demoura2021lean4",
+      "doi": "10.1007/978-3-030-79876-5_37",
+      "eprint": null,
+      "bib_year": "2021",
+      "verified": true,
+      "retracted": false,
+      "source": "crossref",
+      "title_overlap": 0.8,
+      "author_match": true,
+      "resolved_title": "The Lean 4 Theorem Prover and Programming Language"
     }
   ]
 }

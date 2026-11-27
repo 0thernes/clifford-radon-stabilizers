@@ -1,18 +1,25 @@
 {
-  "engine": "qrng-tqd-magic-sampler",
-  "seed_replay_exact": true,
-  "first_word_hex": "0x2c22d81aad11aee0",
+  "engine": "qrng-third-party-born-sampler",
+  "simulation_disclaimer": "Deterministic software QRNG mixer; no hardware entropy device claimed",
+  "seed": 13916105999957491713,
+  "replay_check": {
+    "first_u64": "0x3cb1b645f508fc55",
+    "exact_replay": true
+  },
   "radon_7q_magic_shots": {
     "shots": 100000,
-    "syndrome_violations": 0,
-    "chi2_df7": 8.39616
+    "parity_violations": 0,
+    "neg_ctrl_trials": 10000,
+    "neg_ctrl_detected": 10000,
+    "chi2_df7": 2.03232
   },
   "tqd_z3_dual_basis_shots": {
     "shots": 100000,
-    "outcomes": 27,
-    "norm_sum": 1.0,
-    "l1_err": 0.009615,
-    "max_prob_err": 0.003266
+    "prob_norm": 1.0,
+    "l1_err": 0.007936,
+    "l1_vs_uniform": 0.967647,
+    "uniform_ctrl_l1": 0.012497,
+    "max_prob_err": 0.001431
   },
   "status": "PASS"
 }

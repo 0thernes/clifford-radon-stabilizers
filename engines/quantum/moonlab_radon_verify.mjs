@@ -9,8 +9,8 @@
 //      AND verifies all 4 parity stabilizers and 3 level-3 shift-phase stabilizers give +1!
 //   3. Synthesizes 6-qubit Non-Abelian |CCZ_2> (Theorem 3b) and verifies all 6 level-2 stabilizers
 //      give exact expectation +1 while [g_0, g_1] != 0!
-//   4. Synthesizes 4-qubit |CCCZ_2> via 15-qubit? Wait: 4-qubit direct CCCZ vs 15-qubit Abelian Radon
-//      (or 4-qubit encoded Radon vs bare 3-qubit CCZ) and verifies exact SRE M_2 = log2(32/11) invariance!
+//   4. Synthesizes 4-qubit CNOT-encoded |CCZ_2> vs bare 3-qubit |CCZ_2> and verifies exact
+//      Stabilizer Renyi Entropy M_2 = log2(32/11) invariance (Theorem 6c)!
 
 import { createRequire } from 'module';
 import path from 'path';

@@ -16,6 +16,8 @@ engines/quantum/qgtl_radon_metric
 engines/quantum/qrng_tqd_magic
 engines/python/.pytest_cache/
 engines/python/.hypothesis/
+.pytest_cache/
+.hypothesis/
 __pycache__/
 *.pyc
 *.pyo

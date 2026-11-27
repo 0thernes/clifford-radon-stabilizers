@@ -1,19 +1,22 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-US">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none';">
-  <title>Lean 4 Proof Blueprint — Clifford–Radon Stabilizers</title>
+  <title>Lean 4 Proof Blueprint — Clifford–Radon Stabilizers (v1.1.0)</title>
   <style>
     :root { --bg:#ffffff; --fg:#0f172a; --muted:#475569; --card:#f8fafc; --border:#cbd5e1; --accent:#1e3a8a; --ok:#166534; --okbg:#dcfce7; }
     * { box-sizing:border-box; }
     body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--fg); line-height:1.55; }
+    .skip-link { position:absolute; left:-9999px; top:0; background:#f59e0b; color:#0f172a; padding:0.6rem 1rem; font-weight:700; z-index:100; }
+    .skip-link:focus { left:0.5rem; top:0.5rem; }
+    a:focus-visible, input:focus-visible, select:focus-visible { outline:3px solid #f59e0b; outline-offset:2px; }
     header { background:#0f172a; color:#f8fafc; padding:1.5rem 2rem; }
     header a { color:#93c5fd; }
     main { max-width:1120px; margin:0 auto; padding:1.5rem 1.25rem 3rem; }
     .card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:1.25rem; margin:1.25rem 0; }
-    .controls { display:flex; gap:0.75rem; flex-wrap:wrap; margin-bottom:1rem; }
+    .controls { display:flex; gap:0.75rem; flex-wrap:wrap; margin-bottom:0.75rem; }
     input, select { padding:0.55rem 0.75rem; border:1px solid #94a3b8; border-radius:6px; font-size:0.95rem; background:#fff; color:var(--fg); }
     input { flex:1; min-width:240px; }
     table { width:100%; border-collapse:collapse; font-size:0.92rem; }
@@ -24,21 +27,23 @@
     .ok { display:inline-block; background:var(--okbg); color:var(--ok); padding:0.15rem 0.5rem; border-radius:6px; font-weight:700; font-size:0.78rem; }
     .muted { color:var(--muted); font-size:0.85rem; }
     img.dag { width:100%; height:auto; border:1px solid var(--border); border-radius:8px; background:#fff; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation:none !important; transition:none !important; scroll-behavior:auto !important; } }
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to main content</a>
   <header>
     <nav aria-label="Breadcrumb"><a href="../index.html">&larr; Back to Research Observatory</a></nav>
-    <h1>Lean 4.35.0 Interactive Proof Blueprint</h1>
-    <p>Zero Mathlib &middot; Zero <code>sorry</code> &middot; 20 Palomar Comparator Targets + 5 Non-Vacuity Witnesses + 8 Adversarial Refutations &middot; Strictly <code>[propext, Classical.choice, Quot.sound]</code></p>
+    <h1>Lean 4.35.0 Interactive Proof Blueprint (v1.1.0)</h1>
+    <p>Zero Mathlib &middot; Zero <code>sorry</code> &middot; 23 Palomar Comparator Targets + 6 Non-Vacuity Witnesses (incl. Faithful-Character Group-Algebra <code>MomentRing</code>) + 8 Adversarial Refutations + Exhaustive <code>VerifyAllDecls</code> Sweep &middot; Strictly <code>[propext, Classical.choice, Quot.sound]</code></p>
   </header>
-  <main>
+  <main id="main">
     <section class="card" aria-labelledby="dag-heading">
       <h2 id="dag-heading">Module &amp; Theorem Dependency Graph</h2>
       <img class="dag" src="dependency_graph.svg" alt="Directed acyclic dependency graph of the Lean 4 Clifford-Radon formalization">
     </section>
     <section class="card" aria-labelledby="index-heading">
-      <h2 id="index-heading">Searchable Theorem Ledger (20 Palomar Targets)</h2>
+      <h2 id="index-heading">Searchable Theorem Ledger (23 Palomar Targets)</h2>
       <div class="controls">
         <label for="search" class="muted" style="position:absolute;left:-9999px;">Filter theorems</label>
         <input id="search" type="search" placeholder="Search theorem ID, Lean identifier, or mathematical statement..." aria-label="Search theorems">
@@ -47,17 +52,18 @@
           <option value="ALL">All Pillars</option>
           <option value="Pillar 1">Pillar 1: Orbit &amp; CGK</option>
           <option value="Pillar 2">Pillar 2: Conjecture B.5</option>
-          <option value="Pillar 3">Pillar 3: Mod-3 Transition</option>
+          <option value="Pillar 3">Pillar 3: Exact Mod-3 Dichotomy</option>
           <option value="Pillar 4">Pillar 4: TQD Level p+1</option>
           <option value="Pillar 5">Pillar 5: Else–Nayak SPT</option>
           <option value="Pillar 6">Pillar 6: QGT &amp; SRE</option>
           <option value="Master">Master Conjunction</option>
         </select>
       </div>
+      <p id="filter-status" class="muted" aria-live="polite">Showing 23 of 23 Palomar targets.</p>
       <div style="overflow-x:auto;">
         <table>
           <thead>
-            <tr><th>ID</th><th>Theorem &amp; Mathematical Content</th><th>Lean Declaration</th><th>Source Location</th><th>Status</th></tr>
+            <tr><th scope="col">ID</th><th scope="col">Theorem &amp; Mathematical Content</th><th scope="col">Lean Declaration</th><th scope="col">Source Location</th><th scope="col">Status</th></tr>
           </thead>
           <tbody id="tbody">
           <tr data-pillar="Pillar 1"><td><span class="badge">T1a</span></td><td><strong>p-Scaling Level Drop</strong><br><span class="muted">f in C_d^(K) =&gt; p*f in C_d^(K - (p - 1))</span></td><td><code>p_mul_level_drop</code></td><td><a href="https://github.com/0thernes/clifford-radon-stabilizers/blob/main/lean/CliffordRadon/OrbitDrop.lean#L273" target="_blank" rel="noopener noreferrer">CliffordRadon/OrbitDrop.lean#L273</a></td><td><span class="ok">VERIFIED [LEAN-6K]</span></td></tr>
@@ -69,8 +75,11 @@
           <tr data-pillar="Pillar 2"><td><span class="badge">T2c</span></td><td><strong>Conjecture B.5 Eq. (118)</strong><br><span class="muted">Universal pairwise-commuting on-site level-k stabilizer lift over any PhaseRing</span></td><td><code>conjecture_B5_eq118_abelian</code></td><td><a href="https://github.com/0thernes/clifford-radon-stabilizers/blob/main/lean/CliffordRadon/RadonUniversality.lean#L1268" target="_blank" rel="noopener noreferrer">CliffordRadon/RadonUniversality.lean#L1268</a></td><td><span class="ok">VERIFIED [LEAN-6K]</span></td></tr>
           <tr data-pillar="Pillar 3"><td><span class="badge">T3a</span></td><td><strong>Qubit Walsh Parity Lower Bound</strong><br><span class="muted">Every projective direction carries odd parity =&gt; r_ab(C^(ell-1)Z) = 2^ell - 1 - ell</span></td><td><code>qubit_ccz_wh_parity</code></td><td><a href="https://github.com/0thernes/clifford-radon-stabilizers/blob/main/lean/CliffordRadon/AncillaSeparation.lean#L184" target="_blank" rel="noopener noreferrer">CliffordRadon/AncillaSeparation.lean#L184</a></td><td><span class="ok">VERIFIED [LEAN-6K]</span></td></tr>
           <tr data-pillar="Pillar 3"><td><span class="badge">T3b</span></td><td><strong>6-Qudit Non-Abelian CCZ_p</strong><br><span class="muted">Universal 6-qudit (r_nonab = 3) non-abelian level-2 stabilizer for ALL primes p</span></td><td><code>nonabelian_ccz_6qudit</code></td><td><a href="https://github.com/0thernes/clifford-radon-stabilizers/blob/main/lean/CliffordRadon/AncillaSeparation.lean#L448" target="_blank" rel="noopener noreferrer">CliffordRadon/AncillaSeparation.lean#L448</a></td><td><span class="ok">VERIFIED [LEAN-6K]</span></td></tr>
-          <tr data-pillar="Pillar 3"><td><span class="badge">T3c</span></td><td><strong>Modulo-3 Positive Branch (DFT-3)</strong><br><span class="muted">p == 1 (mod 3) =&gt; primitive cube root omega yields abelian r_ab(CCZ_p) = 3</span></td><td><code>ccz_mod3_dft_collapse</code></td><td><a href="https://github.com/0thernes/clifford-radon-stabilizers/blob/main/lean/CliffordRadon/AncillaSeparation.lean#L1698" target="_blank" rel="noopener noreferrer">CliffordRadon/AncillaSeparation.lean#L1698</a></td><td><span class="ok">VERIFIED [LEAN-6K]</span></td></tr>
-          <tr data-pillar="Pillar 3"><td><span class="badge">T3d</span></td><td><strong>Modulo-3 Negative Branch</strong><br><span class="muted">p = 3 or p == 2 (mod 3) (incl. p=2) =&gt; NO 3-ancilla abelian decomposition exists (r_ab &gt;= 4)</span></td><td><code>ccz_mod3_obstruction</code></td><td><a href="https://github.com/0thernes/clifford-radon-stabilizers/blob/main/lean/CliffordRadon/AncillaSeparation.lean#L2528" target="_blank" rel="noopener noreferrer">CliffordRadon/AncillaSeparation.lean#L2528</a></td><td><span class="ok">VERIFIED [LEAN-6K]</span></td></tr>
+          <tr data-pillar="Pillar 3"><td><span class="badge">T3c</span></td><td><strong>Modulo-3 Positive Branch (DFT-3)</strong><br><span class="muted">p == 1 (mod 3) =&gt; primitive cube root omega yields abelian r_ab(CCZ_p) &lt;= 3</span></td><td><code>ccz_mod3_dft_collapse</code></td><td><a href="https://github.com/0thernes/clifford-radon-stabilizers/blob/main/lean/CliffordRadon/AncillaSeparation.lean#L1698" target="_blank" rel="noopener noreferrer">CliffordRadon/AncillaSeparation.lean#L1698</a></td><td><span class="ok">VERIFIED [LEAN-6K]</span></td></tr>
+          <tr data-pillar="Pillar 3"><td><span class="badge">T3d</span></td><td><strong>Modulo-3 Negative Branch</strong><br><span class="muted">p = 3 or p == 2 (mod 3) (incl. p=2) =&gt; NO 3-ancilla abelian decomposition exists (r_ab &gt;= 4)</span></td><td><code>ccz_mod3_obstruction</code></td><td><a href="https://github.com/0thernes/clifford-radon-stabilizers/blob/main/lean/CliffordRadon/AncillaSeparation.lean#L3106" target="_blank" rel="noopener noreferrer">CliffordRadon/AncillaSeparation.lean#L3106</a></td><td><span class="ok">VERIFIED [LEAN-6K]</span></td></tr>
+          <tr data-pillar="Pillar 3"><td><span class="badge">T3e</span></td><td><strong>Universal 4-Ancilla Upper Bound</strong><br><span class="muted">ALL primes p (p=2, p=3 Z/9Z cubic, p&gt;=5 polarization) admit r_ab(CCZ_p) &lt;= 4</span></td><td><code>ccz_four_ancilla_upper</code></td><td><a href="https://github.com/0thernes/clifford-radon-stabilizers/blob/main/lean/CliffordRadon/AncillaSeparation.lean#L3244" target="_blank" rel="noopener noreferrer">CliffordRadon/AncillaSeparation.lean#L3244</a></td><td><span class="ok">VERIFIED [LEAN-6K]</span></td></tr>
+          <tr data-pillar="Pillar 3"><td><span class="badge">T3f</span></td><td><strong>Universal 2-Ancilla Obstruction</strong><br><span class="muted">ALL primes p (with arbitrary affine shifts) satisfy r_ab(CCZ_p) &gt;= 3 =&gt; exact r_ab = 3 for p==1 mod 3</span></td><td><code>ccz_two_ancilla_impossible</code></td><td><a href="https://github.com/0thernes/clifford-radon-stabilizers/blob/main/lean/CliffordRadon/AncillaSeparation.lean#L3514" target="_blank" rel="noopener noreferrer">CliffordRadon/AncillaSeparation.lean#L3514</a></td><td><span class="ok">VERIFIED [LEAN-6K]</span></td></tr>
+          <tr data-pillar="Pillar 3"><td><span class="badge">T3g</span></td><td><strong>Affine-Shift Mod-3 Obstruction</strong><br><span class="muted">Extends Theorem 3d to arbitrary affine ancilla shifts N_b . x + d_b</span></td><td><code>ccz_mod3_obstruction_affine</code></td><td><a href="https://github.com/0thernes/clifford-radon-stabilizers/blob/main/lean/CliffordRadon/AncillaSeparation.lean#L3557" target="_blank" rel="noopener noreferrer">CliffordRadon/AncillaSeparation.lean#L3557</a></td><td><span class="ok">VERIFIED [LEAN-6K]</span></td></tr>
           <tr data-pillar="Pillar 4"><td><span class="badge">T4</span></td><td><strong>Canonical Type-I TQD Level p+1</strong><br><span class="muted">phi_{omega_I}(a,b,c) = a*floor((b+c)/p)/p lies in C_d^(p+1) \ C_d^(p)</span></td><td><code>tqd_canonical_exact_level</code></td><td><a href="https://github.com/0thernes/clifford-radon-stabilizers/blob/main/lean/CliffordRadon/TQDObstruction.lean#L185" target="_blank" rel="noopener noreferrer">CliffordRadon/TQDObstruction.lean#L185</a></td><td><span class="ok">VERIFIED [LEAN-6K]</span></td></tr>
           <tr data-pillar="Pillar 5"><td><span class="badge">T5a</span></td><td><strong>Universal Exponent-p Collapse</strong><br><span class="muted">For k &lt;= p-1, every X C_d^(k) operator U with +1 eigenstate satisfies U^p = I</span></td><td><code>exponent_p_collapse</code></td><td><a href="https://github.com/0thernes/clifford-radon-stabilizers/blob/main/lean/CliffordRadon/TQDObstruction.lean#L725" target="_blank" rel="noopener noreferrer">CliffordRadon/TQDObstruction.lean#L725</a></td><td><span class="ok">VERIFIED [LEAN-6K]</span></td></tr>
           <tr data-pillar="Pillar 5"><td><span class="badge">T5b</span></td><td><strong>On-Site Linear Phase Stripping</strong><br><span class="muted">For k &lt;= p-1, any level-(k+1) phase equals on-site linear + p-torsion phase</span></td><td><code>onsite_phase_stripping</code></td><td><a href="https://github.com/0thernes/clifford-radon-stabilizers/blob/main/lean/CliffordRadon/TQDObstruction.lean#L766" target="_blank" rel="noopener noreferrer">CliffordRadon/TQDObstruction.lean#L766</a></td><td><span class="ok">VERIFIED [LEAN-6K]</span></td></tr>
@@ -79,7 +88,7 @@
           <tr data-pillar="Pillar 6"><td><span class="badge">T6a</span></td><td><strong>Exact QGT-Covariance &amp; Berry = 0</strong><br><span class="muted">Deformed Radon QGT is purely real (Berry curvature = 0) and equals uniform covariance</span></td><td><code>radon_qgt_exact_covariance</code></td><td><a href="https://github.com/0thernes/clifford-radon-stabilizers/blob/main/lean/CliffordRadon/QuantumGeometry.lean#L375" target="_blank" rel="noopener noreferrer">CliffordRadon/QuantumGeometry.lean#L375</a></td><td><span class="ok">VERIFIED [LEAN-6K]</span></td></tr>
           <tr data-pillar="Pillar 6"><td><span class="badge">T6b</span></td><td><strong>Fubini-Study Metric PSD</strong><br><span class="muted">Quadratic form v^T g v &gt;= 0 for all finite Radon observable families</span></td><td><code>radon_qgt_psd</code></td><td><a href="https://github.com/0thernes/clifford-radon-stabilizers/blob/main/lean/CliffordRadon/QuantumGeometry.lean#L554" target="_blank" rel="noopener noreferrer">CliffordRadon/QuantumGeometry.lean#L554</a></td><td><span class="ok">VERIFIED [LEAN-6K]</span></td></tr>
           <tr data-pillar="Pillar 6"><td><span class="badge">T6c</span></td><td><strong>Weyl Moment &amp; SRE Invariance</strong><br><span class="muted">Affine ancilla lifts rescale 2alpha Weyl moments by p^m, keeping M_alpha invariant</span></td><td><code>weyl_moment_lift_invariance</code></td><td><a href="https://github.com/0thernes/clifford-radon-stabilizers/blob/main/lean/CliffordRadon/QuantumGeometry.lean#L906" target="_blank" rel="noopener noreferrer">CliffordRadon/QuantumGeometry.lean#L906</a></td><td><span class="ok">VERIFIED [LEAN-6K]</span></td></tr>
-          <tr data-pillar="Master"><td><span class="badge">ALL</span></td><td><strong>Master Conjunction (20th Target)</strong><br><span class="muted">Conjunction of all 19 headline theorems verified under Palomar Comparator contract</span></td><td><code>prove_all_clifford_radon_theorems</code></td><td><a href="https://github.com/0thernes/clifford-radon-stabilizers/blob/main/lean/PalomarSolution.lean#L39" target="_blank" rel="noopener noreferrer">PalomarSolution.lean#L39</a></td><td><span class="ok">VERIFIED [LEAN-6K]</span></td></tr>
+          <tr data-pillar="Master"><td><span class="badge">ALL</span></td><td><strong>Master Conjunction (23rd Target)</strong><br><span class="muted">Conjunction of all 22 headline theorems verified under Palomar Comparator contract</span></td><td><code>prove_all_clifford_radon_theorems</code></td><td><a href="https://github.com/0thernes/clifford-radon-stabilizers/blob/main/lean/PalomarSolution.lean#L42" target="_blank" rel="noopener noreferrer">PalomarSolution.lean#L42</a></td><td><span class="ok">VERIFIED [LEAN-6K]</span></td></tr>
           </tbody>
         </table>
       </div>
@@ -89,15 +98,20 @@
     (function() {
       const q = document.getElementById('search');
       const p = document.getElementById('pillar');
+      const status = document.getElementById('filter-status');
       const rows = Array.from(document.querySelectorAll('#tbody tr'));
       function filter() {
         const term = q.value.trim().toLowerCase();
         const pil = p.value;
+        let shown = 0;
         rows.forEach((tr) => {
           const okPil = pil === 'ALL' || tr.dataset.pillar === pil;
           const okTxt = !term || tr.textContent.toLowerCase().includes(term);
-          tr.style.display = (okPil && okTxt) ? '' : 'none';
+          const vis = okPil && okTxt;
+          tr.style.display = vis ? '' : 'none';
+          if (vis) shown += 1;
         });
+        status.textContent = 'Showing ' + shown + ' of ' + rows.length + ' Palomar targets.';
       }
       q.addEventListener('input', filter);
       p.addEventListener('change', filter);

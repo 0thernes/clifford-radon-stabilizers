@@ -444,9 +444,73 @@ pub fn has_fp_solution(rows_in: &[[usize; 4]], p: usize) -> bool {
     true
 }
 
+/// Verify the exact 4-ancilla binary Walsh-Radon decomposition of `CCZ_2` over `Z / 8Z` (Theorem 3e, p=2).
+pub fn verify_p2_4ancilla_radon() -> Result<(), String> {
+    let f_pos = |u: usize| -> QPhase { QPhase::new(u as i128, 8) };
+    let f_neg = |u: usize| -> QPhase { QPhase::new(-(u as i128), 8) };
+    let pos_tbl: Vec<QPhase> = (0..2).map(f_pos).collect();
+    let neg_tbl: Vec<QPhase> = (0..2).map(f_neg).collect();
+    if exact_clifford_level(&pos_tbl, 2, 1) > 3 || exact_clifford_level(&neg_tbl, 2, 1) > 3 {
+        return Err("p=2 4-ancilla gate level exceeded 3".to_string());
+    }
+    for x in 0..2 {
+        for y in 0..2 {
+            for z in 0..2 {
+                let target = QPhase::new((x * y * z) as i128, 2);
+                let recon = f_pos(x)
+                    .add(f_pos(y))
+                    .add(f_pos(z))
+                    .add(f_neg((x + y) % 2))
+                    .add(f_neg((x + z) % 2))
+                    .add(f_neg((y + z) % 2))
+                    .add(f_pos((x + y + z) % 2));
+                if recon != target {
+                    return Err(format!("p=2 4-ancilla mismatch at ({x},{y},{z})"));
+                }
+            }
+        }
+    }
+    Ok(())
+}
+
+/// Verify the exact 4-ancilla ternary cubic inclusion-exclusion of `CCZ_3` over `Z / 9Z` (Theorem 3e, p=3):
+/// `xyz / 3 == (1/9) * [-x^3 - y^3 - z^3 + (x+y)^3 + (x+z)^3 + (y+z)^3 - (x+y+z)^3] (mod 1)`.
+pub fn verify_p3_4ancilla_cubic() -> Result<(), String> {
+    let f_pos = |u: usize| -> QPhase {
+        let ui = u as i128;
+        QPhase::new(ui * ui * ui, 9)
+    };
+    let f_neg = |u: usize| -> QPhase {
+        let ui = u as i128;
+        QPhase::new(-(ui * ui * ui), 9)
+    };
+    let pos_tbl: Vec<QPhase> = (0..3).map(f_pos).collect();
+    let neg_tbl: Vec<QPhase> = (0..3).map(f_neg).collect();
+    if exact_clifford_level(&pos_tbl, 3, 1) != 3 || exact_clifford_level(&neg_tbl, 3, 1) != 3 {
+        return Err("p=3 4-ancilla cubic gate must have exact level 3".to_string());
+    }
+    for x in 0..3 {
+        for y in 0..3 {
+            for z in 0..3 {
+                let target = QPhase::new((x * y * z) as i128, 3);
+                let recon = f_neg(x)
+                    .add(f_neg(y))
+                    .add(f_neg(z))
+                    .add(f_pos((x + y) % 3))
+                    .add(f_pos((x + z) % 3))
+                    .add(f_pos((y + z) % 3))
+                    .add(f_neg((x + y + z) % 3));
+                if recon != target {
+                    return Err(format!("p=3 4-ancilla mismatch at ({x},{y},{z}): got {recon} != {target}"));
+                }
+            }
+        }
+    }
+    Ok(())
+}
+
 /// Verify the 4-ancilla exact symmetric decomposition of `CCZ_p` for EVERY prime `p ≥ 5`:
-/// `24 x y z = (x+y+z)^3 - (x+y-z)^3 - (x-y+z)^3 - (-x+y+z)^3` (actually:
-/// `(x+y+z)^3 + (x-y-z)^3 - (x+y-z)^3 - (x-y+z)^3 = 24 x y z` — ONLY 4 ancillas, ZERO standard gates!!).
+/// `(x+y+z)^3 + (x-y-z)^3 - (x+y-z)^3 - (x-y+z)^3 = 24 x y z` (4 ancillas, ZERO standard gates).
 pub fn verify_4ancilla_polarization(p: usize) -> Result<(), String> {
     assert!(is_prime(p) && p >= 5);
     let inv24 = mod_inv(24, p) as i128;
@@ -606,7 +670,9 @@ mod tests {
         }
         // Positive confirmation that exhaustive search DOES find 3-ancilla solution at p = 7!
         assert!(check_ccz_3ancilla_solvable_exhaustive(7));
-        // 4-ancilla symmetric polarization succeeds for all odd p >= 5!
+        // Exact 4-ancilla upper-bound witnesses across ALL three regimes (Theorem 3e):
+        verify_p2_4ancilla_radon().expect("p=2 4-ancilla Walsh-Radon must hold");
+        verify_p3_4ancilla_cubic().expect("p=3 4-ancilla Z/9Z cubic inclusion-exclusion must hold");
         for &p in &[5usize, 7, 11, 13, 17, 19, 23] {
             verify_4ancilla_polarization(p).expect("4-ancilla polarization must hold");
         }

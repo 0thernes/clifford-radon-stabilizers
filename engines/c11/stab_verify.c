@@ -47,6 +47,15 @@ static inline double c_abs2(Cpx a) {
     return a.re * a.re + a.im * a.im;
 }
 
+static inline int popcount_u32(unsigned int x) {
+    int c = 0;
+    while (x != 0U) {
+        c += (int)(x & 1U);
+        x >>= 1U;
+    }
+    return c;
+}
+
 static inline Cpx c_phase(double turns) {
     double ang = 2.0 * M_PI * turns;
     Cpx r = {cos(ang), sin(ang)};
@@ -239,7 +248,7 @@ static void apply_7q_radon_gen(const Cpx *in, Cpx *out, int gen_id /* 0..2 shift
             out[y] = c_mul(c_phase(turns), in[prev]);
         } else {
             int pm = par_masks[gen_id - 3];
-            int parity = __builtin_popcount((unsigned int)(y & pm)) & 1;
+            int parity = popcount_u32((unsigned int)(y & pm)) & 1;
             double s = parity ? -1.0 : 1.0;
             out[y].re = s * in[y].re;
             out[y].im = s * in[y].im;
@@ -304,7 +313,7 @@ static double compute_sre_m2(const Cpx *psi, int n_qubits) {
             Cpx acc = {0.0, 0.0};
             for (int x = 0; x < dim; ++x) {
                 int y = x ^ a;
-                int sgn_bit = __builtin_popcount((unsigned int)(x & b)) & 1;
+                int sgn_bit = popcount_u32((unsigned int)(x & b)) & 1;
                 Cpx term = c_mul(c_conj(psi[y]), psi[x]);
                 if (sgn_bit) {
                     term.re = -term.re;
@@ -417,7 +426,7 @@ static int run_fuzz_cases(uint64_t n_cases, double *max_err_out) {
         for (int w = 1; w < 8; ++w) {
             double s = 0.0;
             for (int y = 0; y < 8; ++y) {
-                int par = __builtin_popcount((unsigned int)(w & y)) & 1;
+                int par = popcount_u32((unsigned int)(w & y)) & 1;
                 s += par ? -phi[y] : phi[y];
             }
             fw_hat[w] = s / 8.0;
@@ -425,7 +434,7 @@ static int run_fuzz_cases(uint64_t n_cases, double *max_err_out) {
         for (int x = 0; x < 8; ++x) {
             double rec = c0;
             for (int w = 1; w < 8; ++w) {
-                int par = __builtin_popcount((unsigned int)(w & x)) & 1;
+                int par = popcount_u32((unsigned int)(w & x)) & 1;
                 rec += par ? -fw_hat[w] : fw_hat[w];
             }
             double err = fabs(rec - phi[x]);

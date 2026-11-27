@@ -2,11 +2,11 @@
   "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
   "@type": "SoftwareSourceCode",
   "name": "clifford-radon-stabilizers",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "datePublished": "2026-11-27",
   "license": "https://spdx.org/licenses/Apache-2.0",
   "codeRepository": "https://github.com/0thernes/clifford-radon-stabilizers",
-  "description": "Lean 4.35.0 formalization (zero Mathlib, 20 Palomar Comparator targets) and 10-engine polyglot verification suite resolving Conjecture B.5, CCZ_p modulo-3 ancilla phase transitions, canonical Type-I TQD level p+1, 1D Else-Nayak boundary-anomaly saturation, and Radon quantum geometry/SRE invariance.",
+  "description": "Lean 4.35.0 formalization (zero Mathlib, 23 Palomar Comparator targets, exhaustive Lean.collectAxioms sweep) and 10-engine polyglot verification suite resolving Conjecture B.5, exact CCZ_p modulo-3 ancilla complexity for every prime p, canonical Type-I TQD level p+1, 1D Else-Nayak boundary-anomaly saturation, and Radon quantum geometry/SRE invariance.",
   "programmingLanguage": ["Lean 4", "Rust", "Zig", "C", "C++", "Assembly", "Python", "JavaScript", "Eshkol", "LaTeX"],
   "author": [
     {

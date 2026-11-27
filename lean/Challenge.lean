@@ -145,6 +145,45 @@ def T3dStmt : Prop :=
                 QPhase.sumList (List.finRange 3) (fun b => f_anc b (fun _ => vecDot hp.pos (N b) x)))) →
       False
 
+/-- **T3e (`ccz_four_ancilla_upper`)**: Universal 4-ancilla upper bound `r_{ab}(CCZ_p) ≤ 4` for ALL primes `p` (`p=2`, `p=3` over `ℤ/9ℤ`, and `p≥5`). -/
+def T3eStmt : Prop :=
+  ∀ {p : Nat} (hp : IsPrime p),
+    ∃ (N : Fin 4 → Vec p 3) (f_std : Fin 3 → Vec p 1 → QPhase) (f_anc : Fin 4 → Vec p 1 → QPhase),
+      (∀ i : Fin 3, InDiagClifford p 1 hp.pos 3 (f_std i)) ∧
+      (∀ b : Fin 4, InDiagClifford p 1 hp.pos 3 (f_anc b)) ∧
+      ∀ x : Vec p 3,
+        QPhase.EqMod1 (cczPhase hp.pos x)
+          (QPhase.sumList (List.finRange 3) (fun i => f_std i (fun _ => x i)) +
+           QPhase.sumList (List.finRange 4) (fun b => f_anc b (fun _ => vecDot hp.pos (N b) x)))
+
+/-- **T3f (`ccz_two_ancilla_impossible`)**: Universal 2-ancilla impossibility `r_{ab}(CCZ_p) ≥ 3` for ALL primes `p` (with arbitrary affine shifts). -/
+def T3fStmt : Prop :=
+  ∀ {p : Nat} (hp : IsPrime p)
+    (c0 : QPhase) (N : Fin 2 → Vec p 3) (d : Fin 2 → Fin p)
+    (f_std : Fin 3 → Vec p 1 → QPhase) (f_anc : Fin 2 → Vec p 1 → QPhase),
+      (∀ i : Fin 3, InDiagClifford p 1 hp.pos 3 (f_std i)) →
+      (∀ b : Fin 2, InDiagClifford p 1 hp.pos 3 (f_anc b)) →
+      (∀ x : Vec p 3,
+        QPhase.EqMod1 (cczPhase hp.pos x)
+          (c0 + QPhase.sumList (List.finRange 3) (fun i => f_std i (fun _ => x i)) +
+                QPhase.sumList (List.finRange 2) (fun b => f_anc b (fun _ =>
+                  ⟨((vecDot hp.pos (N b) x).val + (d b).val) % p, Nat.mod_lt _ hp.pos⟩)))) →
+      False
+
+/-- **T3g (`ccz_mod3_obstruction_affine`)**: Affine-shift generalization of Theorem 3d for `p = 3 ∨ p ≡ 2 (mod 3)`. -/
+def T3gStmt : Prop :=
+  ∀ {p : Nat} (hp : IsPrime p), (p = 3 ∨ p % 3 = 2) →
+    ∀ (c0 : QPhase) (N : Fin 3 → Vec p 3) (d : Fin 3 → Fin p)
+      (f_std f_anc : Fin 3 → Vec p 1 → QPhase),
+      (∀ i : Fin 3, InDiagClifford p 1 hp.pos 3 (f_std i)) →
+      (∀ b : Fin 3, InDiagClifford p 1 hp.pos 3 (f_anc b)) →
+      (∀ x : Vec p 3,
+        QPhase.EqMod1 (cczPhase hp.pos x)
+          (c0 + QPhase.sumList (List.finRange 3) (fun i => f_std i (fun _ => x i)) +
+                QPhase.sumList (List.finRange 3) (fun b => f_anc b (fun _ =>
+                  ⟨((vecDot hp.pos (N b) x).val + (d b).val) % p, Nat.mod_lt _ hp.pos⟩)))) →
+      False
+
 /-- **T4 (`tqd_canonical_exact_level`)**: Canonical Type-I TQD ground-state phase has exact level `p + 1`. -/
 def T4Stmt : Prop :=
   ∀ {p : Nat} (hp : IsPrime p),
@@ -222,11 +261,11 @@ def T6cStmt : Prop :=
         sumM R (allVecs p ℓ) (fun b1 =>
           R.F (weylExpectBase R hp ampPair a1 b1))))
 
-/-- **Master Conjunction**: All 19 headline theorems of the Clifford–Radon Stabilizer Formalism. -/
+/-- **Master Conjunction**: All 22 headline theorems of the Clifford–Radon Stabilizer Formalism. -/
 def AllCliffordRadonTheoremsStmt : Prop :=
   T1aStmt ∧ T1bStmt ∧ T1cStmt ∧ T1dStmt ∧
   T2aStmt ∧ T2bStmt ∧ T2cStmt ∧
-  T3aStmt ∧ T3bStmt ∧ T3cStmt ∧ T3dStmt ∧
+  T3aStmt ∧ T3bStmt ∧ T3cStmt ∧ T3dStmt ∧ T3eStmt ∧ T3fStmt ∧ T3gStmt ∧
   T4Stmt ∧
   T5aStmt ∧ T5bStmt ∧ T5cStmt ∧ T5dStmt ∧
   T6aStmt ∧ T6bStmt ∧ T6cStmt

@@ -1,18 +1,48 @@
 {
+  "schema_version": "1.1.0",
   "target": "MANIFEST.sha256",
-  "manifest_sha256": "4a443bf6436faa942d133ce3ead4013cadc8df98a1f0c89051ff1a292f442881",
+  "manifest_sha256": "8a65c76d94c3c868b685fc25150a0ba795cc9a8789485e4587abea1bc6ecf892",
   "rfc3161_digicert": {
     "tsa_url": "http://timestamp.digicert.com",
-    "status": "STAMPED",
+    "status": "STAMPED_AND_VERIFIED",
     "file": "MANIFEST.sha256.tsr",
     "bytes": 5996,
-    "tsr_sha256": "933152abac821a56c8e2fb4e74a0fdda2cc699f3553c4e53a910f662c8d873a3"
+    "tsr_sha256": "364de10e9c604885d1293ea4328de2435825643f472aba0027ddf68a99f61c76",
+    "verification": {
+      "verified": true,
+      "der_imprint_match": true,
+      "openssl_checked": true,
+      "openssl_status_granted": true,
+      "openssl_digest_match": true,
+      "timestamp_utc": "Nov 27 19:15:44 2026 GMT"
+    }
   },
   "opentimestamps": {
-    "calendar": "https://a.pool.opentimestamps.org/digest",
-    "status": "STAMPED_PENDING_BTC_ANCHOR",
+    "status": "STAMPED_MULTI_CALENDAR",
+    "calendars_stamped": 3,
+    "calendars_attempted": 3,
     "file": "MANIFEST.sha256.ots",
     "bytes": 272,
-    "ots_sha256": "12affeb9d69b21da91d824ea24587b02c6bf296c798adc2dc81ad55ef8d15e23"
+    "ots_sha256": "67a4dbbd0f5fc000e67d966488b4c2b3ab27a9aa93696f9013e46be9999aeb7a",
+    "calendars": [
+      {
+        "calendar": "https://a.pool.opentimestamps.org/digest",
+        "status": "STAMPED_PENDING_BTC_ANCHOR",
+        "bytes": 272,
+        "ots_sha256": "67a4dbbd0f5fc000e67d966488b4c2b3ab27a9aa93696f9013e46be9999aeb7a"
+      },
+      {
+        "calendar": "https://b.pool.opentimestamps.org/digest",
+        "status": "STAMPED_PENDING_BTC_ANCHOR",
+        "bytes": 340,
+        "ots_sha256": "036fcb29e4cffdcbaa6c9fe59c067d24424720870a1d2cc1997c52d1316bcd02"
+      },
+      {
+        "calendar": "https://alice.btc.calendar.opentimestamps.org/digest",
+        "status": "STAMPED_PENDING_BTC_ANCHOR",
+        "bytes": 237,
+        "ots_sha256": "6e87bc56cec48c52fd55396608a09ef39096b0e3d4064d9bcc7cc16fc8cbba04"
+      }
+    ]
   }
 }

@@ -14,8 +14,6 @@ import json
 import shutil
 import tarfile
 from pathlib import Path
-from typing import List
-
 
 ROOT = Path(__file__).resolve().parents[1]
 DIST_DIR = ROOT / "dist"
@@ -63,13 +61,13 @@ def write_social_preview() -> None:
   </defs>
   <rect width="1280" height="640" fill="url(#bg)"/>
   <rect x="44" y="44" width="1192" height="552" rx="18" fill="none" stroke="#3b82f6" stroke-opacity="0.35" stroke-width="2"/>
-  <text x="84" y="116" fill="#93c5fd" font-family="system-ui,Segoe UI,sans-serif" font-size="22" font-weight="700" letter-spacing="2">LEAN 4.35.0 (0 MATHLIB, 0 SORRY) · 10 POLYGLOT ENGINES · ARXIV:2610.00464v1</text>
+  <text x="84" y="116" fill="#93c5fd" font-family="system-ui,Segoe UI,sans-serif" font-size="22" font-weight="700" letter-spacing="2">LEAN 4.35.0 (0 MATHLIB, 0 SORRY) · 23 PALOMAR TARGETS · 10 POLYGLOT ENGINES</text>
   <text x="84" y="198" fill="#ffffff" font-family="system-ui,Segoe UI,sans-serif" font-size="52" font-weight="800">Clifford–Radon Stabilizers</text>
-  <text x="84" y="256" fill="#cbd5e1" font-family="system-ui,Segoe UI,sans-serif" font-size="27">Finite-Field Radon Universality, Modulo-3 Ancilla Phase Transitions,</text>
+  <text x="84" y="256" fill="#cbd5e1" font-family="system-ui,Segoe UI,sans-serif" font-size="27">Finite-Field Radon Universality, Exact Modulo-3 Ancilla Complexity,</text>
   <text x="84" y="294" fill="#cbd5e1" font-family="system-ui,Segoe UI,sans-serif" font-size="27">Canonical Type-I TQD Obstructions &amp; Quantum Geometry</text>
   <g transform="translate(84, 350)">
     <rect width="262" height="126" rx="12" fill="#0f172a" stroke="#22c55e" stroke-width="2"/>
-    <text x="20" y="48" fill="#4ade80" font-family="system-ui,sans-serif" font-size="34" font-weight="800">33 / 33</text>
+    <text x="20" y="48" fill="#4ade80" font-family="system-ui,sans-serif" font-size="34" font-weight="800">23 / 23</text>
     <text x="20" y="82" fill="#e2e8f0" font-family="system-ui,sans-serif" font-size="17">Lean 4 Palomar Targets</text>
     <text x="20" y="106" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="14">3 standard axioms only</text>
   </g>
@@ -82,16 +80,16 @@ def write_social_preview() -> None:
   <g transform="translate(648, 350)">
     <rect width="262" height="126" rx="12" fill="#0f172a" stroke="#f472b6" stroke-width="2"/>
     <text x="20" y="48" fill="#f472b6" font-family="system-ui,sans-serif" font-size="34" font-weight="800">p mod 3</text>
-    <text x="20" y="82" fill="#e2e8f0" font-family="system-ui,sans-serif" font-size="17">CCZ Ancilla Transition</text>
-    <text x="20" y="106" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="14">r_ab=3 (p≡1) vs ≥4 (p≢1)</text>
+    <text x="20" y="82" fill="#e2e8f0" font-family="system-ui,sans-serif" font-size="17">Exact CCZ Dichotomy</text>
+    <text x="20" y="106" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="14">r_ab=3 (p≡1) vs 4 (else)</text>
   </g>
   <g transform="translate(930, 350)">
     <rect width="266" height="126" rx="12" fill="#0f172a" stroke="#fbbf24" stroke-width="2"/>
-    <text x="20" y="48" fill="#fbbf24" font-family="system-ui,sans-serif" font-size="34" font-weight="800">100%</text>
-    <text x="20" y="82" fill="#e2e8f0" font-family="system-ui,sans-serif" font-size="17">Moonlab QGTL QRNG Eshkol</text>
-    <text x="20" y="106" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="14">8/8 mutation kill · 19/19 DOIs</text>
+    <text x="20" y="48" fill="#fbbf24" font-family="system-ui,sans-serif" font-size="34" font-weight="800">20 Seeds</text>
+    <text x="20" y="82" fill="#e2e8f0" font-family="system-ui,sans-serif" font-size="17">CBMC · TLA+ · Stats</text>
+    <text x="20" y="106" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="14">9/9 mutation · 19/19 DOIs</text>
   </g>
-  <text x="84" y="548" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="20">Alexander Stephen Donahue · ORCID 0009-0006-8168-9648 · github.com/0thernes/clifford-radon-stabilizers</text>
+  <text x="84" y="548" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="20">Alexander Stephen Donahue · ORCID 0009-0006-8168-9648 · github.com/0thernes/clifford-radon-stabilizers (v1.1.0)</text>
 </svg>
 """
     (MEDIA_DIR / "social-preview.svg").write_bytes(svg.replace("\r\n", "\n").encode("utf-8"))
@@ -105,7 +103,6 @@ def package_dist() -> None:
     dst_pdf = DIST_DIR / "clifford_radon_stabilizers.pdf"
     shutil.copy2(src_pdf, dst_pdf)
 
-    # Create deterministic clean-room arXiv tarball (main.tex, references.bib, figures/*.pdf)
     tar_path = DIST_DIR / "arxiv_submission.tar.gz"
     files_to_pack = [
         (PAPER_DIR / "main.tex", "main.tex"),
@@ -113,31 +110,31 @@ def package_dist() -> None:
     ]
     for fig in sorted((PAPER_DIR / "figures").glob("*.pdf")):
         files_to_pack.append((fig, f"figures/{fig.name}"))
-    with tar_path.open("wb") as raw_gz:
-        with gzip.GzipFile(filename="", mode="wb", fileobj=raw_gz, mtime=1795737600) as gz:
-            with tarfile.open(fileobj=gz, mode="w", format=tarfile.GNU_FORMAT) as tf:
-                for src, arcname in files_to_pack:
-                    ti = tf.gettarinfo(str(src), arcname=arcname)
-                    ti.uid = 0
-                    ti.gid = 0
-                    ti.uname = ""
-                    ti.gname = ""
-                    ti.mtime = 1795737600  # deterministic timestamp
-                    with src.open("rb") as f:
-                        tf.addfile(ti, f)
+    with (
+        tar_path.open("wb") as raw_gz,
+        gzip.GzipFile(filename="", mode="wb", fileobj=raw_gz, mtime=1795737600) as gz,
+        tarfile.open(fileobj=gz, mode="w", format=tarfile.GNU_FORMAT) as tf,
+    ):
+        for src, arcname in files_to_pack:
+            ti = tf.gettarinfo(str(src), arcname=arcname)
+            ti.uid = 0
+            ti.gid = 0
+            ti.uname = ""
+            ti.gname = ""
+            ti.mtime = 1795737600
+            with src.open("rb") as f:
+                tf.addfile(ti, f)
     print(f"Packaged frozen PDF ({dst_pdf.stat().st_size} bytes) and arXiv tarball ({tar_path.stat().st_size} bytes)")
 
 
 def generate_manifests() -> None:
-    # 1. data/MANIFEST.sha256 (exclude timestamps.json, which seals MANIFEST.sha256 post-hoc)
     data_files = sorted(
         p for p in DATA_DIR.glob("*.json") if p.is_file() and p.name != "timestamps.json"
     )
     data_lines = [f"{sha256_file(p)}  {p.relative_to(ROOT).as_posix()}" for p in data_files]
     (DATA_DIR / "MANIFEST.sha256").write_bytes(("\n".join(data_lines) + "\n").encode("utf-8"))
 
-    # 2. Root MANIFEST.sha256 (LF-normalized!) covering frozen dist, Lean sources, engines, paper, and data
-    tracked: List[Path] = []
+    tracked: list[Path] = []
     for p in sorted((ROOT / "lean").rglob("*.lean")):
         if ".lake" not in p.parts:
             tracked.append(p)
@@ -145,24 +142,35 @@ def generate_manifests() -> None:
         ROOT / "lean" / "lakefile.toml",
         ROOT / "lean" / "lean-toolchain",
         ROOT / "lean" / "comparator.json",
+        ROOT / "lean" / "STATEMENT_FIDELITY.md",
+        ROOT / "formalization.yaml",
         ROOT / "paper" / "main.tex",
         ROOT / "paper" / "references.bib",
         ROOT / "dist" / "clifford_radon_stabilizers.pdf",
         ROOT / "dist" / "arxiv_submission.tar.gz",
         ROOT / "CLAIMS.md",
+        ROOT / "LIMITATIONS.md",
+        ROOT / "ERRATA.md",
+        ROOT / "DEVIATIONS.md",
+        ROOT / "HARDENING_INDEX.md",
         ROOT / "CITATION.cff",
         ROOT / "THIRD_PARTY_NOTICES.md",
+        ROOT / "docs" / "media" / "social-preview.png",
     ):
         if extra.exists():
             tracked.append(extra)
     tracked.extend(sorted((PAPER_DIR / "figures").glob("*.pdf")))
     tracked.extend(data_files)
     for eng_src in sorted((ROOT / "engines").rglob("*")):
-        if eng_src.is_file() and eng_src.suffix in {".rs", ".zig", ".c", ".cpp", ".asm", ".py", ".mjs", ".esk"}:
-            if "target" not in eng_src.parts and ".zig-cache" not in eng_src.parts and ".pytest_cache" not in eng_src.parts:
-                tracked.append(eng_src)
+        if (
+            eng_src.is_file()
+            and eng_src.suffix in {".rs", ".zig", ".c", ".cpp", ".asm", ".py", ".mjs", ".esk"}
+            and "target" not in eng_src.parts
+            and ".zig-cache" not in eng_src.parts
+            and ".pytest_cache" not in eng_src.parts
+        ):
+            tracked.append(eng_src)
 
-    # Deduplicate preserving sort order
     unique = sorted({p.resolve() for p in tracked}, key=lambda p: p.relative_to(ROOT.resolve()).as_posix())
     lines = [f"{sha256_file(p)}  {p.relative_to(ROOT.resolve()).as_posix()}" for p in unique]
     (ROOT / "MANIFEST.sha256").write_bytes(("\n".join(lines) + "\n").encode("utf-8"))

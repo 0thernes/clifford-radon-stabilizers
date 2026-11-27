@@ -1,13 +1,20 @@
-# Clifford-Radon Stabilizers (`v1.0.0`)
+# Clifford-Radon Stabilizers (`v1.1.0`)
 
-> Machine-checked Lean 4.35.0 formalization (zero Mathlib, 20 Palomar Comparator targets, strictly standard axioms) and 10-engine polyglot verification suite resolving Conjecture B.5 (Eqs. 118-119 of arXiv:2610.00464v1), CCZ_p modulo-3 arithmetic ancilla phase transitions, canonical Type-I TQD exact level p+1, 1D Else-Nayak SPT boundary-anomaly saturation, and Radon quantum geometry / Stabilizer Renyi Entropy invariance.
+> Machine-checked Lean 4.35.0 formalization (zero Mathlib, 23 Palomar Comparator targets, exhaustive Lean.collectAxioms sweep, strictly standard axioms) and 10-engine polyglot verification suite resolving Conjecture B.5 (Eqs. 118-119 of arXiv:2610.00464v1), exact CCZ_p modulo-3 arithmetic ancilla complexity for every prime p (r_ab = 3 iff p = 1 mod 3; r_ab = 4 otherwise), canonical Type-I TQD exact level p+1, 1D Else-Nayak SPT boundary-anomaly saturation, and Radon quantum geometry / Stabilizer Renyi Entropy invariance.
 
 ## Core Files
-- [README.md](README.md): Overview, quickstart, headline results, and verification badges.
+- [README.md](README.md): Overview, quickstart, headline results, verbatim #print axioms, and live badges.
 - [CLAIMS.md](CLAIMS.md): Complete Claims Ledger with exact falsification criteria.
+- [LIMITATIONS.md](LIMITATIONS.md): Honest mathematical, formalization, and real-vs-metaphor boundaries.
+- [ERRATA.md](ERRATA.md): Release errata ledger and withdrawal policy.
+- [DEVIATIONS.md](DEVIATIONS.md): Pre-registration deviations log (`docs/preregistration.md`).
 - [REPLICATION.md](REPLICATION.md): Clean-clone reproduction protocol.
-- [lean/Challenge.lean](lean/Challenge.lean): Statement-only Prop specifications for all 20 Palomar targets.
-- [lean/PalomarSolution.lean](lean/PalomarSolution.lean): Zero-sorry proofs discharging all 20 targets.
-- [lean/VerifyAxioms.lean](lean/VerifyAxioms.lean): Axiom audit across all 33 declarations.
+- [formalization.yaml](formalization.yaml): Palomar Comparator & Playbook v1.3 formalization manifest.
+- [lean/STATEMENT_FIDELITY.md](lean/STATEMENT_FIDELITY.md): Line-by-line theorem fidelity & bridge audit.
+- [lean/Challenge.lean](lean/Challenge.lean): Statement-only Prop specifications for all 23 Palomar targets.
+- [lean/PalomarSolution.lean](lean/PalomarSolution.lean): Zero-sorry proofs discharging all 23 targets.
+- [lean/VerifyAxioms.lean](lean/VerifyAxioms.lean): Named axiom audit across all 37 declarations.
+- [lean/VerifyAllDecls.lean](lean/VerifyAllDecls.lean): Exhaustive Lean.collectAxioms sweep across every project constant.
 - [paper/main.tex](paper/main.tex): Publication-grade AMS-LaTeX manuscript.
 - [docs/blueprint/index.html](docs/blueprint/index.html): Searchable interactive Lean 4 Proof Blueprint.
+- [llms-full.txt](llms-full.txt): Concatenated full-context document for LLMs.

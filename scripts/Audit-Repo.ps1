@@ -53,7 +53,8 @@ function Get-Matches([string]$alts) {
 }
 function Test-Any([string]$alts) { return ((Get-Matches $alts).Count -gt 0) }
 function Test-TextFile([string]$f) {
-  try { $fs = [System.IO.File]::OpenRead($f) } catch { return $false }
+  $full = if ([System.IO.Path]::IsPathRooted($f)) { $f } else { [System.IO.Path]::Combine($Root, $f) }
+  try { $fs = [System.IO.File]::OpenRead($full) } catch { return $false }
   try { $buf = New-Object byte[] 8000; $n = $fs.Read($buf, 0, 8000); for ($i = 0; $i -lt $n; $i++) { if ($buf[$i] -eq 0) { return $false } }; return $true } finally { $fs.Dispose() }
 }
 function Test-Grep([string]$file, [string]$re) {

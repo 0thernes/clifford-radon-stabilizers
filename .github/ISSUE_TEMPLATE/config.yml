@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Replication & Verification Protocol
+    url: https://github.com/0thernes/clifford-radon-stabilizers/blob/main/REPLICATION.md
+    about: Reproduce all Lean 4 proofs, 10 polyglot engines, and AMS-LaTeX PDF from a clean clone.
+  - name: Interactive Lean 4 Proof Blueprint
+    url: https://0thernes.github.io/clifford-radon-stabilizers/blueprint/
+    about: Browse the dependency graph and theorem-to-source ledger.

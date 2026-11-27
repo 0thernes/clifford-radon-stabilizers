@@ -95,3 +95,7 @@ count_odd_nonzero_x64:
     jmp .loop_odd
 .odd_done:
     ret
+
+%ifndef WIN64
+section .note.GNU-stack noalloc noexec nowrite progbits
+%endif

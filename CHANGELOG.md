@@ -2,6 +2,22 @@
 
 All notable changes to **Clifford–Radon Stabilizers** are documented in this file following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.0] - 2026-11-27
+
+### Added
+- **Complete Exact Ancilla Dichotomy for ALL Primes (`T3e`, `T3f`, `T3g`, 23 Palomar Targets):** Discovered and machine-checked the exact ternary $\mathbb{Z}/9\mathbb{Z}$ cubic inclusion–exclusion identity for the previously unclosed singular prime $p = 3$ ($\frac{xyz}{3} \equiv \frac{1}{9}[-x^3 - y^3 - z^3 + (x+_3 y)^3 + (x+_3 z)^3 + (y+_3 z)^3 - (x+_3 y+_3 z)^3] \pmod 1$ with $\pm u^3/9 \in \mathcal{C}_3^{(3),1}$), closing $r_{\mathrm{ab}}(\mathrm{CCZ}_p) \le 4$ universally (`T3e`), proving universal 2-ancilla impossibility $r_{\mathrm{ab}}(\mathrm{CCZ}_p) \ge 3$ for all primes $p$ (`T3f`), and extending the modulo-3 obstruction to arbitrary affine shifts $N_b \cdot x + d_b$ (`T3g`).
+- **Exhaustive Metaprogrammatic Axiom Sweep (`lean/VerifyAllDecls.lean`):** Audits all **929** project declarations via `Lean.collectAxioms` (0 `sorryAx`, 0 custom axioms, strictly `[propext, Classical.choice, Quot.sound]`), complementing the 37-declaration `VerifyAxioms.lean`.
+- **Faithful-Character Group-Algebra `MomentRing` (`lean/CliffordRadon/NonVacuity.lean`):** Constructed $\mathbb{Z}[\mathbb{Q}/\mathbb{Z}]$ with $\ell^\infty$ norm proving `F (chi 0) = 1 ∧ chi (1/2) ≠ chi 0`, and upgraded Pillar 1 & 2 witnesses to strictly nontrivial `ccz2_strict_level3` (`∉ level 2`).
+- **Real Symbolic CBMC & Finite-State TLA+ Verification:** Upgraded `engines/c11/fuzz_radon.c` with `__CPROVER_nondet_uchar()` / `__CPROVER_assert` + libFuzzer across $\mathbb{F}_2^3$, $\mathbb{F}_3^2$, and $p=3$ $\mathbb{Z}/9\mathbb{Z}$; added `lean/formal_model/RadonProtocol.cfg` and `scripts/check_tla_model.py` (24/24 reachable states + negative sign-mutant verification).
+- **Pre-Registered 20-Seed Statistical Calibration Study (`docs/preregistration.md`, `scripts/run_stats_study.py`, `data/stats_study.json`):** Executed compiled vendored `qrng_tqd_magic` across 20 pre-registered seeds × 20,000 shots/arm with Holm–Bonferroni correction, paired Cohen's $d_z$, bootstrap 95% CIs, and a true-null uniform-vs-uniform calibration check ($H_0$: $p_{\mathrm{Holm}} = 0.695$, not rejected).
+- **Governance & Standards Hardening:** Added `lean/STATEMENT_FIDELITY.md`, `formalization.yaml`, `LIMITATIONS.md`, `ERRATA.md`, `DEVIATIONS.md`, `UPGRADING.md`, `HARDENING_INDEX.md`, `pyproject.toml`, `requirements.txt`, `rust-toolchain.toml`, `repo-standard.schema.json`, `docs/operations.md`, `docs/adr/README.md`, `docs/media/social-preview.png`, and `tests/test_repo_integrity.py`.
+
+### Fixed
+- **QRNG Non-Tautological Syndrome Sampler (`engines/quantum/qrng_tqd_magic.c`):** Replaced tautological parity computation with full 128-state codeword sampling, 4 independent parity-check masks (`0x0B, 0x15, 0x26, 0x47`), and a 10,000-trial 1-bit-flip negative control (`10,000/10,000` caught).
+- **Test & Mutation Suite (`engines/python/test_oracle.py`, `mutation_test.py`):** Closed the surviving `M6_qgt_drop_mean_sub` gap with exact rational QGT assertions and shift-invariance, added `M9_p3_4ancilla_wrong_sign` (**9/9 = 100% kill rate**), bumped `Hypothesis` to `1,000` derandomized examples, and cleared all `ruff` & `mypy` issues (`0` errors across all 16 Python files).
+- **Portability & Tooling (`stab_verify.c`, `qgtl_radon_metric.c`, `walsh_radon_x64.asm`, `Audit-Repo.ps1`, `run_all_engines.py`, `stamp_timestamps.py`, `check_citations.py`):** Replaced `__builtin_popcount` with portable ISO C11 `popcount_u32`, added `.note.GNU-stack`, fixed `$RepoRoot` joining in `Audit-Repo.ps1`, added automatic source-`mtime` rebuild in `run_all_engines.py`, added OpenSSL `ts -reply` verification + 3-calendar OTS + negative tamper test in `stamp_timestamps.py`, and enforced bijective `\cite{}` ↔ `.bib` parity in `check_citations.py`.
+- **Honest Standards Status (`repo.yaml`, `CLAIMS.md`):** Corrected `repo.yaml` to Draft 2020-12 schema with honest `B24: n/a` and `B44: partial`, and fixed Mega-Atlas reference count (`0 / 2,000`).
+
 ## [1.0.0] - 2026-11-27
 
 ### Added

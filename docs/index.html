@@ -1,14 +1,16 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-US">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none';">
-  <title>Clifford–Radon Stabilizers — Research Observatory</title>
+  <title>Clifford–Radon Stabilizers — Research Observatory (v1.1.0)</title>
   <style>
     :root { --bg:#ffffff; --fg:#0f172a; --muted:#475569; --card:#f8fafc; --border:#cbd5e1; --navy:#0f172a; --accent:#1d4ed8; --green:#166534; --gbg:#dcfce7; --pink:#9d174d; --pbg:#fce7f3; }
     * { box-sizing:border-box; }
     body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--fg); line-height:1.6; }
+    .skip-link { position:absolute; left:-9999px; top:0; background:#f59e0b; color:#0f172a; padding:0.6rem 1rem; font-weight:700; z-index:100; }
+    .skip-link:focus { left:0.5rem; top:0.5rem; }
     a { color:var(--accent); }
     a:focus-visible, button:focus-visible { outline:3px solid #f59e0b; outline-offset:2px; }
     header { background:var(--navy); color:#f8fafc; padding:2.2rem 1.5rem; }
@@ -31,14 +33,16 @@
     .tag-ok { display:inline-block; background:var(--gbg); color:var(--green); padding:0.15rem 0.5rem; border-radius:6px; font-weight:700; font-size:0.8rem; }
     .tag-open { display:inline-block; background:#fef3c7; color:#92400e; padding:0.15rem 0.5rem; border-radius:6px; font-weight:700; font-size:0.8rem; }
     footer { border-top:1px solid var(--border); padding:1.5rem; color:var(--muted); font-size:0.88rem; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation:none !important; transition:none !important; scroll-behavior:auto !important; } }
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to main content</a>
   <header>
     <div class="wrap">
-      <p style="margin:0;color:#93c5fd;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;font-size:0.82rem;">Alexander Stephen Donahue &middot; ORCID 0009-0006-8168-9648</p>
-      <h1 style="margin:0.4rem 0 0.6rem;font-size:1.95rem;">Finite-Field Radon Universality, Arithmetic Ancilla Phase Transitions, and Topological Cohomology Obstructions in Clifford-Hierarchy Stabilizer Codes</h1>
-      <p style="margin:0;max-width:78ch;color:#cbd5e1;">Machine-checked in Lean 4.35.0 (zero Mathlib, 20 Palomar Comparator targets, strictly standard axioms) and cross-verified across 10 polyglot engines (Rust, Zig, ISO C11, C++23, x86-64 NASM Assembly, Python exact Fraction oracle, Moonlab WASM, QGTL, QRNG, and native Eshkol LLVM AD).</p>
+      <p style="margin:0;color:#93c5fd;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;font-size:0.82rem;">Alexander Stephen Donahue &middot; ORCID 0009-0006-8168-9648 &middot; v1.1.0</p>
+      <h1 style="margin:0.4rem 0 0.6rem;font-size:1.95rem;">Finite-Field Radon Universality, Exact Arithmetic Ancilla Phase Transitions, and Topological Cohomology Obstructions in Clifford-Hierarchy Stabilizer Codes</h1>
+      <p style="margin:0;max-width:78ch;color:#cbd5e1;">Machine-checked in Lean 4.35.0 (zero Mathlib, 23 Palomar Comparator targets, exhaustive <code>Lean.collectAxioms</code> sweep across every project constant, strictly standard axioms) and cross-verified across 10 polyglot engines (Rust, Zig, ISO C11 + symbolic CBMC, C++23, x86-64 NASM Assembly, Python exact Fraction oracle, Moonlab WASM, QGTL, 20-seed QRNG, and native Eshkol LLVM AD).</p>
       <div class="cta-row">
         <a class="btn btn-primary" href="blueprint/index.html">Explore Interactive Lean Proof Blueprint</a>
         <a class="btn btn-secondary" href="https://github.com/0thernes/clifford-radon-stabilizers/releases/latest">Download Frozen PDF &amp; arXiv Bundle</a>
@@ -46,38 +50,38 @@
       </div>
     </div>
   </header>
-  <main class="wrap">
+  <main id="main" class="wrap">
     <section aria-labelledby="kpi-h">
       <h2 id="kpi-h">Verified Headline Metrics</h2>
       <div class="grid">
-        <div class="kpi"><div class="num">33 / 33</div><div class="lbl">Lean 4.35.0 declarations audited strictly within <code>[propext, Classical.choice, Quot.sound]</code> (0 <code>sorry</code>)</div></div>
-        <div class="kpi"><div class="num">10 / 10</div><div class="lbl">Polyglot engines with 100% differential agreement + 8/8 (100%) Python mutation kill rate</div></div>
+        <div class="kpi"><div class="num">23 / 23</div><div class="lbl">Palomar Lean 4.35.0 targets + exhaustive <code>VerifyAllDecls</code> sweep strictly within <code>[propext, Classical.choice, Quot.sound]</code> (0 <code>sorry</code>)</div></div>
+        <div class="kpi"><div class="num">10 / 10</div><div class="lbl">Polyglot engines with 100% differential agreement + 8/8 (100%) Python mutation kill rate + symbolic CBMC &amp; TLA+ BFS</div></div>
         <div class="kpi"><div class="num">1.000000000000</div><div class="lbl">Moonlab WASM 7-qubit Radon <i>T</i>/<i>T</i><sup>&dagger;</sup> synthesis fidelity vs. direct CCZ<sub>2</sub></div></div>
         <div class="kpi"><div class="num">1.540568</div><div class="lbl">Exact SRE <i>M</i><sub>2</sub>(|CCZ<sub>2</sub>&rang;) = log<sub>2</sub>(32/11) bits (invariant across C11, Moonlab, Eshkol Compiler v1.3.6-evolve)</div></div>
       </div>
     </section>
 
     <section aria-labelledby="mod3-h">
-      <h2 id="mod3-h">Theorem 3: Modulo-3 Arithmetic Ancilla Phase Transition of CCZ<sub>p</sub></h2>
-      <p>Every prime qudit dimension <i>p</i> admits a universal 6-qudit non-abelian level-2 stabilizer (<i>r</i><sub>nonab</sub> = 3). In contrast, abelian on-site realization exhibits a sharp modulo-3 arithmetic phase transition: <i>r</i><sub>ab</sub> = 3 via DFT-3 iff <i>p</i> &equiv; 1 (mod 3), and <i>r</i><sub>ab</sub> &ge; 4 uniformly for <i>p</i> = 3 and all <i>p</i> &equiv; 2 (mod 3) (including <i>p</i> = 2).</p>
+      <h2 id="mod3-h">Theorem 3: Exact Modulo-3 Arithmetic Ancilla Dichotomy of CCZ<sub>p</sub></h2>
+      <p>Every prime qudit dimension <i>p</i> admits a universal 6-qudit non-abelian level-2 stabilizer (<i>r</i><sub>nonab</sub> = 3, Thm. 3b). In contrast, abelian on-site realization exhibits a machine-checked <strong>exact</strong> modulo-3 arithmetic phase transition across ALL primes <i>p</i>: <i>r</i><sub>ab</sub>(CCZ<sub><i>p</i></sub>) = 3 iff <i>p</i> &equiv; 1 (mod 3) (Thm. 3c &amp; 3f), and <i>r</i><sub>ab</sub>(CCZ<sub><i>p</i></sub>) = 4 for <i>p</i> = 2, <i>p</i> = 3 (via &#8484;/9&#8484; cubic inclusion–exclusion), and every <i>p</i> &equiv; 2 (mod 3) (Thm. 3d, 3e &amp; 3g).</p>
       <div style="overflow-x:auto;">
         <table>
-          <thead><tr><th>Prime p</th><th>p mod 3</th><th>r<sub>ab</sub>(CCZ<sub>p</sub>)</th><th>r<sub>nonab</sub>(CCZ<sub>p</sub>)</th><th>Cube Root &omega;</th><th>Mechanism</th></tr></thead>
+          <thead><tr><th scope="col">Prime p</th><th scope="col">p mod 3</th><th scope="col">Exact r<sub>ab</sub>(CCZ<sub>p</sub>)</th><th scope="col">r<sub>nonab</sub>(CCZ<sub>p</sub>)</th><th scope="col">Cube Root &omega;</th><th scope="col">Machine-Checked Mechanism</th></tr></thead>
           <tbody>
-            <tr class="p2"><td>2</td><td>2</td><td><strong>4</strong></td><td>3</td><td>&mdash;</td><td>Cubic Annihilator Obstruction (Thm. 3d)</td></tr>
-            <tr class="p2"><td>3</td><td>0</td><td><strong>4</strong></td><td>3</td><td>&mdash;</td><td>Cubic Annihilator Obstruction (Thm. 3d)</td></tr>
-            <tr class="p2"><td>5</td><td>2</td><td><strong>4</strong></td><td>3</td><td>&mdash;</td><td>Cubic Annihilator Obstruction (Thm. 3d)</td></tr>
-            <tr class="p1"><td>7</td><td>1</td><td><strong>3</strong></td><td>3</td><td>2</td><td>DFT-3 Collapse (Thm. 3c)</td></tr>
-            <tr class="p2"><td>11</td><td>2</td><td><strong>4</strong></td><td>3</td><td>&mdash;</td><td>Cubic Annihilator Obstruction (Thm. 3d)</td></tr>
-            <tr class="p1"><td>13</td><td>1</td><td><strong>3</strong></td><td>3</td><td>3</td><td>DFT-3 Collapse (Thm. 3c)</td></tr>
-            <tr class="p2"><td>17</td><td>2</td><td><strong>4</strong></td><td>3</td><td>&mdash;</td><td>Cubic Annihilator Obstruction (Thm. 3d)</td></tr>
-            <tr class="p1"><td>19</td><td>1</td><td><strong>3</strong></td><td>3</td><td>7</td><td>DFT-3 Collapse (Thm. 3c)</td></tr>
-            <tr class="p2"><td>23</td><td>2</td><td><strong>4</strong></td><td>3</td><td>&mdash;</td><td>Cubic Annihilator Obstruction (Thm. 3d)</td></tr>
-            <tr class="p2"><td>29</td><td>2</td><td><strong>4</strong></td><td>3</td><td>&mdash;</td><td>Cubic Annihilator Obstruction (Thm. 3d)</td></tr>
-            <tr class="p1"><td>31</td><td>1</td><td><strong>3</strong></td><td>3</td><td>5</td><td>DFT-3 Collapse (Thm. 3c)</td></tr>
-            <tr class="p1"><td>37</td><td>1</td><td><strong>3</strong></td><td>3</td><td>10</td><td>DFT-3 Collapse (Thm. 3c)</td></tr>
-            <tr class="p2"><td>41</td><td>2</td><td><strong>4</strong></td><td>3</td><td>&mdash;</td><td>Cubic Annihilator Obstruction (Thm. 3d)</td></tr>
-            <tr class="p1"><td>43</td><td>1</td><td><strong>3</strong></td><td>3</td><td>6</td><td>DFT-3 Collapse (Thm. 3c)</td></tr>
+            <tr class="p2"><td>2</td><td>2</td><td><strong>4</strong></td><td>3</td><td>&mdash;</td><td>Binary Walsh–Radon Inclusion–Exclusion (Thm. 3a, 3d &amp; 3e)</td></tr>
+            <tr class="p2"><td>3</td><td>0</td><td><strong>4</strong></td><td>3</td><td>&mdash;</td><td>Ternary &#8484;/9&#8484; Cubic Inclusion–Exclusion (Thm. 3d &amp; 3e)</td></tr>
+            <tr class="p2"><td>5</td><td>2</td><td><strong>4</strong></td><td>3</td><td>&mdash;</td><td>Cubic Obstruction + Symmetric Polarization (Thm. 3d &amp; 3e)</td></tr>
+            <tr class="p1"><td>7</td><td>1</td><td><strong>3</strong></td><td>3</td><td>2</td><td>DFT-3 Collapse + 2-Ancilla Obstruction (Thm. 3c &amp; 3f)</td></tr>
+            <tr class="p2"><td>11</td><td>2</td><td><strong>4</strong></td><td>3</td><td>&mdash;</td><td>Cubic Obstruction + Symmetric Polarization (Thm. 3d &amp; 3e)</td></tr>
+            <tr class="p1"><td>13</td><td>1</td><td><strong>3</strong></td><td>3</td><td>3</td><td>DFT-3 Collapse + 2-Ancilla Obstruction (Thm. 3c &amp; 3f)</td></tr>
+            <tr class="p2"><td>17</td><td>2</td><td><strong>4</strong></td><td>3</td><td>&mdash;</td><td>Cubic Obstruction + Symmetric Polarization (Thm. 3d &amp; 3e)</td></tr>
+            <tr class="p1"><td>19</td><td>1</td><td><strong>3</strong></td><td>3</td><td>7</td><td>DFT-3 Collapse + 2-Ancilla Obstruction (Thm. 3c &amp; 3f)</td></tr>
+            <tr class="p2"><td>23</td><td>2</td><td><strong>4</strong></td><td>3</td><td>&mdash;</td><td>Cubic Obstruction + Symmetric Polarization (Thm. 3d &amp; 3e)</td></tr>
+            <tr class="p2"><td>29</td><td>2</td><td><strong>4</strong></td><td>3</td><td>&mdash;</td><td>Cubic Obstruction + Symmetric Polarization (Thm. 3d &amp; 3e)</td></tr>
+            <tr class="p1"><td>31</td><td>1</td><td><strong>3</strong></td><td>3</td><td>5</td><td>DFT-3 Collapse + 2-Ancilla Obstruction (Thm. 3c &amp; 3f)</td></tr>
+            <tr class="p1"><td>37</td><td>1</td><td><strong>3</strong></td><td>3</td><td>10</td><td>DFT-3 Collapse + 2-Ancilla Obstruction (Thm. 3c &amp; 3f)</td></tr>
+            <tr class="p2"><td>41</td><td>2</td><td><strong>4</strong></td><td>3</td><td>&mdash;</td><td>Cubic Obstruction + Symmetric Polarization (Thm. 3d &amp; 3e)</td></tr>
+            <tr class="p1"><td>43</td><td>1</td><td><strong>3</strong></td><td>3</td><td>6</td><td>DFT-3 Collapse + 2-Ancilla Obstruction (Thm. 3c &amp; 3f)</td></tr>
           </tbody>
         </table>
       </div>
@@ -88,13 +92,13 @@
       <ul>
         <li><span class="tag-ok">[LEAN-6K]</span> <strong>Conjecture B.5 (Eqs. 118–119 of arXiv:2610.00464v1):</strong> Completely proved for all primes <i>p</i>, arities &ell; &ge; 1, and levels <i>L</i> with zero affine shifts.</li>
         <li><span class="tag-ok">[LEAN-6K]</span> <strong>Canonical Type-I TQD &amp; 1D Else–Nayak Boundary Obstruction:</strong> Exact level <i>p</i> + 1 of &phi;<sub>&omega;<sub>I</sub></sub> (vs. Type-III constant level 3), universal exponent-<i>p</i> collapse and Type-I/II vanishing for <i>k</i> &le; <i>p</i> &minus; 1, and exact carry saturation at <i>k</i> = <i>p</i> (with 2-gon cancellation to <i>p</i> &minus; 1 at <i>L</i> = 2).</li>
-        <li><span class="tag-ok">[LEAN-6K + QGTL/QRNG/ESHKOL]</span> <strong>Quantum Geometry &amp; Magic:</strong> QGTL Fubini–Study error &le; 5.55e-17, Berry curvature &equiv; 0, QRNG 100k-shot &#8484;<sub>3</sub> TQD dual-basis <i>L</i><sub>1</sub> = 0.009615, native Eshkol LLVM AD derivative error &le; 2.8 &times; 10<sup>&minus;16</sup>.</li>
+        <li><span class="tag-ok">[LEAN-6K + QGTL/QRNG/ESHKOL]</span> <strong>Quantum Geometry, Magic &amp; 20-Seed Study:</strong> QGTL Fubini–Study error &le; 5.55e-17, Berry curvature &equiv; 0, QRNG 100k-shot &#8484;<sub>3</sub> TQD dual-basis <i>L</i><sub>1</sub> = 0.007936 (plus 20-seed Holm–Bonferroni &amp; true-null calibration study in <code>data/stats_study.json</code>), native Eshkol LLVM AD derivative error &le; 2.8 &times; 10<sup>&minus;16</sup>.</li>
         <li><span class="tag-open">[OPEN]</span> <strong>2D Bulk Phase Conjecture V.4 (Fechisin et al.):</strong> Proving that no alternative 2D lattice Hamiltonian in the same gapped topological phase as <i>D</i><sup>&omega;<sub>I</sub></sup>(&#8484;<sub><i>p</i></sub>) admits <i>k</i> &lt; <i>p</i> under arbitrary finite-depth local unitaries remains explicitly open.</li>
       </ul>
     </section>
   </main>
   <footer class="wrap">
-    Code licensed under Apache-2.0 &middot; Manuscript &amp; Observatory licensed under CC-BY-4.0 &middot; No hardware quantum device or speedup claimed.
+    Locale: en-US &middot; Code licensed under Apache-2.0 &middot; Manuscript &amp; Observatory licensed under CC-BY-4.0 &middot; No hardware quantum device or speedup claimed.
   </footer>
 </body>
 </html>

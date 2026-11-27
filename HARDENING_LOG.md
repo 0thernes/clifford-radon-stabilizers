@@ -45,21 +45,35 @@ This log documents **three complete hardening cycles** across every folder, file
 
 ---
 
-## Cycle 3 — Final Pre-Release Verification, Clean Git History & End-to-End CI/Archive Integrity
+## Cycle 3 — Deep Adversarial Audit, `p=3` Dichotomy Breakthrough, Symbolic Verification & `v1.1.0` Closure
 
 ### Scope
-- Final 90-item Build Standard v1.2.0 audit (`100.0%` automated + documented manual items, **0 failures** after clean Git commit on `main`).
-- Full 116+ text file / 22,000+ line `deep_hardening_scan.py` confirming **0 findings across all 10 classes**.
-- Clean-room `dist/arxiv_submission.tar.gz` verification, `MANIFEST.sha256` + `data/MANIFEST.sha256` + `third_party/SHA256SUMS.json` integrity verification, live GitHub Actions CI run across Ubuntu + Windows, GitHub Release `v1.0.0`, Software Heritage archival attempt, and registration in `0thernes-research-archive` (`python scripts/verify_archive.py --sync`).
+- Exhaustive adversarial pass across every folder, file, theorem, engine, script, test, schema, and governance document indexed in [`HARDENING_INDEX.md`](HARDENING_INDEX.md).
+- Upgraded formalization to **23 Palomar Comparator targets** (`T1a`–`T6c` incl. `T3e`/`T3f`/`T3g` + `ALL`), **37** named declarations in `VerifyAxioms.lean`, and an exhaustive **929-declaration** metaprogrammatic `Lean.collectAxioms` sweep (`VerifyAllDecls.lean`).
+- Replaced vacuous/tautological verification paths with genuine symbolic CBMC, 24-state TLA+ BFS + mutant checking, non-tautological 128-state QRNG codeword sampling + 10k negative control, pre-registered 20-seed Holm–Bonferroni statistical study (`data/stats_study.json`), OpenSSL RFC 3161 + 3-calendar OTS verification, and Draft 2020-12 `repo.yaml` validation.
 
-### Cycle-3 Closure Summary
+### Findings Discovered & Resolved in Cycle 3 (`v1.0.0` → `v1.1.0`)
+
+| ID | Class | Location | Finding | Resolution & Verification |
+| :--- | :--- | :--- | :--- | :--- |
+| H3-01 | `blindspot` | `lean/CliffordRadon/AncillaSeparation.lean`, `paper/main.tex` | `v1.0.0` plotted $r_{\mathrm{ab}}(\mathrm{CCZ}_3) = 4$ without any formal proof or witness for $p = 3$ (Remark 4.2 required $24 \in \mathbb{F}_p^\times$, failing at $p = 3$), and lacked Lean proofs of $r_{\mathrm{ab}}(\mathrm{CCZ}_p) \ge 3$ for $p \equiv 1 \pmod 3$ and affine-shift invariance. | Discovered and formalized the exact ternary $\mathbb{Z}/9\mathbb{Z}$ cubic inclusion–exclusion identity `T3e` ($\pm u^3/9 = \pm(u/9 + 2\binom{u}{2}/3) \in \mathcal{C}_3^{(3),1}$), universal 2-ancilla impossibility `T3f`, and affine-shift obstruction `T3g`; cross-checked in Rust, Python, and CBMC. |
+| H3-02 | `hole` | `engines/quantum/qrng_tqd_magic.c` | `v1.0.0` computed `p0 ^ p1 ^ p2 ^ p3` directly from `(x0,x1,x2)` during sampling, making the 7-qubit Radon parity check tautological (`0` violations even under bit flips). | Rewrote sampler to draw from full 128-state codeword table, check all 4 independent parity masks (`0x0B, 0x15, 0x26, 0x47`), add 10,000-trial 1-bit-flip negative control (`10,000/10,000` caught), and drive the 20-seed Holm–Bonferroni study (`data/stats_study.json`). |
+| H3-03 | `hole` | `lean/CliffordRadon/NonVacuity.lean` | `intMomentRing` used constant character `chi _ := 1`, and Pillar 1 & 2 witnesses used zero phase functions. | Built faithful-character group-algebra `faithfulMomentRing` ($\mathbb{Z}[\mathbb{Q}/\mathbb{Z}]$ with $\ell^\infty$ norm `gaNorm`, proving `F (chi 0) = 1 ∧ chi (1/2) ≠ chi 0`), and upgraded Pillar 1 & 2 witnesses to strictly nontrivial `ccz2_strict_level3` (`∉ level 2`). |
+| H3-04 | `hole` | `engines/c11/fuzz_radon.c`, `lean/formal_model/RadonProtocol.tla` | `v1.0.0` `fuzz_radon.c` `#ifdef CBMC` had a fixed 8-step loop with zero nondeterminism; `RadonProtocol.tla` had unused `CONSTANTS Bits` and no executable checker. | Rewrote `fuzz_radon.c` with real `__CPROVER_nondet_uchar()` / `__CPROVER_assert` over $\mathbb{F}_2^3$, $\mathbb{F}_3^2$, and $p=3$ $\mathbb{Z}/9\mathbb{Z}$; removed unused `Bits`, added `RadonProtocol.cfg` and `scripts/check_tla_model.py` (`24/24` states + sign-mutant rejection). |
+| H3-05 | `hole` | `engines/python/test_oracle.py`, `mutation_test.py` | Mutant `M6_qgt_drop_mean_sub` survived because QGT test only checked symmetry & PSD (also true for uncentered second moments `E[AB]`). | Added exact rational QGT assertions (`2/3, 4/3, 26/9, 0`), constant-shift metamorphic invariance, `1,000`-example derandomized `Hypothesis`, negative input tests (`B06`), and `M9_p3_4ancilla_wrong_sign` (**9/9 = 100.0% kill rate**). |
+| H3-06 | `bug` | `scripts/Audit-Repo.ps1`, `engines/python/run_all_engines.py`, `engines/c11/stab_verify.c`, `engines/asm/walsh_radon_x64.asm` | `Audit-Repo.ps1` failed to join `$RepoRoot` in `Test-TextFile`; `run_all_engines.py` ignored stale compiled binaries; GCC-specific `__builtin_popcount` in C11/QGTL; missing `.note.GNU-stack` in ELF64 ASM. | Fixed `$RepoRoot` joining, added source-`mtime` auto-rebuild + `--rebuild`, replaced with ISO C11 `popcount_u32`, added `.note.GNU-stack`, cleared all `ruff` and `mypy` errors (`0` errors across all 16 Python files). |
+| H3-07 | `gap` | `lean/VerifyAllDecls.lean`, `scripts/stamp_timestamps.py`, `scripts/check_citations.py` | `VerifyAxioms.lean` only checked named exports; `stamp_timestamps.py` lacked OpenSSL cryptographic verification and multi-calendar OTS; `check_citations.py` lacked bijective `\cite{}` ↔ `.bib` parity. | Added exhaustive 929-declaration `VerifyAllDecls.lean`, OpenSSL `ts -reply` + 3-calendar OTS + `--verify --negative-test`, and bijective `\cite{}` ↔ `.bib` + title/author live audit. |
+| H3-08 | `conflict` | `repo.yaml`, `CLAIMS.md`, `README.md`, `formalization.yaml` | `v1.0.0` `repo.yaml` marked `B24: pass` (should be `n/a`) and `B44: pass` (should be `partial`); `CLAIMS.md` cited `0/1,900` Mega-Atlas count; `README.md` lacked verbatim `#print axioms` and live CI/Pages badges. | Updated `repo.yaml` to Draft 2020-12 schema with honest `B24: n/a` and `B44: partial`, added `LIMITATIONS.md`, `ERRATA.md`, `DEVIATIONS.md`, `UPGRADING.md`, `lean/STATEMENT_FIDELITY.md`, `formalization.yaml`, `tests/test_repo_integrity.py`, live badges, and verbatim 37-line `#print axioms` in `README.md`. |
+
+### Cycle-3 Closure Summary (`v1.1.0`)
 
 | Check Category | Final Status | Evidence |
 | :--- | :--- | :--- |
-| Lean 4.35.0 Formal Proofs (0 Mathlib, 0 `sorry`) | **PASS (33/33)** | Strictly `[propext, Classical.choice, Quot.sound]`; live negative tamper test rejected |
-| 10-Engine Polyglot Differential Suite | **PASS (10/10)** | `data/cross_engine_verification.json` (`100%` cross-engine agreement) |
-| Mutation Testing & Property-Based Testing | **PASS (8/8)** | `100.0%` kill rate + `16/16` `pytest`/`Hypothesis` |
-| AMS-LaTeX Manuscript & Clean-Room arXiv Tarball | **PASS (0 warns)** | Tectonic `0.17.0`, 0.00pt overfull/underfull hboxes, 19/19 live non-retracted citations |
-| Deep File/Line/Token Scan (`deep_hardening_scan.py`) | **PASS (0 findings)** | 0 bugs, 0 errors, 0 issues, 0 conflicts, 0 holes, 0 CRLF violations |
-| Build Standard v1.2.0 90-Item Audit (`audit-repo.sh`) | **PASS (100.0%)** | Zero failures across all applicable core, recommended, and advanced items |
-| Cryptographic Integrity & Timestamps | **PASS** | LF `MANIFEST.sha256` verified + DigiCert `.tsr` + OpenTimestamps `.ots` |
+| Lean 4.35.0 Formal Proofs (0 Mathlib, 0 `sorry`) | **PASS (23 Palomar, 37/37 + 929/929)** | Strictly `[propext, Classical.choice, Quot.sound]`; `leanchecker --fresh` + live negative tamper test rejected |
+| 10-Engine Polyglot Differential Suite | **PASS (10/10)** | `data/cross_engine_verification.json` (`1.1.0`, `100%` cross-engine agreement incl. `p=3` 4-ancilla & QRNG neg-ctrl) |
+| Symbolic CBMC, TLA+ & 20-Seed Statistical Study | **PASS** | CBMC bounds/overflow clean; TLA+ `24/24` states + mutant caught; `H1,H2` $p_{\mathrm{Holm}}=3.0\times 10^{-4}$, `H0` $p_{\mathrm{Holm}}=0.695$ |
+| Mutation, Property & Static Analysis | **PASS (9/9, 0 lints)** | `100.0%` kill rate + `32/32` `pytest` (`1,000`-ex `Hypothesis`) + `test_repo_integrity.py` + `0` ruff / `0` mypy errors |
+| AMS-LaTeX Manuscript & Clean-Room arXiv Tarball | **PASS (0 warns)** | Tectonic `0.17.0`, 0.00pt overfull/underfull hboxes, 19/19 bijective live non-retracted citations |
+| Deep File/Line/Token Scan (`deep_hardening_scan.py`) | **PASS (0 findings)** | 0 forbidden tokens, 0 Palomar violations, 0 CRLF violations, 0 LLC strings, 0 raw HTML math |
+| Build Standard v1.2.0 90-Item Audit (`Audit-Repo.ps1` / `audit-repo.sh`) | **PASS (0 failures)** | Honest `B24: n/a`, `B44: partial`, Draft 2020-12 `repo.yaml` validated |
+| Cryptographic Integrity & Timestamps | **PASS** | LF `MANIFEST.sha256` verified + OpenSSL-verified DigiCert `.tsr` + 3-calendar `.ots` + negative tamper pass |

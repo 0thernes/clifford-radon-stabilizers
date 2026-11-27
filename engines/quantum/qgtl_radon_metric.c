@@ -32,6 +32,15 @@ typedef struct {
     int pass;
 } QgtlCaseResult;
 
+static inline int popcount_u32(unsigned int x) {
+    int c = 0;
+    while (x != 0U) {
+        c += (int)(x & 1U);
+        x >>= 1U;
+    }
+    return c;
+}
+
 static QgtlCaseResult verify_binary_radon_manifold(diffgeo_engine_t *engine) {
     /* 7 projective directions w in {1..7} on F_2^3 (dim = 8), deformed on-site Radon phase:
      * |psi(theta)> = (1/sqrt(8)) sum_{x=0..7} exp(i * sum_{a=0..6} theta_a * ((w_a . x) mod 2)) |x>
@@ -44,7 +53,7 @@ static QgtlCaseResult verify_binary_radon_manifold(diffgeo_engine_t *engine) {
     for (size_t a = 0; a < n_params; ++a) {
         int w = (int)(a + 1);
         for (size_t x = 0; x < dim; ++x) {
-            obs[a][x] = (double)(__builtin_popcount((unsigned int)(w & (int)x)) & 1);
+            obs[a][x] = (double)(popcount_u32((unsigned int)(w & (int)x)) & 1);
         }
     }
 

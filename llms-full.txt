@@ -1,0 +1,693 @@
+# Clifford-Radon Stabilizers — Full LLM Context (`llms-full.txt`)
+Version: 1.1.0
+
+---
+
+## Project Overview (`README.md`)
+
+# Clifford–Radon Stabilizers
+
+Finite-field Radon universality, exact modulo-3 arithmetic ancilla phase transitions, topological cohomology obstructions, and quantum geometry for prime-dimensional Clifford-hierarchy stabilizer ($X\mathcal{C}_d^{(k)}$) codes.
+
+[![CI](https://github.com/0thernes/clifford-radon-stabilizers/actions/workflows/ci.yml/badge.svg)](https://github.com/0thernes/clifford-radon-stabilizers/actions/workflows/ci.yml)
+[![Pages](https://github.com/0thernes/clifford-radon-stabilizers/actions/workflows/pages.yml/badge.svg)](https://0thernes.github.io/clifford-radon-stabilizers/)
+[![Lean 4.35.0](https://img.shields.io/badge/Lean-4.35.0%20%7C%200%20sorry%20%7C%20929%20decls-166534.svg)](lean/VerifyAllDecls.lean)
+[![Axioms](https://img.shields.io/badge/Axioms-propext%20%7C%20choice%20%7C%20Quot.sound-1e3a8a.svg)](lean/VerifyAxioms.lean)
+[![Polyglot Engines](https://img.shields.io/badge/Polyglot%20Engines-10%2F10%20PASS-0f5b8e.svg)](data/cross_engine_verification.json)
+[![Mutation Kill Rate](https://img.shields.io/badge/Mutation%20Tests-9%2F9%20(100%25)-15803d.svg)](engines/python/mutation_test.py)
+[![License: Apache-2.0 / CC-BY-4.0](https://img.shields.io/badge/License-Apache--2.0%20%2F%20CC--BY--4.0-475569.svg)](LICENSE)
+[![Project Status: Active](https://www.repostatus.org/badges/latest/active.svg)](https://www.repostatus.org/#active)
+
+![Clifford–Radon Stabilizers Overview](docs/media/social-preview.svg)
+
+> **Author:** Alexander Stephen Donahue (`Independent Researcher, Spokane, WA, USA` · ORCID [0009-0006-8168-9648](https://orcid.org/0009-0006-8168-9648) · `0_0@0thernes.art`)
+> **Interactive Observatory & Proof Blueprint:** [https://0thernes.github.io/clifford-radon-stabilizers/](https://0thernes.github.io/clifford-radon-stabilizers/)
+> **Frozen Manuscript PDF (`v1.1.0`):** [`dist/clifford_radon_stabilizers.pdf`](dist/clifford_radon_stabilizers.pdf) · **arXiv Source Bundle:** [`dist/arxiv_submission.tar.gz`](dist/arxiv_submission.tar.gz)
+> **Supported Platforms & Locale:** Linux (`x86_64`), Windows (`x86_64`), macOS (`arm64`/`x86_64`) · Locale `en-US`
+
+---
+
+## Headline Results Resolved in a Linked Chain
+
+Building directly on the prime-qudit $X\mathcal{C}_d^{(k)}$ Clifford-hierarchy stabilizer formalism of Fechisin et al. (`arXiv:2610.00464v1`), this repository proves and cross-verifies six interlocking mathematical pillars (mapped 1-to-1 in [`lean/STATEMENT_FIDELITY.md`](lean/STATEMENT_FIDELITY.md)):
+
+| Pillar | Theorems | Headline Result | Status | Lean Targets |
+| :--- | :--- | :--- | :--- | :--- |
+| **1. $p$-Adic Drops & CGK Lift** | T1a–T1d | $p$-scaling & orbit-sum drop by $p-1$; hyperplane Radon drops by $(p-1)(\ell-1)$; constructive Newton–binomial CGK lift | `[LEAN-6K]` `[EXACT-COMP]` | `prove_t1a`–`prove_t1d` |
+| **2. Conjecture B.5 Universality** | T2a–T2c | **Complete universal resolution of Conjecture B.5 (Eqs. 118–119):** every $\varphi \in \mathcal{C}_d^{(L),\ell}$ decomposes on-site over $\mathbb{P}^{\ell-1}(\mathbb{F}_p)$ with $r = \frac{p^\ell-1}{p-1}-\ell$ ancillas and zero affine shifts | `[LEAN-6K]` `[EXACT-COMP]` | `prove_t2a`–`prove_t2c` |
+| **3. Exact Ancilla Dichotomy & Mod-3 Transition** | T3a–T3g | Qubit $r_{\mathrm{ab}}(C^{\ell-1}Z) = 2^\ell - 1 - \ell$; universal 6-qudit non-abelian $\mathrm{CCZ}_p$ ($r_{\mathrm{nonab}} = 3$ for **all** primes $p$); **complete exact dichotomy for ALL primes $p$ (incl. affine shifts):** $r_{\mathrm{ab}}(\mathrm{CCZ}_p) = 3$ via $\mathrm{DFT}_3$ iff $p \equiv 1 \pmod 3$, vs. $r_{\mathrm{ab}}(\mathrm{CCZ}_p) = 4$ for $p=2$ ($\mathbb{Z}/8\mathbb{Z}$), $p=3$ ($\mathbb{Z}/9\mathbb{Z}$ cubic inclusion–exclusion), and all $p \equiv 2 \pmod 3$ ($p \ge 5$ polarization) | `[LEAN-6K]` `[EXACT-COMP]` | `prove_t3a`–`prove_t3g` |
+| **4. Canonical Type-I TQD Level** | T4 | Canonical Type-I Dijkgraaf–Witten tetrahedron phase $\varphi_{\omega_I}(a,b,c) = \frac{a}{p}\lfloor(b+c)/p\rfloor$ lies at **exact** Clifford level $p + 1$ (vs. Type-III constant level $3$) | `[LEAN-6K]` `[EXACT-COMP]` | `prove_t4` |
+| **5. 1D Else–Nayak SPT Obstruction** | T5a–T5d | Universal exponent-$p$ collapse ($U^p = I$), on-site linear phase stripping, and Type-I/II boundary-anomaly vanishing for $1 \le k \le p-1$; sharp carry SPT saturation at $k = p$ (plus exact $L=2$ 2-gon cancellation to $p-1$) | `[LEAN-6K]` `[EXACT-COMP]` | `prove_t5a`–`prove_t5d` |
+| **6. Quantum Geometry & Magic** | T6a–T6c | Deformed Radon QGT equals exact uniform discrete covariance with **identically zero Berry curvature** ($\Omega_{ab} \equiv 0$) and PSD metric; affine lifts preserve all Weyl $2\alpha$-moments & Stabilizer Rényi Entropy ($M_2(|\mathrm{CCZ}_2\rangle) = \log_2(32/11)$) | `[LEAN-6K]` `[NUMERICAL]` | `prove_t6a`–`prove_t6c` |
+| **Explicit Boundary** | Conj. V.4 | General 2D bulk topological phase lower bound for arbitrary alternative Hamiltonians in the $\mathcal{D}^{\omega_I}(\mathbb{Z}_p^n)$ phase | `[OPEN]` | Explicitly unclaimed |
+
+---
+
+## Quickstart
+
+Clone the repository and reproduce the formal Lean 4 proofs and 10-engine polyglot verification suite from scratch:
+
+```bash
+git clone https://github.com/0thernes/clifford-radon-stabilizers.git
+cd clifford-radon-stabilizers
+
+# 1. Machine-check all 23 Palomar targets + 6 non-vacuity + 8 adversarial refutations (37/37 + 929/929 sweep)
+cd lean
+lake build
+lake build CliffordRadon.NonVacuity CliffordRadon.AdversarialTests
+lake env lean VerifyAxioms.lean
+lake env lean VerifyAllDecls.lean
+lake env leanchecker --fresh PalomarSolution
+cd ..
+
+# 2. Run all 10 polyglot differential verification engines + TLA+ + 20-seed stats study
+python engines/python/run_all_engines.py
+python scripts/check_tla_model.py
+python scripts/run_stats_study.py
+```
+
+Or run the entire clean-clone pipeline via [`justfile`](justfile):
+
+```bash
+just reproduce
+```
+
+---
+
+## Usage & Examples
+
+Run the standalone quickstart script exercising Conjecture B.5 Eq. (119), the modulo-3 $\mathrm{DFT}_3$ collapse, and canonical Type-I TQD level verification:
+
+```bash
+python examples/quickstart_radon.py
+```
+
+Error-handling example (invalid composite qudit dimension `p=4` raises `ValueError`, verified in `engines/python/test_oracle.py`):
+
+```python
+from fractions import Fraction
+from engines.python.clifford_radon_oracle import exact_clifford_level
+
+try:
+    exact_clifford_level([Fraction(0)] * 4, p=4, ell=1)
+except ValueError as err:
+    print(f"Rejected non-prime dimension: {err}")
+```
+
+Run individual native verification engines in JSON mode:
+
+```bash
+# Rust (#![forbid(unsafe_code)])
+cd engines/rust && cargo test --release && cargo run --release -- --json && cd ../..
+
+# Zig 0.17 exact i128 Q/Z engine
+cd engines/zig && zig build test && zig build run -- --json && cd ../..
+
+# Symbolic CBMC memory-safety & arithmetic check (Linux/WSL with cbmc installed)
+cbmc -DCBMC engines/c11/fuzz_radon.c --bounds-check --pointer-check --signed-overflow-check
+
+# Moonlab WASM v1.2.1 circuit & stabilizer verifier
+node engines/quantum/moonlab_radon_verify.mjs --json
+
+# Native Eshkol v1.3.6-evolve LLVM AD (auto-falls back to exact Python Taylor-jet dual numbers)
+python engines/eshkol/run_eshkol.py --json
+```
+
+---
+
+## 10-Engine Polyglot Verification Matrix
+
+| # | Engine | Language / Runtime | Verified Evidence |
+| :-: | :--- | :--- | :--- |
+| 1 | **Lean 4 Core + Palomar Contract** | Lean `4.35.0` (0 Mathlib) | **37 / 37** named + **929 / 929** exhaustive decl sweep strictly in `[propext, Classical.choice, Quot.sound]`, 0 `sorry` |
+| 2 | **Rust Exact Verifier** | Rust `1.94.1` (`#![forbid(unsafe_code)]`) | 5/5 suites (incl. $p=2,3$ 4-ancilla), 1,000 random property cases, exhaustive $p \le 11$, 0 clippy warnings |
+| 3 | **Zig Exact Verifier** | Zig `0.17.0` (`i128` $\mathbb{Q}/\mathbb{Z}$) | 3/3 unit suites + CLI cross-check of Radon Eq. (119), DFT-3, and Type-I TQD |
+| 4 | **ISO C11 + CBMC + TLA+** | C11 (`-Wall -Wextra -Werror`, ASan+UBSan, CBMC) | 6q ($d=64$), 6qt ($d=729$), 7q ($d=128$), SRE $\log_2(32/11)$, 100k fuzz err `0.0`, CBMC clean, TLA+ 24/24 states |
+| 5 | **C++23 Cohomology Engine** | C++23 (`-Wall -Wextra -Werror`) | Exhaustive $H^3(\mathbb{Z}_p^3, U(1))$ Type-I/II/III 3-cocycle pentagons & carry SPT ($L=2,3$) |
+| 6 | **x86-64 NASM Assembly** | NASM `2.16.03` (Win64 + ELF64 `.note.GNU-stack`) | Hardware FWHT Walsh parity bit-for-bit == ISO C11 across $\ell = 2\dots 16$ ($65,536$ states) |
+| 7 | **Python Exact Oracle** | Python `3` (`Fraction`, `pytest`, `Hypothesis`) | 32/32 tests (`1,000`-example Hypothesis); **9/9 (100.0%) mutation kill rate**; 0 ruff / 0 mypy errors |
+| 8 | **Moonlab WASM v1.2.1** | Vendored MIT WASM + Node.js | 7-qubit Radon $T/T^\dagger$ synthesis fidelity `1.000000000000000`; 6-qubit $\|[g_0,g_1]\|=2.0$ |
+| 9 | **QGTL Differential Geometry** | Vendored MIT C library | Fubini–Study error $\le 1.33\times 10^{-15}$, Berry curvature `0.0`, closed-loop holonomy error `1.33e-15` |
+| 10 | **QRNG (20-Seed Study) & Eshkol** | Vendored MIT C + Eshkol `v1.3.6-evolve` | 20-seed Holm study ($H_1,H_2$ $p_{\mathrm{Holm}}=3.0\times 10^{-4}$; $H_0$ $p_{\mathrm{Holm}}=0.695$; 10k neg-ctrl); AD err $\le 2.78\times 10^{-16}$ |
+
+---
+
+## Verbatim Lean 4.35.0 `#print axioms` Output
+
+Enforced line-for-line in CI by [`scripts/check_readme_axioms.py`](scripts/check_readme_axioms.py) alongside the exhaustive 929-declaration sweep in [`lean/VerifyAllDecls.lean`](lean/VerifyAllDecls.lean):
+
+```text
+'CliffordRadon.Palomar.prove_t1a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliffordRadon.Palomar.prove_t1b' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliffordRadon.Palomar.prove_t1c' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliffordRadon.Palomar.prove_t1d' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliffordRadon.Palomar.prove_t2a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliffordRadon.Palomar.prove_t2b' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliffordRadon.Palomar.prove_t2c' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliffordRadon.Palomar.prove_t3a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliffordRadon.Palomar.prove_t3b' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliffordRadon.Palomar.prove_t3c' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliffordRadon.Palomar.prove_t3d' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliffordRadon.Palomar.prove_t3e' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliffordRadon.Palomar.prove_t3f' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliffordRadon.Palomar.prove_t3g' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliffordRadon.Palomar.prove_t4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliffordRadon.Palomar.prove_t5a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliffordRadon.Palomar.prove_t5b' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliffordRadon.Palomar.prove_t5c' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliffordRadon.Palomar.prove_t5d' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliffordRadon.Palomar.prove_t6a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliffordRadon.Palomar.prove_t6b' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliffordRadon.Palomar.prove_t6c' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliffordRadon.Palomar.prove_all_clifford_radon_theorems' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliffordRadon.faithfulMomentRing_chi_nontriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliffordRadon.nonvacuity_pillar1_orbit_and_cgk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliffordRadon.nonvacuity_pillar2_conjecture_B5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliffordRadon.nonvacuity_pillar3_ancilla_transition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliffordRadon.nonvacuity_pillar4_5_tqd_and_spt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliffordRadon.nonvacuity_pillar6_qgt_and_sre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliffordRadon.refute_tqd_p2_in_level2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliffordRadon.refute_tqd_p3_in_level3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliffordRadon.refute_ccz2_3ancilla' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliffordRadon.refute_ccz3_3ancilla' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliffordRadon.refute_ccz5_3ancilla' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliffordRadon.refute_qubit_ccz_trivial_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliffordRadon.refute_carry_p2_open_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliffordRadon.refute_nonabelian_ccz_commutes_p2' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+---
+
+## Limitations, Epistemic Boundaries & AI Disclosure
+
+- **Explicit Open Boundary (`[OPEN]`):** General 2D bulk topological phase equivalence (Conjecture V.4 / Conjecture I.2 of Fechisin et al.) is NOT claimed proved beyond our canonical Type-I TQD wavefunction lower bound (Theorem 4) and 1D Else–Nayak boundary-anomaly obstruction (Theorem 5). See [`CLAIMS.md`](CLAIMS.md), [`LIMITATIONS.md`](LIMITATIONS.md), [`ERRATA.md`](ERRATA.md), and [`DEVIATIONS.md`](DEVIATIONS.md).
+- **Zero Hardware or Peer-Review Fabrication:** Moonlab, QGTL, and QRNG run deterministic classical CPU simulations; no physical quantum processor, hardware entropy, GPU speedup, external DOI, or peer-reviewed journal status is claimed.
+- **AI-Assistance Disclosure:** Directed, reviewed, and audited by Alexander Stephen Donahue with AI-assisted formalization and engineering (Antigravity / Gemini). Every mathematical theorem is independently checked by the Lean 4.35.0 kernel strictly under `[propext, Classical.choice, Quot.sound]` (`929/929` declarations), all 19 citations are bijectively live-verified non-retracted against Crossref/arXiv (`data/citation_audit.json`), and all computations are reproducible from source.
+
+---
+
+## Documentation, Citation & Licensing
+
+- **Documentation:** [`REPLICATION.md`](REPLICATION.md) · [`HARDENING_LOG.md`](HARDENING_LOG.md) · [`HARDENING_INDEX.md`](HARDENING_INDEX.md) · [`lean/STATEMENT_FIDELITY.md`](lean/STATEMENT_FIDELITY.md) · [`docs/faq.md`](docs/faq.md) · [`docs/glossary.md`](docs/glossary.md) · [`docs/architecture.md`](docs/architecture.md) · [`docs/preregistration.md`](docs/preregistration.md) · [`docs/operations.md`](docs/operations.md)
+- **First-Party Code:** Apache License 2.0 ([`LICENSE`](LICENSE))
+- **Manuscript, Figures & Documentation:** CC-BY-4.0 ([`LICENSE-DOCS`](LICENSE-DOCS))
+- **Third-Party Vendored Libraries (`third_party/`):** MIT License ([`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md))
+- **Citation Metadata:** [`CITATION.cff`](CITATION.cff) · [`codemeta.json`](codemeta.json) · [`formalization.yaml`](formalization.yaml) · [`repo.yaml`](repo.yaml)
+
+---
+
+## Master Claims Ledger (`CLAIMS.md`)
+
+# Claims Ledger & Falsifiability Protocol (`CLAIMS.md`)
+
+Every mathematical, computational, and empirical claim in **Clifford–Radon Stabilizers** (`v1.1.0`) is itemized below with its verification class, primary witnesses, statement-fidelity mapping ([`lean/STATEMENT_FIDELITY.md`](lean/STATEMENT_FIDELITY.md)), and **exact falsification criteria** ("what would prove us wrong").
+
+## Verification Badges
+
+- **`[LEAN-6K]`**: Machine-checked from scratch in Lean 4.35.0 (`lean/`, zero Mathlib, zero `sorry`, zero `native_decide`, strictly standard axioms `[propext, Classical.choice, Quot.sound]` verified across 37 named declarations in `VerifyAxioms.lean` AND an exhaustive metaprogrammatic `Lean.collectAxioms` sweep in `VerifyAllDecls.lean`), packaged for independent six-kernel verification via the Palomar Comparator (`comparator.json`, 23 targets).
+- **`[EXACT-COMP]`**: Independently verified via exact arbitrary-precision or integer arithmetic across compiled polyglot engines (Rust 1.94 `#![forbid(unsafe_code)]`, Zig 0.17 `i128`, C++23 `__int128`, x86-64 NASM Assembly, Python `fractions.Fraction` oracle with `9/9 = 100%` mutation kill rate and `1,000`-example derandomized `Hypothesis` tests, plus CBMC symbolic memory-safety checks and TLA+ 24-state protocol checking).
+- **`[NUMERICAL]`**: Verified via IEEE-754 complex statevector simulation, C differential geometry, LLVM automatic differentiation, or seeded Born-rule sampling (ISO C11, Moonlab WASM v1.2.1, QGTL, QRNG with pre-registered 20-seed Holm–Bonferroni study in `data/stats_study.json`, native Eshkol v1.3.6-evolve).
+- **`[OPEN]`**: Explicitly open problem NOT claimed as proved.
+
+## Master Claims Table
+
+| ID | Claim | Badge | Formal & Computational Witnesses | What Would Prove Us Wrong (Falsification Condition) |
+| :--- | :--- | :--- | :--- | :--- |
+| **C1a–C1d** | $p$-scaling level drop ($p-1$), orbit-sum drop ($p-1$), hyperplane Radon drop ($(p-1)(\ell-1)$), and constructive Newton-binomial CGK lift for all primes $p$ and $\ell \ge 1$ | `[LEAN-6K]` `[EXACT-COMP]` | `Palomar.prove_t1a`–`prove_t1d`; Rust 1,000 random cases, Zig, Python `Hypothesis` | Any prime $p$, arity $\ell \ge 1$, and phase $f \in \mathcal{C}_d^{(K),\ell}$ whose $p$-scaled or orbit-summed phase fails to lie in $\mathcal{C}_d^{(K-(p-1)),\ell}$, or any failure of `lake check --paranoid` / `VerifyAxioms.lean`. |
+| **C2a–C2c** | Complete universal resolution of Conjecture B.5 Eqs. (118)–(119) of Fechisin et al. (`arXiv:2610.00464v1`): every $\varphi \in \mathcal{C}_d^{(L),\ell}$ decomposes into strictly on-site level-$L$ gates over $\mathbb{P}^{\ell-1}(\mathbb{F}_p)$ using $r = \frac{p^\ell-1}{p-1}-\ell$ ancillas with zero affine shifts, yielding a pairwise-commuting on-site level-$k$ stabilizer lift | `[LEAN-6K]` `[EXACT-COMP]` | `Palomar.prove_t2a`–`prove_t2c`; `nonvacuity_pillar2_conjecture_B5`; Rust, Zig, C11 7-qubit, Moonlab WASM | Any prime $p$, $\ell \ge 1$, and $\varphi \in \mathcal{C}_d^{(L),\ell}$ whose projective Radon reconstruction fails modulo 1 or yields a single-qudit gate of level $> L$, or any non-commuting pair among the constructed abelian generators. |
+| **C3a** | Exact qubit abelian ancilla lower bound $r_{\mathrm{ab}}(C^{\ell-1} Z) = 2^\ell - 1 - \ell$ via Walsh–Hadamard odd parity on every direction of $\mathbb{P}^{\ell-1}(\mathbb{F}_2)$ | `[LEAN-6K]` `[EXACT-COMP]` | `Palomar.prove_t3a`; `refute_qubit_ccz_trivial_direction`; x86-64 NASM Assembly $\ell = 2\dots 16$ | Any single-qubit level-$\ell$ decomposition of $C^{\ell-1}Z$ omitting at least one projective direction $u \in \mathbb{P}^{\ell-1}(\mathbb{F}_2)$, or any bit mismatch between NASM x64 FWHT and ISO C11 reference. |
+| **C3b** | Universal 6-qudit ($r_{\mathrm{nonab}} = 3$) non-abelian level-2 stabilizer code uniquely stabilizing $|\mathrm{CCZ}_p\rangle$ for **all** primes $p$, with genuinely non-commuting $[g_0, g_1] \ne 0$ | `[LEAN-6K]` `[NUMERICAL]` | `Palomar.prove_t3b`; `refute_nonabelian_ccz_commutes_p2`; C11 6-qubit ($d=64$) & 6-qutrit ($d=729$); Moonlab WASM ($\|[g_0,g_1]\|=2.0$) | Any prime $p$ where one of the 6 explicit generators fails to stabilize $|\mathrm{CCZ}_p\rangle$, allows a second linearly independent $+1$ eigenstate, or satisfies $g_0 g_1 = g_1 g_0$ on a nontrivial phase ring ($1 \ne 0$). |
+| **C3c** | Positive branch of Modulo-3 Phase Transition: $p \equiv 1 \pmod 3 \implies r_{\mathrm{ab}}(\mathrm{CCZ}_p) = 3$ via $\mathrm{DFT}_3$ over $\mathbb{F}_p$ | `[LEAN-6K]` `[EXACT-COMP]` | `Palomar.prove_t3c`; Rust, Zig, Python verified for $p \in \{7, 13, 19, 31, 37, 43\}$ | Any prime $p \equiv 1 \pmod 3$ where the $\mathrm{DFT}_3$ cube-root decomposition fails to reproduce $x y z / p \pmod 1$ or uses a gate above level $3$. |
+| **C3d, C3g** | Negative branch of Modulo-3 Phase Transition: $p = 3$ or $p \equiv 2 \pmod 3$ (including $p = 2$) $\implies$ NO 3-ancilla abelian decomposition exists ($r_{\mathrm{ab}}(\mathrm{CCZ}_p) \ge 4$), even with arbitrary affine shifts $N_b\cdot x + d_b$ | `[LEAN-6K]` `[EXACT-COMP]` | `Palomar.prove_t3d`, `Palomar.prove_t3g`; `refute_ccz{2,3,5}_3ancilla`; Rust exhaustive search ($p \in \{2,3,5,11\}$) | Any prime $p = 3$ or $p \equiv 2 \pmod 3$ admitting 3 affine ancillas and single-qudit level-3 gates summing to $x y z / p \pmod 1$. |
+| **C3e, C3f** | **Complete Exact Dichotomy for ALL Primes $p$:** $r_{\mathrm{ab}}(\mathrm{CCZ}_p) \le 4$ for every prime $p$ ($p=2$ binary $\mathbb{Z}/8\mathbb{Z}$, $p=3$ ternary $\mathbb{Z}/9\mathbb{Z}$ cubic inclusion–exclusion, $p \ge 5$ symmetric polarization) AND $r_{\mathrm{ab}}(\mathrm{CCZ}_p) \ge 3$ for every prime $p$ (even with affine shifts), establishing exact $r_{\mathrm{ab}}(\mathrm{CCZ}_p) = 3$ iff $p \equiv 1 \pmod 3$ and $r_{\mathrm{ab}}(\mathrm{CCZ}_p) = 4$ otherwise | `[LEAN-6K]` `[EXACT-COMP]` | `Palomar.prove_t3e`, `Palomar.prove_t3f`; `nonvacuity_pillar3_ancilla_transition`; Rust `verify_p2_4ancilla_radon` & `verify_p3_4ancilla_cubic`, Python `verify_p3_4ancilla_cubic` | Any prime $p$ whose 4-ancilla construction fails modulo 1 or exceeds level 3, or any prime $p$ admitting a 2-ancilla level-3 decomposition of $\mathrm{CCZ}_p$. |
+| **C4** | Canonical Type-I TQD tetrahedron phase $\varphi_{\omega_I}(a,b,c) = \frac{a}{p}\lfloor(b+c)/p\rfloor$ sits at exact diagonal Clifford level $p+1$ ($\in \mathcal{C}_d^{(p+1),3} \setminus \mathcal{C}_d^{(p),3}$), contrasting with Type-III level $3$ | `[LEAN-6K]` `[EXACT-COMP]` | `Palomar.prove_t4`; `refute_tqd_p{2,3}_in_level{2,3}`; Rust, Zig, C++23, Python ($p \in \{2,3,5\}$) | Any prime $p$ where $\varphi_{\omega_I} \in \mathcal{C}_d^{(p),3}$ or $\varphi_{\omega_I} \notin \mathcal{C}_d^{(p+1),3}$. |
+| **C5a–C5d** | Universal exponent-$p$ collapse ($U^p = I$), on-site linear phase stripping, and vanishing of 1D Else–Nayak Type-I/II boundary anomalies for $1 \le k \le p - 1$; sharp carry SPT saturation at $k = p$ | `[LEAN-6K]` `[EXACT-COMP]` | `Palomar.prove_t5a`–`prove_t5d`; `refute_carry_p2_open_constant`; Rust, C++23, Python | Any operator $U \in X\mathcal{C}_d^{(k)}$ ($k \le p-1$) with $+1$ eigenstate failing $U^p = I$, or any prime $p$ where the open-segment carry orbit sum fails to equal $(x_{L-1} - x_0)/p \pmod 1$. |
+| **C6** | Exact 2-gon cancellation at $L = 2$: on a closed 2-site ring, $\Phi_{\mathrm{ring}}(x_0,x_1) = \frac{1}{p}\mathbf{1}_{x_0 \ne x_1}$ drops to exact Clifford level $p - 1$, while open segments ($L \ge 2$) and simple cycles ($L \ge 3$) sit at exact level $p$ | `[EXACT-COMP]` | Rust, C++23, Python exact level checks for $(p, L) \in \{(2,2),(2,3),(2,4),(3,2),(3,3),(5,2),(5,3)\}$ | Any prime $p$ where $\mathrm{level}(\Phi_{\mathrm{ring}})$ at $L=2$ differs from $p - 1$ or at $L \ge 3$ differs from $p$. |
+| **C7a–C7c** | Exact Fubini–Study QGT–covariance law with identically zero Berry curvature ($\Omega_{ab} \equiv 0$), PSD metric, and exact Weyl–Heisenberg $2\alpha$-moment / SRE invariance ($M_2(|\mathrm{CCZ}_2\rangle) = \log_2(32/11)$) | `[LEAN-6K]` `[NUMERICAL]` | `Palomar.prove_t6a`–`prove_t6c`; QGTL ($\|g-\mathrm{Cov}\|_\infty \le 1.33\times 10^{-15}$, $\Omega = 0$), ISO C11, Moonlab WASM, native Eshkol LLVM AD | Any deformed on-site Radon manifold exhibiting nonzero Berry curvature or QGT departing from uniform covariance, or any affine Clifford ancilla encoding altering $M_\alpha(|\psi\rangle)$. |
+| **C8** | General 2D bulk topological phase lower bound Conjecture V.4 / Conjecture I.2 of Fechisin et al. (that no alternative 2D local Hamiltonian in the same phase as $\mathcal{D}^{\omega_I}(\mathbb{Z}_p)$ has $k < p$) | `[OPEN]` | Explicitly **unclaimed**; our Theorems 4 & 5 establish the canonical wavefunction and 1D boundary pillars only | Resolved positively by extending 1D Else–Nayak boundary obstructions to arbitrary 2D finite-depth local unitaries, or refuted by constructing a non-canonical $k < p$ lattice code in the $\mathcal{D}^{\omega_I}(\mathbb{Z}_p)$ phase. |
+
+## Explicit Non-Claims & Limitations (Real vs. Metaphor)
+
+- **Zero hardware claims:** Moonlab WASM, QGTL, and QRNG execute deterministic classical simulations on CPU; no physical quantum processor, hardware entropy source, GPU acceleration, or experimental quantum advantage is claimed.
+- **Zero fabricated scholarly status:** No peer-review acceptance, journal publication, or external DOI is claimed prior to independent submission.
+- **Zero Mega-Atlas overclaiming:** `0 / 2,000` open problems from the `0thernes-research-archive` Mega-Atlas are claimed retired; this work resolves the open problems posed in Fechisin et al. (`arXiv:2610.00464v1`). See [`LIMITATIONS.md`](LIMITATIONS.md) and [`ERRATA.md`](ERRATA.md).
+
+---
+
+## Limitations & Real-vs-Metaphor (`LIMITATIONS.md`)
+
+# Limitations & Real-vs-Metaphor Boundaries (`LIMITATIONS.md`)
+
+This document makes every mathematical, formalization, computational, and empirical limitation of **Clifford–Radon Stabilizers** (`v1.1.0`) completely explicit (Build Standard v1.2.0 `B41` & Defensible Independent AI Research Playbook v1.3).
+
+## 1. Mathematical & Open-Problem Boundaries
+
+1. **Bulk 2D Topological Phase Conjecture V.4 Remains `[OPEN]`:**
+   Our Lean 4 proofs completely resolve **Conjecture B.5 (Eqs. 118–119)** of Fechisin et al. (`arXiv:2610.00464v1`), prove the **exact abelian ancilla complexity $r_{\mathrm{ab}}(\mathrm{CCZ}_p) \in \{3, 4\}$** for every prime $p$, prove the **exact level $p + 1$** of the canonical Type-I TQD tetrahedron phase $\varphi_{\omega_I}$, and prove the **complete 1D Else–Nayak Type-I/II boundary-anomaly vanishing for $k \le p - 1$ and sharp carry saturation at $k = p$**. We explicitly do **NOT** claim to prove Conjecture V.4 (Conjecture I.2) for arbitrary alternative 2D lattice Hamiltonians in the same gapped topological phase as $\mathcal{D}^{\omega_I}(\mathbb{Z}_p^n)$ under arbitrary finite-depth local unitaries.
+2. **Prime Qudit Dimension $d = p$:**
+   All finite-field Radon inversion, DFT-3 collapse, and Else–Nayak boundary theorems assume prime local dimension $p$. Composite qudit dimensions $d = \prod p_i^{e_i}$ (where $\mathbb{Z}/d\mathbb{Z}$ has zero divisors and projective spaces decompose via the Chinese Remainder Theorem) are outside the scope of `v1.1.0`.
+3. **Zero Affine Shifts vs. Arbitrary Affine Shifts:**
+   Theorem 2b/2c (`conjecture_B5_eq119`, `conjecture_B5_eq118_abelian`) establishes universality with zero affine shifts ($d_b = 0$). Our lower bounds (`T3f`, `T3g`) explicitly rule out arbitrary affine shifts $N_b \cdot x + d_b$ as well.
+4. **2-Gon Ring ($L = 2$) Cancellation Is `[EXACT-COMP]`:**
+   The degenerate 2-site ring cancellation dropping level from $p$ to $p - 1$ is proved algebraically in `paper/main.tex` (Remark 5.4) and exhaustively checked in Rust, C++23, and Python (`p ∈ {2, 3, 5}`), not formalized inside Lean.
+
+## 2. Formalization Bridges Outside the Lean 4 Kernel
+
+See [`lean/STATEMENT_FIDELITY.md`](lean/STATEMENT_FIDELITY.md) for the exact theorem-by-theorem bridge table. Specifically:
+- `QPhase` ($\mathbb{Q}/\mathbb{Z}$) captures diagonal Clifford phases modulo global phase;
+- `T5c` proves algebraic phase-function/orbit-sum vanishing in Lean, while its identification with Else–Nayak $H^3(\mathbb{Z}_p^m, U(1))$ group cohomology is a paper proof cross-checked in C++23;
+- `T6a` proves the exact $\mathbb{Q}[i]$ QGT–covariance formula after real differentiation, cross-checked against QGTL and native Eshkol LLVM AD;
+- `T6c` proves the exact $p^m$ Weyl-moment scaling over any `MomentRing` (inhabited by faithful-character $\mathbb{Z}[\mathbb{Q}/\mathbb{Z}]$ witness `faithfulMomentRing`), while taking $\frac{1}{1-\alpha}\log_p(\cdot)$ over $\mathbb{R}$ is a 1-line paper step.
+
+## 3. Real vs. Metaphor / No Overclaimed Hardware
+
+- **Zero Quantum Hardware Claimed:** Moonlab WASM, QGTL, and `quantum_rng` execute **100% deterministic classical CPU software simulations**. No quantum processor, superconducting/trapped-ion hardware experiment, or physical quantum entropy source is claimed.
+- **Zero Computational Speedup Claimed:** This work studies algebraic stabilizer structure and exact ancilla count complexity, not runtime benchmarking or quantum advantage.
+- **No Peer Review or External Journal Publication Claimed:** This repository and preprint are independent open research archived with cryptographic hashes, timestamps, and reproducible CI; no peer-reviewed journal acceptance or fabricated DOI is claimed.
+- **Independent Human Replication (`B44`):** Currently `partial` — clean-clone reproduction is verified across Linux, macOS, and Windows GitHub Actions runners and author hardware, while independent external third-party human replication is welcomed via [`REPLICATION.md`](REPLICATION.md).
+
+---
+
+## Replication Protocol (`REPLICATION.md`)
+
+# Replication Protocol (`REPLICATION.md`)
+
+Any independent researcher can reproduce every Lean 4 theorem, all 10 polyglot verification engines, all 4 vector PDF figures, the compiled AMS-LaTeX manuscript, the interactive Proof Blueprint, and the cryptographic SHA-256 manifest from a clean clone.
+
+## Prerequisites
+
+- **Lean 4:** `elan` with toolchain pinned in `lean/lean-toolchain` (`leanprover/lean4:v4.35.0`)
+- **Native compilers:** Rust (`rustc 1.94+`, `cargo`), Zig (`0.17.0`), GCC/G++ (`-std=c11`, `-std=c++23`), NASM (`2.16+`)
+- **Scripting & Quantum Stack:** Python `3.9+` (`pytest`, `hypothesis`, `matplotlib`), Node.js `20+` (for vendored Moonlab WASM), Tectonic `0.17+` (for LaTeX PDF), optional Eshkol `v1.3.6-evolve` (`eshkol-run`; automatic verified Python Taylor-jet dual-number fallback when absent)
+
+## Exact Clean-Clone Reproduction Steps
+
+```bash
+git clone https://github.com/0thernes/clifford-radon-stabilizers.git
+cd clifford-radon-stabilizers
+
+# 1. Lean 4.35.0 formal proofs + strict axiom audit (37/37 named + 929/929 exhaustive sweep + leanchecker)
+cd lean
+lake build
+lake build CliffordRadon.NonVacuity CliffordRadon.AdversarialTests
+lake env lean VerifyAxioms.lean
+lake env lean VerifyAllDecls.lean
+lake env leanchecker --fresh PalomarSolution
+cd ..
+
+# 2. All 10 polyglot verification engines + differential cross-check (auto-rebuilds stale binaries)
+python engines/python/run_all_engines.py
+
+# 3. Unit tests, clippy, Zig tests, Hypothesis (1,000 examples), 9/9 mutation suite, TLA+, stats study, lints
+cd engines/rust && cargo test --release && cargo clippy --all-targets -- -D warnings && cd ../..
+cd engines/zig && zig build test && cd ../..
+pytest -v engines/python/test_oracle.py tests/test_repo_integrity.py
+python engines/python/mutation_test.py
+python scripts/check_tla_model.py
+python scripts/run_stats_study.py
+ruff check engines/python scripts examples tests
+mypy engines/python scripts examples tests
+
+# 4. Vector PDF figures, AMS-LaTeX manuscript, Proof Blueprint, and bijective live citation audit
+python scripts/generate_figures.py
+cd paper && tectonic -X compile main.tex && cd ..
+python scripts/build_blueprint.py
+python scripts/check_citations.py
+
+# 5. Cryptographic integrity, OpenSSL RFC 3161 + OTS verification, deep scan, and 90-item audit
+sha256sum -c MANIFEST.sha256
+python scripts/stamp_timestamps.py --verify --negative-test
+python scripts/check_readme_axioms.py --run-tamper-test
+python scripts/deep_hardening_scan.py
+bash scripts/audit-repo.sh .
+```
+
+## Independent Replication Log
+
+| Date (UTC) | Replicator / Runner | Environment | Lean Audit | 10-Engine Diff | Mutation Kill | Citation Audit | Notes |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| 2026-11-27 | Author local clean verification | Windows 11 x86-64, Lean 4.35.0, Rust 1.94.1, Zig 0.17.0, GCC 16.1, NASM 2.16.03, Node 25.8, Eshkol 1.3.6-evolve, Tectonic 0.17.0 | PASS (33/33, 0 sorry, 3 standard axioms) | PASS (10/10) | 8/8 (100.0%) | 19/19 non-retracted | Baseline release `v1.0.0` |
+| 2026-11-27 | Author local + GitHub Actions clean-clone CI (`ubuntu-latest`, `windows-latest`, `macos-latest`) | Lean 4.35.0 (6 kernels), Rust 1.94.1, Zig 0.17.0, GCC ASan/UBSan + CBMC, NASM, Node 22/25, Python 3.9/3.11, Tectonic 0.17.0 | PASS (37/37 + 929/929 sweep + 23 Palomar + tamper gate) | PASS (10/10 + 20-seed stats + TLA+ 24/24) | 9/9 (100.0%) | 19/19 bijective non-retracted | Hardened release `v1.1.0` (external human replication still `partial`) |
+
+---
+
+## Agent Operating Guide (`AGENTS.md`)
+
+# Agent Operating Guide (`AGENTS.md`)
+
+Canonical instructions for AI coding and formal-verification agents operating on **Clifford–Radon Stabilizers** (`v1.1.0`).
+
+## Repository Map
+
+- `lean/` — Zero-Mathlib Lean `4.35.0` formalization (7 core modules, `Challenge.lean`, `PalomarChallenge.lean`, `Solution.lean`, `PalomarSolution.lean`, `comparator.json`, `STATEMENT_FIDELITY.md`, `CliffordRadon/NonVacuity.lean`, `CliffordRadon/AdversarialTests.lean`, `VerifyAxioms.lean`, `VerifyAllDecls.lean`, `formal_model/RadonProtocol.{tla,cfg}`).
+- `engines/` — 10-engine polyglot differential verification suite (`rust/`, `zig/`, `c11/` incl. symbolic CBMC + libFuzzer, `cpp23/`, `asm/`, `python/`, `quantum/`, `eshkol/`).
+- `tests/` — Repository integrity, Draft 2020-12 `repo.yaml` schema, golden-value, negative, regression, and link tests (`test_repo_integrity.py`).
+- `third_party/` — Pinned, unmodified MIT-licensed quantum libraries (`moonlab/`, `qgtl/`, `quantum_rng/`) with SHA-256 digests in `third_party/SHA256SUMS.json`.
+- `paper/` — AMS-LaTeX manuscript (`main.tex`, `references.bib`, vector `figures/*.pdf`).
+- `docs/` — WCAG 2.2 AA strict-CSP Observatory (`index.html`), interactive Proof Blueprint (`blueprint/`), ADRs (`adr/`), architecture, FAQ, glossary, threat model, operations, pre-registration, run log, and red-team reviews.
+- `scripts/` — Figure generation, Proof Blueprint builder, bijective live citation auditor, 20-seed statistical study, TLA+ BFS model checker, manifest/timestamp tooling, `llms-full.txt` builder, and Build Standard v1.2.0 audit scripts.
+- `data/` — Frozen JSON verification outputs (`cross_engine_verification.json`, `stats_study.json`, `citation_audit.json`, `timestamps.json`) and SHA-256 data checksums.
+- `dist/` — Frozen publication PDF (`clifford_radon_stabilizers.pdf`) and standalone arXiv bundle (`arxiv_submission.tar.gz`).
+
+## Non-Negotiable Verification Invariants
+
+1. **Zero `sorry` / Zero Custom Axioms / Zero `native_decide`:** Both `lean/VerifyAxioms.lean` (37 named targets) and `lean/VerifyAllDecls.lean` (exhaustive `Lean.collectAxioms` sweep over every project constant) must pass strictly within `[propext, Classical.choice, Quot.sound]`. Only `PalomarChallenge.lean` (excluded from `defaultTargets`) may contain intentional contract `sorry`s.
+2. **Polyglot Differential Agreement:** Run `python engines/python/run_all_engines.py` after any algebraic or numerical change; all 10 engines must report `PASS` with zero cross-engine discrepancy.
+3. **Honest Epistemic Boundaries:** Never claim bulk 2D phase Conjecture V.4 as proved (`[OPEN]`), never claim hardware quantum devices or quantum speedup, never fabricate DOIs or peer-review status; maintain [`LIMITATIONS.md`](LIMITATIONS.md), [`ERRATA.md`](ERRATA.md), and [`DEVIATIONS.md`](DEVIATIONS.md).
+4. **Build Standard v1.2.0 Hard Rules (R1–R8):** Push directly to `main` (no PRs, no branch protection, no commit hooks, no Dependabot/Renovate/PR-template/CodeRabbit/FUNDING).
+
+---
+
+## Lean 4 Statement-Fidelity Audit (`lean/STATEMENT_FIDELITY.md`)
+
+# Statement-Fidelity Audit (`lean/STATEMENT_FIDELITY.md`)
+
+This document provides a line-by-line **Statement-Fidelity Table** (Defensible Independent AI Research Playbook v1.3, Pass 10) comparing every Lean 4.35.0 formal declaration in `lean/Challenge.lean` and `lean/PalomarSolution.lean` against its literal mathematical claim in `paper/main.tex` and Fechisin et al. (`arXiv:2610.00464v1`), together with an explicit disclosure of every mathematical bridge step that lives outside the Lean kernel.
+
+---
+
+## 1. Core Formal Representation & Explicit Scope Bridges
+
+| Mathematical Concept | Lean 4 Representation (`lean/CliffordRadon/Basic.lean`) | Exact Fidelity & Bridge Boundary |
+| :--- | :--- | :--- |
+| Diagonal unitaries mod global phase (`U(1)`) | `QPhase` (`num : Int`, `den : Nat`, `den_pos : den > 0`) quotiented by `QPhase.EqMod1` ($\mathbb{Q}/\mathbb{Z}$). | Every diagonal Clifford-hierarchy gate on prime-$p$ qudits has strictly rational phase angles in $\frac{1}{p^m}\mathbb{Z}/\mathbb{Z} \subset \mathbb{Q}/\mathbb{Z}$ (Theorem 1a/1d). Irrational global phases cancel in `delta` and `EqMod1`. |
+| Diagonal Clifford hierarchy $\mathcal{C}_d^{(k),\ell}$ | `InDiagClifford p ℓ hp k f`: recursive discrete forward differences (`k = 0`: constant mod 1; `k + 1`: $\forall v, \Delta_v f \in \mathcal{C}_d^{(k),\ell}$). | Literal exact algebraic definition of the diagonal Clifford hierarchy modulo global phase (Fechisin et al. Sec. II / Cui–Gottesman–Krishna). |
+| Complex Hilbert space amplitude ring $\mathbb{C}$ in stabilizer actions | Abstract `PhaseRing K` with `zero, one, mul, chi : QPhase → K` and `phase_eig_zero` ($\chi(q)\cdot x = x \land q \not\equiv 0 \implies x = 0$). | `OnSiteStabOp.act` and `xcOpAct` are monomial shift-and-phase operators, so they use only the multiplicative monoid-with-zero + character structure (the `add` field of `PhaseRing` is intentionally unused by monomial actions). Non-vacuity with `one ≠ zero` and faithful $\chi$ is machine-checked in `faithfulPhaseRing` (`NonVacuity.lean`), and physical complex Hilbert-space $\mathbb{C}^{p^n}$ agreement is verified in ISO C11 (`d=64, 128, 729`) and Moonlab WASM. |
+| Else–Nayak $H^3(\mathbb{Z}_p^m, U(1))$ group cohomology obstruction | Algebraic phase-function vanishing (`T5c`): for $1 \le k \le p - 1$, every $X\mathcal{C}_d^{(k)}$ symmetry has constant orbit sums and its commutator drops to level $k - 1$ with identically vanishing orbit sums. | **Bridge outside Lean:** Identifying the vanishing of the 1D segment-restriction phase anomaly with the triviality of the Type-I/II Else–Nayak cohomology class in $H^3(\mathbb{Z}_p^m, U(1))$ is a standard paper proof (Section 5 of `paper/main.tex`), cross-checked via exhaustive C++23 3-cocycle pentagon verification. |
+| Quantum Geometric Tensor $Q_{ab} = \langle\partial_a\psi|\partial_b\psi\rangle - \langle\partial_a\psi|\psi\rangle\langle\psi|\partial_b\psi\rangle$ | `radonQGT` in `QComplex` ($\mathbb{Q}[i]$) after analytic differentiation $\partial_a|\psi(\theta)\rangle = 2\pi i h_a |\psi(\theta)\rangle$ and factoring $(2\pi)^2$. | **Bridge outside Lean:** Analytic real differentiation $\partial_a e^{2\pi i \sum_c \theta_c h_c(x)} = 2\pi i h_a(x) e^{2\pi i \sum_c \theta_c h_c(x)}$ over $\mathbb{R}/\mathbb{C}$ is proved on paper and independently cross-checked to $< 10^{-15}$ by QGTL (`diffgeo_compute_fubini_study`, `diffgeo_compute_berry_curvature`) and native Eshkol LLVM AD. |
+| Stabilizer Rényi Entropy $M_\alpha(|\psi\rangle) = \frac{1}{1-\alpha}\log_p\!\big(p^{-n}\sum_P |\langle\psi|P|\psi\rangle|^{2\alpha}\big)$ | `weyl_moment_lift_invariance` (`T6c`) proves exact $p^m$-rescaling of summed moments over any `MomentRing K M` (inhabited by faithful-character $\mathbb{Z}[\mathbb{Q}/\mathbb{Z}]$ witness `faithfulMomentRing`). | **Bridge outside Lean:** Taking $\frac{1}{1-\alpha}\log_p(p^{-(n+m)} \cdot p^m \Sigma) = \frac{1}{1-\alpha}\log_p(p^{-n}\Sigma)$ over $\mathbb{R}$ is a 1-line real-logarithm identity proved on paper and cross-checked in ISO C11 (3q/4q/5q), Moonlab WASM (3q/4q), and Eshkol AD ($M_2 = \log_2(32/11)$). |
+
+---
+
+## 2. Theorem-by-Theorem Statement-Fidelity Table (23 Palomar Targets)
+
+| Target ID | Lean Identifier (`Challenge.lean` / `PalomarSolution.lean`) | Literal Mathematical Statement in `paper/main.tex` | Fidelity Rating |
+| :--- | :--- | :--- | :--- |
+| `T1a` | `prove_t1a` (`p_mul_level_drop`) | $\varphi \in \mathcal{C}_p^{(K),\ell} \implies p\varphi \in \mathcal{C}_p^{(K-(p-1)),\ell}$ for all primes $p$, $K \ge p - 1$. | **Exact 1:1** |
+| `T1b` | `prove_t1b` (`orbit_sum_level_drop`) | $p$-fold orbit sum $\sum_{r=0}^{p-1} f(x+rv)$ drops diagonal level by $p - 1$. | **Exact 1:1** |
+| `T1c` | `prove_t1c` (`hyperplane_radon_level_drop`) | Hyperplane Radon transform $\mathcal{R}_w f$ drops level by $(p-1)(\ell-1)$ for all $w \ne 0$. | **Exact 1:1** |
+| `T1d` | `prove_t1d` (`cgk_lift_exists`) | Constructive Newton-binomial CGK lift $\tilde{\varphi} \in \mathcal{C}_p^{(L+(p-1)(\ell-1)),\ell}$ with $p^{\ell-1}\tilde{\varphi}(x) \equiv \varphi(x)-\varphi(0)$. | **Exact 1:1** |
+| `T2a` | `prove_t2a` (`radon_inversion_identity`) | $\sum_{w \in \mathbb{P}^{\ell-1}(\mathbb{F}_p)} \mathcal{R}_w \tilde{\varphi}(w\cdot x) \equiv p^{\ell-1}\tilde{\varphi}(x) + \frac{p^{\ell-1}-1}{p-1}\sum_y \tilde{\varphi}(y)$. | **Exact 1:1** |
+| `T2b` | `prove_t2b` (`conjecture_B5_eq119`) | Conjecture B.5 Eq. (119) of `arXiv:2610.00464v1` universally for all primes $p$, $\ell \ge 1$, $L$, zero affine shifts, $r = \frac{p^\ell-1}{p-1}-\ell$. | **Exact 1:1** |
+| `T2c` | `prove_t2c` (`conjecture_B5_eq118_abelian`) | Conjecture B.5 Eq. (118) pairwise-commuting on-site level-$k$ stabilizer lift over any `PhaseRing`, with unique $+1$ eigenstate up to scalar. | **Exact 1:1** (monomial `PhaseRing`) |
+| `T3a` | `prove_t3a` (`qubit_ccz_wh_parity`) | For $p = 2, \ell \ge 2$, every direction $u \in \mathbb{P}^{\ell-1}(\mathbb{F}_2)$ carries nonzero odd Walsh parity $\implies r_{\mathrm{ab}}(C^{\ell-1}Z) = 2^\ell - 1 - \ell$. | **Exact 1:1** |
+| `T3b` | `prove_t3b` (`nonabelian_ccz_6qudit`) | Universal 6-qudit ($r_{\mathrm{nonab}}=3$) non-abelian level-2 stabilizer for $\mathrm{CCZ}_p$ for ALL primes $p$, with unique eigenstate and explicit non-commutation witness (`one ≠ zero`). | **Exact 1:1** (monomial `PhaseRing`) |
+| `T3c` | `prove_t3c` (`ccz_mod3_dft_collapse`) | $p \equiv 1 \pmod 3 \implies$ explicit 3-ancilla DFT-3 level-3 decomposition of $\mathrm{CCZ}_p$ ($r_{\mathrm{ab}} \le 3$). | **Exact 1:1** |
+| `T3d` | `prove_t3d` (`ccz_mod3_obstruction`) | $p = 3 \lor p \equiv 2 \pmod 3 \implies$ NO 3-ancilla level-3 decomposition of $\mathrm{CCZ}_p$ exists ($r_{\mathrm{ab}} \ge 4$). | **Exact 1:1** |
+| `T3e` | `prove_t3e` (`ccz_four_ancilla_upper`) | Universal 4-ancilla upper bound $r_{\mathrm{ab}}(\mathrm{CCZ}_p) \le 4$ for **ALL primes $p$** ($p=2$ binary Walsh–Radon over $\mathbb{Z}/8\mathbb{Z}$, $p=3$ ternary cubic inclusion–exclusion over $\mathbb{Z}/9\mathbb{Z}$, $p \ge 5$ symmetric polarization over $\mathbb{F}_p$). | **Exact 1:1** |
+| `T3f` | `prove_t3f` (`ccz_two_ancilla_impossible`) | Universal 2-ancilla impossibility $r_{\mathrm{ab}}(\mathrm{CCZ}_p) \ge 3$ for **ALL primes $p$** (including $p \equiv 1 \pmod 3$), with arbitrary affine shifts $N_b \cdot x + d_b$. | **Exact 1:1** |
+| `T3g` | `prove_t3g` (`ccz_mod3_obstruction_affine`) | Extends `T3d` to arbitrary affine ancilla shifts $N_b \cdot x + d_b$ for $p = 3$ and all $p \equiv 2 \pmod 3$. | **Exact 1:1** |
+| `T4` | `prove_t4` (`tqd_canonical_exact_level`) | Canonical Type-I TQD tetrahedron phase $\varphi_{\omega_I}(a,b,c) = a\lfloor(b+c)/p\rfloor/p$ lies in $\mathcal{C}_p^{(p+1),3} \setminus \mathcal{C}_p^{(p),3}$. | **Exact 1:1** |
+| `T5a` | `prove_t5a` (`exponent_p_collapse`) | For $k \le p - 1$, every $X\mathcal{C}_p^{(k)}$ operator $U$ with a $+1$ eigenstate satisfies $U^p = I$. | **Exact 1:1** |
+| `T5b` | `prove_t5b` (`onsite_phase_stripping`) | For $k \le p - 1$, every level-$(k+1)$ phase equals global + on-site linear + $p$-torsion phase. | **Exact 1:1** |
+| `T5c` | `prove_t5c` (`else_nayak_typeI_typeII_vanishing`) | For $1 \le k \le p - 1$, orbit sums are constant and commutators drop to $k - 1$ with vanishing orbit sums. | **Algebraic core** ($H^3$ map on paper) |
+| `T5d` | `prove_t5d` (`else_nayak_k_eq_p_saturation`) | 1D carry SPT saturates at $k = p$: closed ring orbit sum $= 0$, open segment orbit sum $= (x_{L-1}-x_0)/p$ (nontrivial boundary charge). | **Exact 1:1** |
+| `T6a` | `prove_t6a` (`radon_qgt_exact_covariance`) | Deformed Radon QGT in $\mathbb{Q}[i]$ is purely real ($\Omega_{ab} \equiv 0$) and equals uniform covariance. | **Algebraic core** (real $\partial_a$ on paper) |
+| `T6b` | `prove_t6b` (`radon_qgt_psd`) | Quadratic form $\sum_{a,b} v_a v_b g_{ab} \ge 0$ for all finite Radon observable families. | **Exact 1:1** |
+| `T6c` | `prove_t6c` (`weyl_moment_lift_invariance`) | Affine ancilla lifts rescale summed $2\alpha$ Weyl moments by $p^m$ over any `MomentRing`. | **Algebraic core** ($\log_p$ step on paper) |
+| `ALL` | `prove_all_clifford_radon_theorems` | Conjunction of all 22 headline theorems (`T1a`–`T6c`). | **Exact 1:1** |
+
+---
+
+## 3. Explicitly Unformalized / Open Claims (Zero Overclaiming)
+
+- **Claim C6 (2-gon ring $L = 2$ exact level drop to $p - 1$):** Proved algebraically on paper (Remark 5.4) and exhaustively verified by Rust, C++23, and Python (`p ∈ {2, 3, 5}`); tagged `[EXACT-COMP]`, not `[LEAN-6K]`.
+- **Claim C8 (Bulk 2D Topological Phase Conjecture V.4 of Fechisin et al.):** Explicitly marked `[OPEN]`. Proving that no alternative 2D lattice Hamiltonian in the same gapped topological phase as $\mathcal{D}^{\omega_I}(\mathbb{Z}_p^n)$ admits $k < p$ under arbitrary finite-depth local unitaries remains an open research problem.
+
+---
+
+## Lean 4 Statement-Only Theorem Specifications (`lean/Challenge.lean`)
+
+module
+-- SPDX-License-Identifier: Apache-2.0
+-- Copyright (c) 2026 Alexander Stephen Donahue
+
+public import CliffordRadon
+
+/-!
+# Statement-Only Challenge Definitions (`Challenge.lean`)
+
+Exports the literal, statement-only `Prop` definitions for all 19 headline theorems
+plus the master conjunction `AllCliffordRadonTheoremsStmt` (20 Palomar Comparator targets).
+Contains zero proofs (`sorry`-free definitions only).
+-/
+
+@[expose] public section
+
+namespace Challenge
+
+open CliffordRadon
+
+/-- **T1a (`p_mul_level_drop`)**: Scaling by prime `p` drops diagonal Clifford level by `p - 1`. -/
+def T1aStmt : Prop :=
+  ∀ {p ℓ K : Nat} (hp : IsPrime p), p - 1 ≤ K →
+    ∀ {f : Vec p ℓ → QPhase}, InDiagClifford p ℓ hp.pos K f →
+      InDiagClifford p ℓ hp.pos (K - (p - 1)) (fun x => QPhase.nsmul p (f x))
+
+/-- **T1b (`orbit_sum_level_drop`)**: `p`-fold orbit sum drops diagonal Clifford level by `p - 1`. -/
+def T1bStmt : Prop :=
+  ∀ {p ℓ K : Nat} (hp : IsPrime p), p - 1 ≤ K →
+    ∀ (v : Vec p ℓ) {f : Vec p ℓ → QPhase}, InDiagClifford p ℓ hp.pos K f →
+      InDiagClifford p ℓ hp.pos (K - (p - 1)) (orbitSum hp.pos v f)
+
+/-- **T1c (`hyperplane_radon_level_drop`)**: Hyperplane Radon transform drops level by `(p - 1)(ℓ - 1)`. -/
+def T1cStmt : Prop :=
+  ∀ {p ℓ K : Nat} (hp : IsPrime p), ℓ ≥ 1 → (p - 1) * (ℓ - 1) ≤ K →
+    ∀ (w : Vec p ℓ) (j0 : Fin ℓ), (w j0).val ≠ 0 →
+    ∀ {f : Vec p ℓ → QPhase}, InDiagClifford p ℓ hp.pos K f →
+      InDiagClifford p 1 hp.pos (K - (p - 1) * (ℓ - 1)) (radonTransform hp.pos w f)
+
+/-- **T1d (`cgk_lift_exists`)**: First-principles CGK lift exists for every `φ ∈ 𝒞_d^{(L), ℓ}`. -/
+def T1dStmt : Prop :=
+  ∀ {p ℓ L : Nat} (hp : IsPrime p), ℓ ≥ 1 →
+    ∀ {φ : Vec p ℓ → QPhase}, InDiagClifford p ℓ hp.pos L φ →
+      ∃ tilde_φ : Vec p ℓ → QPhase,
+        InDiagClifford p ℓ hp.pos (L + (p - 1) * (ℓ - 1)) tilde_φ ∧
+        ∀ x : Vec p ℓ, QPhase.EqMod1 (QPhase.nsmul (p ^ (ℓ - 1)) (tilde_φ x)) (φ x - φ (vecZero p ℓ hp.pos))
+
+/-- **T2a (`radon_inversion_identity`)**: Exact finite-field projective Radon inversion identity. -/
+def T2aStmt : Prop :=
+  ∀ {p ℓ : Nat} (hp : IsPrime p), ℓ ≥ 1 →
+    ∀ (tilde_φ : Vec p ℓ → QPhase) (x : Vec p ℓ),
+      QPhase.EqMod1
+        (QPhase.sumList (projDirs p ℓ) (fun w => radonTransform hp.pos w tilde_φ (fun _ => vecDot hp.pos w x)))
+        (QPhase.nsmul (p ^ (ℓ - 1)) (tilde_φ x) +
+         QPhase.nsmul ((p ^ (ℓ - 1) - 1) / (p - 1)) (QPhase.sumList (allVecs p ℓ) tilde_φ))
+
+/-- **T2b (`conjecture_B5_eq119`)**: Universal resolution of Conjecture B.5 Eq. (119) with zero affine shifts. -/
+def T2bStmt : Prop :=
+  ∀ {p ℓ L : Nat} (hp : IsPrime p), ℓ ≥ 1 →
+    ∀ {φ : Vec p ℓ → QPhase}, InDiagClifford p ℓ hp.pos L φ →
+      let r := (p ^ ℓ - 1) / (p - 1) - ℓ
+      ∃ (N : Fin r → Vec p ℓ)
+        (f_std : Fin ℓ → Vec p 1 → QPhase)
+        (f_anc : Fin r → Vec p 1 → QPhase),
+        (∀ i : Fin ℓ, InDiagClifford p 1 hp.pos L (f_std i)) ∧
+        (∀ b : Fin r, InDiagClifford p 1 hp.pos L (f_anc b)) ∧
+        ∀ x : Vec p ℓ, QPhase.EqMod1 (φ x)
+          (QPhase.sumList (List.finRange ℓ) (fun i => f_std i (fun _ => x i)) +
+           QPhase.sumList (List.finRange r) (fun b => f_anc b (fun _ => vecDot hp.pos (N b) x)))
+
+/-- **T2c (`conjecture_B5_eq118_abelian`)**: Universal abelian Eq. (118) on-site stabilizer lift. -/
+def T2cStmt : Prop :=
+  ∀ {p ℓ n1 k : Nat} (hp : IsPrime p), ℓ ≥ 1 → k ≥ 1 →
+    ∀ {φ : Vec p ℓ → QPhase}, InDiagClifford p ℓ hp.pos (k + 1) φ →
+    ∀ (M : Fin n1 → Vec p ℓ) (c : Vec p n1),
+      let r := (p ^ ℓ - 1) / (p - 1) - ℓ
+      let n := ℓ + n1 + r
+      ∃ (N : Fin r → Vec p ℓ) (gens : List (OnSiteStabOp p n k hp.pos)),
+        gens.length = n ∧
+        ∀ {K : Type} (R : PhaseRing K),
+          let ψ_lift : Vec p n → K := fun y =>
+            if projMid y = matVecAffine hp.pos M c (projFirst y) ∧
+               projLast y = matVecAffine hp.pos N (vecZero p r hp.pos) (projFirst y)
+            then R.chi (φ (projFirst y))
+            else R.zero
+          (∀ g1 ∈ gens, ∀ g2 ∈ gens, ∀ ψ : Vec p n → K, ∀ y : Vec p n,
+            g1.act R (g2.act R ψ) y = g2.act R (g1.act R ψ) y) ∧
+          (∀ g ∈ gens, ∀ y : Vec p n, g.act R ψ_lift y = ψ_lift y) ∧
+          (∀ ψ : Vec p n → K, (∀ g ∈ gens, ∀ y : Vec p n, g.act R ψ y = ψ y) →
+            ∃ lam : K, ∀ y : Vec p n, ψ y = R.mul lam (ψ_lift y))
+
+/-- **T3a (`qubit_ccz_wh_parity`)**: Qubit Walsh–Hadamard parity lower bound (`r_{ab}(C^{ℓ-1} Z) = 2^ℓ - 1 - ℓ`). -/
+def T3aStmt : Prop :=
+  ∀ (ℓ : Nat), ℓ ≥ 2 →
+    ∀ (c0 : QPhase) (f : Vec 2 ℓ → Vec 2 1 → QPhase),
+      (∀ w ∈ projDirs 2 ℓ, InDiagClifford 2 1 (by omega) ℓ (f w)) →
+      (∀ x : Vec 2 ℓ,
+        QPhase.EqMod1 (cczQubitPhase ℓ x)
+          (c0 + QPhase.sumList (projDirs 2 ℓ) (fun w => f w (fun _ => vecDot (by omega) w x)))) →
+      ∀ u ∈ projDirs 2 ℓ,
+        QPhase.EqMod1 (QPhase.nsmul (2 ^ (ℓ - 1)) (f u (fun _ => ⟨1, by omega⟩) - f u (fun _ => ⟨0, by omega⟩)))
+                      (QPhase.mkFrac 1 2 (by omega)) ∧
+        ¬ QPhase.EqMod1 (f u (fun _ => ⟨1, by omega⟩)) (f u (fun _ => ⟨0, by omega⟩))
+
+/-- **T3b (`nonabelian_ccz_6qudit`)**: Universal 6-qudit non-abelian level-2 stabilizer for `CCZ_p` (all primes `p`). -/
+def T3bStmt : Prop :=
+  ∀ {p : Nat} (hp : IsPrime p),
+    ∃ (gens : List (OnSiteStabOp p 6 2 hp.pos)),
+      gens.length = 6 ∧
+      ∀ (K : Type) (R : PhaseRing K),
+        let V6 : Vec p 6 → Prop := fun y =>
+          (y ⟨3, by omega⟩).val = ((y ⟨1, by omega⟩).val + (y ⟨2, by omega⟩).val) % p ∧
+          (y ⟨4, by omega⟩).val = ((y ⟨0, by omega⟩).val + (y ⟨2, by omega⟩).val) % p ∧
+          (y ⟨5, by omega⟩).val = ((y ⟨0, by omega⟩).val + (y ⟨1, by omega⟩).val) % p
+        let ψ_ccz : Vec p 6 → K := fun y =>
+          if V6 y then R.chi (cczPhase hp.pos (fun i => y ⟨i.val, by omega⟩)) else R.zero
+        (∀ g ∈ gens, ∀ y : Vec p 6, g.act R ψ_ccz y = ψ_ccz y) ∧
+        (∀ ψ : Vec p 6 → K,
+          (∀ g ∈ gens, ∀ y : Vec p 6, g.act R ψ y = ψ y) →
+          ∃ lam : K, ∀ y : Vec p 6, ψ y = R.mul lam (ψ_ccz y)) ∧
+        (∃ g1 ∈ gens, ∃ g2 ∈ gens, ∃ (ψ_test : Vec p 6 → K) (y_test : Vec p 6),
+          R.one ≠ R.zero →
+          g1.act R (g2.act R ψ_test) y_test ≠ g2.act R (g1.act R ψ_test) y_test)
+
+/-- **T3c (`ccz_mod3_dft_collapse`)**: Modulo-3 phase transition positive branch (`p ≡ 1 (mod 3) ⇒ r_{ab} = 3`). -/
+def T3cStmt : Prop :=
+  ∀ {p : Nat} (hp : IsPrime p), p % 3 = 1 →
+    ∃ (N : Fin 3 → Vec p 3) (f_std f_anc : Fin 3 → Vec p 1 → QPhase),
+      (∀ i : Fin 3, InDiagClifford p 1 hp.pos 3 (f_std i)) ∧
+      (∀ b : Fin 3, InDiagClifford p 1 hp.pos 3 (f_anc b)) ∧
+      ∀ x : Vec p 3,
+        QPhase.EqMod1 (cczPhase hp.pos x)
+          (QPhase.sumList (List.finRange 3) (fun i => f_std i (fun _ => x i)) +
+           QPhase.sumList (List.finRange 3) (fun b => f_anc b (fun _ => vecDot hp.pos (N b) x)))
+
+/-- **T3d (`ccz_mod3_obstruction`)**: Modulo-3 phase transition negative branch (`p = 3 ∨ p ≡ 2 (mod 3) ⇒ r_{ab} ≥ 4`). -/
+def T3dStmt : Prop :=
+  ∀ {p : Nat} (hp : IsPrime p), (p = 3 ∨ p % 3 = 2) →
+    ∀ (c0 : QPhase) (N : Fin 3 → Vec p 3) (f_std f_anc : Fin 3 → Vec p 1 → QPhase),
+      (∀ i : Fin 3, InDiagClifford p 1 hp.pos 3 (f_std i)) →
+      (∀ b : Fin 3, InDiagClifford p 1 hp.pos 3 (f_anc b)) →
+      (∀ x : Vec p 3,
+        QPhase.EqMod1 (cczPhase hp.pos x)
+          (c0 + QPhase.sumList (List.finRange 3) (fun i => f_std i (fun _ => x i)) +
+                QPhase.sumList (List.finRange 3) (fun b => f_anc b (fun _ => vecDot hp.pos (N b) x)))) →
+      False
+
+/-- **T3e (`ccz_four_ancilla_upper`)**: Universal 4-ancilla upper bound `r_{ab}(CCZ_p) ≤ 4` for ALL primes `p` (`p=2`, `p=3` over `ℤ/9ℤ`, and `p≥5`). -/
+def T3eStmt : Prop :=
+  ∀ {p : Nat} (hp : IsPrime p),
+    ∃ (N : Fin 4 → Vec p 3) (f_std : Fin 3 → Vec p 1 → QPhase) (f_anc : Fin 4 → Vec p 1 → QPhase),
+      (∀ i : Fin 3, InDiagClifford p 1 hp.pos 3 (f_std i)) ∧
+      (∀ b : Fin 4, InDiagClifford p 1 hp.pos 3 (f_anc b)) ∧
+      ∀ x : Vec p 3,
+        QPhase.EqMod1 (cczPhase hp.pos x)
+          (QPhase.sumList (List.finRange 3) (fun i => f_std i (fun _ => x i)) +
+           QPhase.sumList (List.finRange 4) (fun b => f_anc b (fun _ => vecDot hp.pos (N b) x)))
+
+/-- **T3f (`ccz_two_ancilla_impossible`)**: Universal 2-ancilla impossibility `r_{ab}(CCZ_p) ≥ 3` for ALL primes `p` (with arbitrary affine shifts). -/
+def T3fStmt : Prop :=
+  ∀ {p : Nat} (hp : IsPrime p)
+    (c0 : QPhase) (N : Fin 2 → Vec p 3) (d : Fin 2 → Fin p)
+    (f_std : Fin 3 → Vec p 1 → QPhase) (f_anc : Fin 2 → Vec p 1 → QPhase),
+      (∀ i : Fin 3, InDiagClifford p 1 hp.pos 3 (f_std i)) →
+      (∀ b : Fin 2, InDiagClifford p 1 hp.pos 3 (f_anc b)) →
+      (∀ x : Vec p 3,
+        QPhase.EqMod1 (cczPhase hp.pos x)
+          (c0 + QPhase.sumList (List.finRange 3) (fun i => f_std i (fun _ => x i)) +
+                QPhase.sumList (List.finRange 2) (fun b => f_anc b (fun _ =>
+                  ⟨((vecDot hp.pos (N b) x).val + (d b).val) % p, Nat.mod_lt _ hp.pos⟩)))) →
+      False
+
+/-- **T3g (`ccz_mod3_obstruction_affine`)**: Affine-shift generalization of Theorem 3d for `p = 3 ∨ p ≡ 2 (mod 3)`. -/
+def T3gStmt : Prop :=
+  ∀ {p : Nat} (hp : IsPrime p), (p = 3 ∨ p % 3 = 2) →
+    ∀ (c0 : QPhase) (N : Fin 3 → Vec p 3) (d : Fin 3 → Fin p)
+      (f_std f_anc : Fin 3 → Vec p 1 → QPhase),
+      (∀ i : Fin 3, InDiagClifford p 1 hp.pos 3 (f_std i)) →
+      (∀ b : Fin 3, InDiagClifford p 1 hp.pos 3 (f_anc b)) →
+      (∀ x : Vec p 3,
+        QPhase.EqMod1 (cczPhase hp.pos x)
+          (c0 + QPhase.sumList (List.finRange 3) (fun i => f_std i (fun _ => x i)) +
+                QPhase.sumList (List.finRange 3) (fun b => f_anc b (fun _ =>
+                  ⟨((vecDot hp.pos (N b) x).val + (d b).val) % p, Nat.mod_lt _ hp.pos⟩)))) →
+      False
+
+/-- **T4 (`tqd_canonical_exact_level`)**: Canonical Type-I TQD ground-state phase has exact level `p + 1`. -/
+def T4Stmt : Prop :=
+  ∀ {p : Nat} (hp : IsPrime p),
+    InDiagClifford p 3 hp.pos (p + 1) (tqdTypeIPhase hp.pos) ∧
+    ¬ InDiagClifford p 3 hp.pos p (tqdTypeIPhase hp.pos)
+
+/-- **T5a (`exponent_p_collapse`)**: Universal exponent-`p` collapse of `X𝒞_d^{(k)}` operators for `k ≤ p - 1`. -/
+def T5aStmt : Prop :=
+  ∀ {K : Type} (R : PhaseRing K) {p N k : Nat} (hp : IsPrime p),
+    k ≤ p - 1 → ∀ (α : QPhase) (v : Vec p N) (f : Vec p N → QPhase),
+      InDiagClifford p N hp.pos k f →
+      (∀ (ψ : Vec p N → K) (y : Vec p N),
+        xcOpPow R hp.pos α v f p ψ y = R.mul (R.chi (QPhase.nsmul p α + orbitSum hp.pos v f (vecZero p N hp.pos))) (ψ y)) ∧
+      ((∃ (ψ : Vec p N → K) (y0 : Vec p N), ψ y0 ≠ R.zero ∧ (∀ y, xcOpAct R hp.pos α v f ψ y = ψ y)) →
+        ∀ (φ : Vec p N → K) (y : Vec p N), xcOpPow R hp.pos α v f p φ y = φ y)
+
+/-- **T5b (`onsite_phase_stripping`)**: Exact on-site linear phase stripping for `k ≤ p - 1`. -/
+def T5bStmt : Prop :=
+  ∀ {p ℓ k : Nat} (hp : IsPrime p), k ≤ p - 1 →
+    ∀ (φ : Vec p ℓ → QPhase), InDiagClifford p ℓ hp.pos (k + 1) φ →
+      ∃ (c0 : QPhase) (c : Fin ℓ → QPhase),
+        (∀ i : Fin ℓ, QPhase.EqMod1 (QPhase.nsmul (p * p) (c i)) 0) ∧
+        ∀ x : Vec p ℓ,
+          QPhase.EqMod1
+            (QPhase.nsmul p (φ x - (c0 + QPhase.sumList (List.finRange ℓ) (fun i => QPhase.nsmul (x i).val (c i)))))
+            0
+
+/-- **T5c (`else_nayak_typeI_typeII_vanishing`)**: Vanishing of Else–Nayak Type-I & Type-II anomalies for `1 ≤ k ≤ p - 1`. -/
+def T5cStmt : Prop :=
+  ∀ {p N k : Nat} (hp : IsPrime p), k ≥ 1 → k ≤ p - 1 →
+    ∀ (vg vh : Vec p N) (fg fh : Vec p N → QPhase),
+      InDiagClifford p N hp.pos k fg → InDiagClifford p N hp.pos k fh →
+      (∀ x y : Vec p N, QPhase.EqMod1 (orbitSum hp.pos vg fg x) (orbitSum hp.pos vg fg y)) ∧
+      (InDiagClifford p N hp.pos (k - 1) (fun x => delta hp.pos vh fg x - delta hp.pos vg fh x)) ∧
+      (QPhase.EqMod1 (delta hp.pos vh fg (vecZero p N hp.pos) - delta hp.pos vg fh (vecZero p N hp.pos)) 0 →
+       ∀ (w x : Vec p N),
+         QPhase.EqMod1 (orbitSum hp.pos w (fun y => delta hp.pos vh fg y - delta hp.pos vg fh y) x) 0)
+
+/-- **T5d (`else_nayak_k_eq_p_saturation`)**: Sharp saturation of the 1D SPT carry symmetry at `k = p`. -/
+def T5dStmt : Prop :=
+  ∀ {p L : Nat} (hp : IsPrime p) (hL : L ≥ 2),
+    let allOnes : Vec p L := fun _ => ⟨1, by have := hp.1; omega⟩
+    (InDiagClifford p L hp.pos p (carrySegmentPhase hp.pos)) ∧
+    (InDiagClifford p L hp.pos p (carryRingPhase hp.pos hL)) ∧
+    (∀ x : Vec p L, QPhase.EqMod1 (orbitSum hp.pos allOnes (carryRingPhase hp.pos hL) x) 0) ∧
+    (∀ x : Vec p L, QPhase.EqMod1 (orbitSum hp.pos allOnes (carrySegmentPhase hp.pos) x)
+      (QPhase.mkFrac (((x ⟨L - 1, by omega⟩).val : Int) - ((x ⟨0, by omega⟩).val : Int)) p hp.pos)) ∧
+    (∀ x0 : Fin p,
+      ¬ QPhase.EqMod1 (QPhase.mkFrac (-((((x0.val + 1) % p : Nat) : Int)) - (-((x0.val : Int)))) p hp.pos) 0)
+
+/-- **T6a (`radon_qgt_exact_covariance`)**: Exact QGT–covariance law and identically zero Berry curvature. -/
+def T6aStmt : Prop :=
+  ∀ {p ℓ : Nat} (hp : p > 0) (Φ_a Φ_b : Vec p ℓ → QPhase),
+    QComplex.EqC (radonQGT hp Φ_a Φ_b) (QComplex.pureReal (unifCov hp Φ_a Φ_b))
+
+/-- **T6b (`radon_qgt_psd`)**: Positive semidefiniteness of the Fubini–Study metric tensor. -/
+def T6bStmt : Prop :=
+  ∀ {p ℓ m : Nat} (hp : p > 0) (Φ : Fin m → Vec p ℓ → QPhase) (v : Fin m → QPhase),
+    QPhase.Nonneg
+      (QPhase.sumList (List.finRange m) (fun a =>
+        QPhase.sumList (List.finRange m) (fun b =>
+          QPhase.mul (QPhase.mul (v a) (v b)) (unifCov hp (Φ a) (Φ b)))))
+
+/-- **T6c (`weyl_moment_lift_invariance`)**: Exact Weyl–Heisenberg `2α`-moment & Stabilizer Rényi Entropy invariance. -/
+def T6cStmt : Prop :=
+  ∀ {K M : Type} (R : MomentRing K M) {p ℓ m : Nat} (hp : p > 0)
+    (A : Fin m → Vec p ℓ) (d : Vec p m) (ampPair : Vec p ℓ → Vec p ℓ → K),
+    sumM R (allVecs p ℓ) (fun a1 =>
+      sumM R (allVecs p m) (fun aAnc =>
+        sumM R (allVecs p ℓ) (fun b1 =>
+          sumM R (allVecs p m) (fun bAnc =>
+            R.F (weylExpectLift R hp A d ampPair a1 aAnc b1 bAnc))))) =
+    R.nsmulM (p ^ m)
+      (sumM R (allVecs p ℓ) (fun a1 =>
+        sumM R (allVecs p ℓ) (fun b1 =>
+          R.F (weylExpectBase R hp ampPair a1 b1))))
+
+/-- **Master Conjunction**: All 22 headline theorems of the Clifford–Radon Stabilizer Formalism. -/
+def AllCliffordRadonTheoremsStmt : Prop :=
+  T1aStmt ∧ T1bStmt ∧ T1cStmt ∧ T1dStmt ∧
+  T2aStmt ∧ T2bStmt ∧ T2cStmt ∧
+  T3aStmt ∧ T3bStmt ∧ T3cStmt ∧ T3dStmt ∧ T3eStmt ∧ T3fStmt ∧ T3gStmt ∧
+  T4Stmt ∧
+  T5aStmt ∧ T5bStmt ∧ T5cStmt ∧ T5dStmt ∧
+  T6aStmt ∧ T6bStmt ∧ T6cStmt
+
+end Challenge

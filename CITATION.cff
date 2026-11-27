@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use these proofs, verification engines, or manuscript, please cite this work as below."
 type: software
 title: "Clifford-Radon Stabilizers: Finite-Field Radon Universality, Arithmetic Ancilla Phase Transitions, and Topological Cohomology Obstructions"
-version: "1.0.0"
+version: "1.1.0"
 date-released: "2026-11-27"
 license: "Apache-2.0"
 repository-code: "https://github.com/0thernes/clifford-radon-stabilizers"
