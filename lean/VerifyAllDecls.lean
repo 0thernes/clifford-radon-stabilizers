@@ -1,7 +1,6 @@
+module
 -- SPDX-License-Identifier: Apache-2.0
 -- Copyright (c) 2026 Alexander Stephen Donahue
-
-module
 
 meta import Lean
 import PalomarSolution

@@ -1,53 +1,113 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
 # SPDX-License-Identifier: Apache-2.0
-# Palomar / Playbook v1.3 Formalization Manifest
-schema_version: "1.0"
-name: "clifford-radon-stabilizers"
-version: "1.1.0"
-author: "Alexander Stephen Donahue"
-orcid: "0009-0006-8168-9648"
-license: "Apache-2.0"
-lean_toolchain: "leanprover/lean4:v4.35.0"
-mathlib_dependency: false
-external_lake_dependencies: []
-lean_root: "lean"
-challenge_module: "PalomarChallenge"
-solution_module: "PalomarSolution"
-statement_only_module: "Challenge"
-comparator_config: "lean/comparator.json"
-axiom_audit_files:
-  - "lean/VerifyAxioms.lean"
-  - "lean/VerifyAllDecls.lean"
-non_vacuity_module: "CliffordRadon.NonVacuity"
-adversarial_tests_module: "CliffordRadon.AdversarialTests"
-statement_fidelity_doc: "lean/STATEMENT_FIDELITY.md"
-permitted_axioms:
-  - "propext"
-  - "Classical.choice"
-  - "Quot.sound"
-target_count: 23
-targets:
-  - "CliffordRadon.Palomar.prove_t1a"
-  - "CliffordRadon.Palomar.prove_t1b"
-  - "CliffordRadon.Palomar.prove_t1c"
-  - "CliffordRadon.Palomar.prove_t1d"
-  - "CliffordRadon.Palomar.prove_t2a"
-  - "CliffordRadon.Palomar.prove_t2b"
-  - "CliffordRadon.Palomar.prove_t2c"
-  - "CliffordRadon.Palomar.prove_t3a"
-  - "CliffordRadon.Palomar.prove_t3b"
-  - "CliffordRadon.Palomar.prove_t3c"
-  - "CliffordRadon.Palomar.prove_t3d"
-  - "CliffordRadon.Palomar.prove_t3e"
-  - "CliffordRadon.Palomar.prove_t3f"
-  - "CliffordRadon.Palomar.prove_t3g"
-  - "CliffordRadon.Palomar.prove_t4"
-  - "CliffordRadon.Palomar.prove_t5a"
-  - "CliffordRadon.Palomar.prove_t5b"
-  - "CliffordRadon.Palomar.prove_t5c"
-  - "CliffordRadon.Palomar.prove_t5d"
-  - "CliffordRadon.Palomar.prove_t6a"
-  - "CliffordRadon.Palomar.prove_t6b"
-  - "CliffordRadon.Palomar.prove_t6c"
-  - "CliffordRadon.Palomar.prove_all_clifford_radon_theorems"
-open_problems_explicitly_unclaimed:
-  - "Conjecture V.4 (Conjecture I.2) of Fechisin et al. arXiv:2610.00464v1 (bulk 2D FDQC phase lower bound)"
+version: "v0.4"
+
+project:
+  name: "Clifford-Radon Stabilizers: Universal Finite-Field Radon Inversion, Exact Modulo-3 CCZ Ancilla Dichotomy, Type-I TQD Obstructions, and Quantum Geometry"
+  description: >-
+    Zero-Mathlib Lean 4.35.0 formalization of 22 headline theorems and their master conjunction
+    (23 Palomar Comparator targets) in prime-dimensional Clifford-hierarchy stabilizer codes:
+    (1) p-adic scaling, orbit-sum, and hyperplane Radon level-drop theorems plus constructive
+    Newton-binomial Cui-Gottesman-Krishna (CGK) lifts (T1a-T1d); (2) complete universal
+    resolution of Conjecture B.5 (Eqs. 118-119) of Fechisin et al. (arXiv:2610.00464v1) with
+    zero affine shifts via finite-field projective Radon inversion (T2a-T2c); (3) exact qubit
+    Walsh-Hadamard bound r_ab(C^{l-1} Z) = 2^l - 1 - l, universal 6-qudit non-abelian level-2
+    CCZ_p stabilizer (r_nonab = 3 for all primes p), and the complete exact modulo-3 abelian
+    ancilla dichotomy for EVERY prime p (even permitting arbitrary affine shifts): r_ab(CCZ_p) = 3
+    via DFT_3 iff p == 1 (mod 3), and r_ab(CCZ_p) = 4 for p = 2 (Z/8Z), p = 3 (exact Z/9Z cubic
+    inclusion-exclusion identity), and all p == 2 (mod 3) (T3a-T3g); (4) canonical Type-I
+    twisted quantum double tetrahedron phase exact Clifford level p + 1 (T4); (5) universal
+    exponent-p collapse, on-site phase stripping, vanishing of 1D Else-Nayak Type-I/II boundary
+    anomalies for k <= p - 1, and sharp carry SPT saturation at k = p (T5a-T5d); and (6) exact
+    Fubini-Study QGT-covariance law with identically zero Berry curvature, PSD metric, and exact
+    Weyl-Heisenberg 2*alpha-moment / Stabilizer Renyi Entropy invariance under affine lifts (T6a-T6c).
+  authors:
+    - "Alexander Stephen Donahue"
+  responsible_maintainers:
+    - "Alexander Stephen Donahue"
+  license: "Apache-2.0"
+  release_version: "1.1.0"
+  orcid: "0009-0006-8168-9648"
+
+classification:
+  arxiv:
+    - "quant-ph"
+    - "math.CO"
+  msc2020:
+    - "81P70"
+    - "81P73"
+    - "51E21"
+    - "03B35"
+
+sources:
+  - title: "Finite-Field Radon Universality, Arithmetic Ancilla Phase Transitions, and Topological Cohomology Obstructions in Clifford-Hierarchy Stabilizer Codes"
+    authors:
+      - "Alexander Stephen Donahue"
+    id: "https://github.com/0thernes/clifford-radon-stabilizers"
+    type: "original-proof"
+    relationship: "other"
+    author_endorsement: "participated"
+    note: "Original formalization and preprint (v1.1.0) by Alexander Stephen Donahue (ORCID 0009-0006-8168-9648). All 23 Palomar Comparator targets and 929/929 project declarations are machine-checked from scratch in zero-Mathlib Lean 4.35.0."
+  - title: "Clifford-hierarchy stabilizer codes for prime-dimensional qudits"
+    authors:
+      - "Jacob Fechisin"
+      - "Alex Cooney"
+      - "Surya Raja"
+      - "Victor V. Albert"
+      - "Dominic J. Williamson"
+      - "Kyle Kawagoe"
+      - "Seth Musser"
+    id: "arXiv:2610.00464v1"
+    type: "article"
+    location: "Conjecture B.5 (Eqs. 118-119) and Section V (Conjecture I.2 / V.4)"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Poses Conjecture B.5 (resolved unconditionally by T2b-T2c) and Conjecture V.4 (canonical wavefunction level p+1 and 1D Else-Nayak boundary pillars proved by T4-T5d; bulk 2D topological phase equivalence remains explicitly open)."
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "gemini-2.5-pro"
+      framework: "Antigravity"
+      tool_setup: "Zero-Mathlib Lean 4.35.0 with 6-kernel bubblewrap replay (lean, leanchecker-paranoid, lean4lean, nanoda, con-leche --verified, con-ron --verified), exhaustive 929-declaration Lean.collectAxioms sweep, 10-engine polyglot differential oracle, CBMC 6.6.0 --z3, and TLA+."
+  spend_usd: "subscription-based usage"
+  notes: "Directed, reviewed, and audited by Alexander Stephen Donahue with AI-assisted formalization and engineering under continuous human oversight."
+
+status:
+  scope: "Complete zero-Mathlib formalization of all 22 headline theorems (T1a-T6c) and their master conjunction (23 Palomar Comparator targets), plus 6 non-vacuity witnesses and 8 adversarial boundary refutations. Bulk 2D topological phase equivalence (Conjecture V.4 of arXiv:2610.00464v1) is explicitly left open and unclaimed."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "CliffordRadon.Palomar.prove_all_clifford_radon_theorems"
+      file: "lean/PalomarSolution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "lean/comparator.json"
+
+fidelity:
+  divergences: >-
+    None for Theorems T1a-T6c (mapped 1-to-1 in lean/STATEMENT_FIDELITY.md). Algebraic phases are
+    modeled exactly over Q/Z without floating-point reals; quantum states and stabilizer actions
+    are parameterized over arbitrary abstract PhaseRing / MomentRing interfaces, with concrete
+    faithful non-vacuity instances (faithfulPhaseRing with 1 != 0 and group-algebra Z[Q/Z]
+    faithfulMomentRing with F(chi 0) = 1 and chi(1/2) != chi 0) proved in CliffordRadon/NonVacuity.lean.
+    Conjecture V.4 (2D bulk phase equivalence under arbitrary finite-depth local unitaries) is
+    explicitly outside the proved scope and remains open.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Alexander Stephen Donahue"
+  notes: >-
+    Audited through three adversarial hardening cycles with 1-to-1 statement fidelity mapping
+    (lean/STATEMENT_FIDELITY.md), 6-kernel bubblewrap replay + live negative tamper gate in CI,
+    exhaustive 929-declaration axiom sweep (lean/VerifyAllDecls.lean), 10-engine differential
+    cross-verification, and CBMC 6.6.0 --z3 (126/126 properties verified). Not externally peer-reviewed.

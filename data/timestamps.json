@@ -1,20 +1,20 @@
 {
   "schema_version": "1.1.0",
   "target": "MANIFEST.sha256",
-  "manifest_sha256": "68b94ab4a08ca503eaf40f69de86bb99d6cd29bddcd78106c6492d6d0b91e3cb",
+  "manifest_sha256": "08a493421561fad6656a88f9d771510b1464ee5b82540314c863743018bee8f2",
   "rfc3161_digicert": {
     "tsa_url": "http://timestamp.digicert.com",
     "status": "STAMPED_AND_VERIFIED",
     "file": "MANIFEST.sha256.tsr",
-    "bytes": 5995,
-    "tsr_sha256": "6fd4030ac76af6780de40cc2a9a8f12720f758896de2a1263e86d70147b2c6ad",
+    "bytes": 5996,
+    "tsr_sha256": "4f92faaa43e60e2c643a30a7d530a9e90cb355939101113c0d3db8f5ff6da232",
     "verification": {
       "verified": true,
       "der_imprint_match": true,
       "openssl_checked": true,
       "openssl_status_granted": true,
       "openssl_digest_match": true,
-      "timestamp_utc": "Nov 27 20:27:17 2026 GMT"
+      "timestamp_utc": "Nov 28 04:10:43 2026 GMT"
     }
   },
   "opentimestamps": {
@@ -22,26 +22,26 @@
     "calendars_stamped": 3,
     "calendars_attempted": 3,
     "file": "MANIFEST.sha256.ots",
-    "bytes": 272,
-    "ots_sha256": "9e07a45650eabf9920c3d5bafed10bbe8a4f7a852c0a8a6b9a92338c897ab5d0",
+    "bytes": 202,
+    "ots_sha256": "d264d0f616b839147151ae2fa079f9e6e5600300586138bea5266188f65e0ba2",
     "calendars": [
       {
         "calendar": "https://a.pool.opentimestamps.org/digest",
         "status": "STAMPED_PENDING_BTC_ANCHOR",
-        "bytes": 272,
-        "ots_sha256": "9e07a45650eabf9920c3d5bafed10bbe8a4f7a852c0a8a6b9a92338c897ab5d0"
+        "bytes": 202,
+        "ots_sha256": "d264d0f616b839147151ae2fa079f9e6e5600300586138bea5266188f65e0ba2"
       },
       {
         "calendar": "https://b.pool.opentimestamps.org/digest",
         "status": "STAMPED_PENDING_BTC_ANCHOR",
-        "bytes": 375,
-        "ots_sha256": "ae84294259b184c4b475ecc0f78a299b579ecaf0570d7dc4a59088f4b450168c"
+        "bytes": 270,
+        "ots_sha256": "90c7ccf2d806815587476005ff95bd1cdb610b83353a6ad6758dfadc90fbbd0c"
       },
       {
         "calendar": "https://alice.btc.calendar.opentimestamps.org/digest",
         "status": "STAMPED_PENDING_BTC_ANCHOR",
-        "bytes": 202,
-        "ots_sha256": "b91deff97f27fe7819a3ca7c53da615edfb56ff3fb5bb2bda3af78bcfc2abad6"
+        "bytes": 272,
+        "ots_sha256": "118cf5722fc1c7f6c32aca34a5cf44bfb7f7bd16308ac9ea9804e8c1c33c157a"
       }
     ]
   }

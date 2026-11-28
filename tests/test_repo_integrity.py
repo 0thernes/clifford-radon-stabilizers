@@ -30,7 +30,8 @@ def test_a08_single_version_consistency() -> None:
     assert codemeta["version"] == version, f"codemeta.json version mismatch ({version})"
 
     form_yaml = (ROOT / "formalization.yaml").read_text(encoding="utf-8")
-    assert f'version: "{version}"' in form_yaml, f"formalization.yaml version mismatch ({version})"
+    assert 'version: "v0.4"' in form_yaml, "formalization.yaml must declare Palomar schema v0.4"
+    assert f'release_version: "{version}"' in form_yaml, f"formalization.yaml release_version mismatch ({version})"
 
 
 def test_repo_yaml_validates_against_draft_2020_12_schema() -> None:
