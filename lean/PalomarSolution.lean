@@ -25,7 +25,7 @@ namespace CliffordRadon.Palomar
 def IsPrime (p : Nat) : Prop :=
   p ≥ 2 ∧ ∀ d : Nat, d ∣ p → d = 1 ∨ d = p
 
-theorem IsPrime.pos {p : Nat} (hp : IsPrime p) : p > 0 := by have := hp.1; omega
+theorem IsPrime.pos {p : Nat} (hp : IsPrime p) : p > 0 := Nat.lt_of_lt_of_le (Nat.zero_lt_succ 1) hp.1
 
 def sumNat (n : Nat) (f : Nat → Nat) : Nat :=
   match n with
@@ -39,7 +39,7 @@ structure QPhase where
 
 namespace QPhase
 
-def zero : QPhase := ⟨0, 1, by omega⟩
+def zero : QPhase := ⟨0, 1, Nat.zero_lt_one⟩
 def mkFrac (num : Int) (den : Nat) (h : den > 0) : QPhase := ⟨num, den, h⟩
 
 def add (a b : QPhase) : QPhase :=
@@ -120,21 +120,22 @@ def allVecs (p : Nat) : (ℓ : Nat) → List (Vec p ℓ)
     (allFin p).flatMap (fun a =>
       (allVecs p m).map (fun rest =>
         fun i : Fin (m + 1) =>
-          if h : i.val = 0 then a else rest ⟨i.val - 1, by omega⟩))
+          if h : i.val = 0 then a else rest ⟨i.val - 1, Nat.sub_one_lt_of_le (Nat.pos_of_ne_zero h) (Nat.le_of_lt_succ i.isLt)⟩))
 
 def radonTransform {p ℓ : Nat} (hp : p > 0) (w : Vec p ℓ)
     (f : Vec p ℓ → QPhase) (u : Vec p 1) : QPhase :=
   QPhase.sumList (allVecs p ℓ)
-    (fun y => if vecDot hp w y = u ⟨0, by omega⟩ then f y else 0)
+    (fun y => if vecDot hp w y = u ⟨0, Nat.zero_lt_one⟩ then f y else 0)
 
-def firstNonzeroFrom {p ℓ : Nat} (w : Vec p ℓ) (k : Nat) : Option (Fin ℓ) :=
-  if h : k < ℓ then
-    if (w ⟨k, h⟩).val ≠ 0 then some ⟨k, h⟩ else firstNonzeroFrom w (k + 1)
-  else none
-termination_by ℓ - k
+def firstNonzeroFuel {p ℓ : Nat} (w : Vec p ℓ) : Nat → Nat → Option (Fin ℓ)
+  | 0, _ => none
+  | fuel + 1, k =>
+    if h : k < ℓ then
+      if (w ⟨k, h⟩).val ≠ 0 then some ⟨k, h⟩ else firstNonzeroFuel w fuel (k + 1)
+    else none
 
 def firstNonzero {p ℓ : Nat} (w : Vec p ℓ) : Option (Fin ℓ) :=
-  firstNonzeroFrom w 0
+  firstNonzeroFuel w ℓ 0
 
 def isProjDir {p ℓ : Nat} (w : Vec p ℓ) : Bool :=
   match firstNonzero w with
@@ -171,27 +172,27 @@ def OnSiteStabOp.act {p n k : Nat} {hp : p > 0} {K : Type} (R : PhaseRing K)
   R.mul (R.chi totPhase) (ψ y_prev)
 
 def projFirst {p ℓ n1 r : Nat} (y : Vec p (ℓ + n1 + r)) : Vec p ℓ :=
-  fun j => y ⟨j.val, by omega⟩
+  fun j => y ⟨j.val, Nat.lt_of_lt_of_le j.isLt (Nat.le_trans (Nat.le_add_right ℓ n1) (Nat.le_add_right (ℓ + n1) r))⟩
 
 def projMid {p ℓ n1 r : Nat} (y : Vec p (ℓ + n1 + r)) : Vec p n1 :=
-  fun a => y ⟨ℓ + a.val, by omega⟩
+  fun a => y ⟨ℓ + a.val, Nat.lt_of_lt_of_le (Nat.add_lt_add_left a.isLt ℓ) (Nat.le_add_right (ℓ + n1) r)⟩
 
 def projLast {p ℓ n1 r : Nat} (y : Vec p (ℓ + n1 + r)) : Vec p r :=
-  fun b => y ⟨ℓ + n1 + b.val, by omega⟩
+  fun b => y ⟨ℓ + n1 + b.val, Nat.add_lt_add_left b.isLt (ℓ + n1)⟩
 
 def matVecAffine {p ℓ m : Nat} (hp : p > 0) (M : Fin m → Vec p ℓ) (c : Vec p m) (x : Vec p ℓ) : Vec p m :=
   fun a => ⟨((vecDot hp (M a) x).val + (c a).val) % p, Nat.mod_lt _ hp⟩
 
 def cczQubitPhase (ℓ : Nat) (x : Vec 2 ℓ) : QPhase :=
-  if ∀ i : Fin ℓ, (x i).val = 1 then QPhase.mkFrac 1 2 (by omega) else 0
+  if ∀ i : Fin ℓ, (x i).val = 1 then QPhase.mkFrac 1 2 (Nat.zero_lt_succ 1) else 0
 
 def cczPhase {p : Nat} (hp : p > 0) (x : Vec p 3) : QPhase :=
-  QPhase.mkFrac (((x ⟨0, by omega⟩).val * (x ⟨1, by omega⟩).val * (x ⟨2, by omega⟩).val : Nat) : Int) p hp
+  QPhase.mkFrac (((x ⟨0, Nat.zero_lt_succ 2⟩).val * (x ⟨1, Nat.succ_lt_succ (Nat.zero_lt_succ 1)⟩).val * (x ⟨2, Nat.lt_succ_self 2⟩).val : Nat) : Int) p hp
 
 def modCarry (p b c : Nat) : Nat := (b + c) / p
 
 def tqdTypeIPhase {p : Nat} (hp : p > 0) (x : Vec p 3) : QPhase :=
-  QPhase.mkFrac (((x ⟨0, by omega⟩).val * modCarry p (x ⟨1, by omega⟩).val (x ⟨2, by omega⟩).val : Nat) : Int) p hp
+  QPhase.mkFrac (((x ⟨0, Nat.zero_lt_succ 2⟩).val * modCarry p (x ⟨1, Nat.succ_lt_succ (Nat.zero_lt_succ 1)⟩).val (x ⟨2, Nat.lt_succ_self 2⟩).val : Nat) : Int) p hp
 
 def xcOpAct {K : Type} (R : PhaseRing K) {p N : Nat} (hp : p > 0)
     (α : QPhase) (v : Vec p N) (f : Vec p N → QPhase) (ψ : Vec p N → K) (y : Vec p N) : K :=
@@ -207,11 +208,11 @@ def carryEdgePhase {p : Nat} (hp : p > 0) (x y : Fin p) : QPhase :=
 
 def carrySegmentPhase {p L : Nat} (hp : p > 0) (x : Vec p L) : QPhase :=
   QPhase.sumQ (L - 1) (fun i =>
-    if h : i + 1 < L then carryEdgePhase hp (x ⟨i, by omega⟩) (x ⟨i + 1, h⟩) else 0)
+    if h : i + 1 < L then carryEdgePhase hp (x ⟨i, Nat.lt_trans (Nat.lt_succ_self i) h⟩) (x ⟨i + 1, h⟩) else 0)
 
 def carryRingPhase {p L : Nat} (hp : p > 0) (hL : L ≥ 2) (x : Vec p L) : QPhase :=
   QPhase.sumQ L (fun i =>
-    if h : i < L then carryEdgePhase hp (x ⟨i, h⟩) (x ⟨(i + 1) % L, Nat.mod_lt _ (by omega)⟩) else 0)
+    if h : i < L then carryEdgePhase hp (x ⟨i, h⟩) (x ⟨(i + 1) % L, Nat.mod_lt _ (Nat.lt_of_lt_of_le (Nat.zero_lt_succ 1) hL)⟩) else 0)
 
 structure QComplex where
   re : QPhase
@@ -382,14 +383,14 @@ def T2cStmt : Prop :=
 def T3aStmt : Prop :=
   ∀ (ℓ : Nat), ℓ ≥ 2 →
     ∀ (c0 : QPhase) (f : Vec 2 ℓ → Vec 2 1 → QPhase),
-      (∀ w ∈ projDirs 2 ℓ, InDiagClifford 2 1 (by omega) ℓ (f w)) →
+      (∀ w ∈ projDirs 2 ℓ, InDiagClifford 2 1 (Nat.zero_lt_succ 1) ℓ (f w)) →
       (∀ x : Vec 2 ℓ,
         QPhase.EqMod1 (cczQubitPhase ℓ x)
-          (c0 + QPhase.sumList (projDirs 2 ℓ) (fun w => f w (fun _ => vecDot (by omega) w x)))) →
+          (c0 + QPhase.sumList (projDirs 2 ℓ) (fun w => f w (fun _ => vecDot (Nat.zero_lt_succ 1) w x)))) →
       ∀ u ∈ projDirs 2 ℓ,
-        QPhase.EqMod1 (QPhase.nsmul (2 ^ (ℓ - 1)) (f u (fun _ => ⟨1, by omega⟩) - f u (fun _ => ⟨0, by omega⟩)))
-                      (QPhase.mkFrac 1 2 (by omega)) ∧
-        ¬ QPhase.EqMod1 (f u (fun _ => ⟨1, by omega⟩)) (f u (fun _ => ⟨0, by omega⟩))
+        QPhase.EqMod1 (QPhase.nsmul (2 ^ (ℓ - 1)) (f u (fun _ => ⟨1, Nat.lt_succ_self 1⟩) - f u (fun _ => ⟨0, Nat.zero_lt_succ 1⟩)))
+                      (QPhase.mkFrac 1 2 (Nat.zero_lt_succ 1)) ∧
+        ¬ QPhase.EqMod1 (f u (fun _ => ⟨1, Nat.lt_succ_self 1⟩)) (f u (fun _ => ⟨0, Nat.zero_lt_succ 1⟩))
 
 def T3bStmt : Prop :=
   ∀ {p : Nat} (hp : IsPrime p),
@@ -397,11 +398,17 @@ def T3bStmt : Prop :=
       gens.length = 6 ∧
       ∀ (K : Type) (R : PhaseRing K),
         let V6 : Vec p 6 → Prop := fun y =>
-          (y ⟨3, by omega⟩).val = ((y ⟨1, by omega⟩).val + (y ⟨2, by omega⟩).val) % p ∧
-          (y ⟨4, by omega⟩).val = ((y ⟨0, by omega⟩).val + (y ⟨2, by omega⟩).val) % p ∧
-          (y ⟨5, by omega⟩).val = ((y ⟨0, by omega⟩).val + (y ⟨1, by omega⟩).val) % p
+          (y ⟨3, Nat.succ_lt_succ (Nat.succ_lt_succ (Nat.succ_lt_succ (Nat.zero_lt_succ 2)))⟩).val =
+            ((y ⟨1, Nat.succ_lt_succ (Nat.zero_lt_succ 4)⟩).val +
+             (y ⟨2, Nat.succ_lt_succ (Nat.succ_lt_succ (Nat.zero_lt_succ 3))⟩).val) % p ∧
+          (y ⟨4, Nat.succ_lt_succ (Nat.succ_lt_succ (Nat.succ_lt_succ (Nat.succ_lt_succ (Nat.zero_lt_succ 1))))⟩).val =
+            ((y ⟨0, Nat.zero_lt_succ 5⟩).val +
+             (y ⟨2, Nat.succ_lt_succ (Nat.succ_lt_succ (Nat.zero_lt_succ 3))⟩).val) % p ∧
+          (y ⟨5, Nat.lt_succ_self 5⟩).val =
+            ((y ⟨0, Nat.zero_lt_succ 5⟩).val +
+             (y ⟨1, Nat.succ_lt_succ (Nat.zero_lt_succ 4)⟩).val) % p
         let ψ_ccz : Vec p 6 → K := fun y =>
-          if V6 y then R.chi (cczPhase hp.pos (fun i => y ⟨i.val, by omega⟩)) else R.zero
+          if V6 y then R.chi (cczPhase hp.pos (fun i => y ⟨i.val, Nat.lt_trans i.isLt (Nat.lt_add_of_pos_right (Nat.zero_lt_succ 2))⟩)) else R.zero
         (∀ g ∈ gens, ∀ y : Vec p 6, g.act R ψ_ccz y = ψ_ccz y) ∧
         (∀ ψ : Vec p 6 → K,
           (∀ g ∈ gens, ∀ y : Vec p 6, g.act R ψ y = ψ y) →
@@ -503,12 +510,13 @@ def T5cStmt : Prop :=
 
 def T5dStmt : Prop :=
   ∀ {p L : Nat} (hp : IsPrime p) (hL : L ≥ 2),
-    let allOnes : Vec p L := fun _ => ⟨1, by have := hp.1; omega⟩
+    let allOnes : Vec p L := fun _ => ⟨1, Nat.lt_of_lt_of_le (Nat.lt_succ_self 1) hp.1⟩
     (InDiagClifford p L hp.pos p (carrySegmentPhase hp.pos)) ∧
     (InDiagClifford p L hp.pos p (carryRingPhase hp.pos hL)) ∧
     (∀ x : Vec p L, QPhase.EqMod1 (orbitSum hp.pos allOnes (carryRingPhase hp.pos hL) x) 0) ∧
     (∀ x : Vec p L, QPhase.EqMod1 (orbitSum hp.pos allOnes (carrySegmentPhase hp.pos) x)
-      (QPhase.mkFrac (((x ⟨L - 1, by omega⟩).val : Int) - ((x ⟨0, by omega⟩).val : Int)) p hp.pos)) ∧
+      (QPhase.mkFrac (((x ⟨L - 1, Nat.sub_lt (Nat.lt_of_lt_of_le (Nat.zero_lt_succ 1) hL) Nat.zero_lt_one⟩).val : Int) -
+        ((x ⟨0, Nat.lt_of_lt_of_le (Nat.zero_lt_succ 1) hL⟩).val : Int)) p hp.pos)) ∧
     (∀ x0 : Fin p,
       ¬ QPhase.EqMod1 (QPhase.mkFrac (-((((x0.val + 1) % p : Nat) : Int)) - (-((x0.val : Int)))) p hp.pos) 0)
 
@@ -587,22 +595,28 @@ private theorem allVecs_eq (p ℓ : Nat) :
   | succ m ih =>
     simp only [allVecs, CliffordRadon.allVecs, allFin, CliffordRadon.allFin, ih]
 
-private theorem firstNonzeroFrom_eq {p ℓ : Nat} (w : Vec p ℓ) (k : Nat) :
-    firstNonzeroFrom w k = CliffordRadon.firstNonzeroFrom w k := by
-  unfold firstNonzeroFrom CliffordRadon.firstNonzeroFrom
-  split
-  · split
+private theorem firstNonzeroFuel_eq {p ℓ : Nat} (w : Vec p ℓ) :
+    ∀ (fuel k : Nat), ℓ ≤ k + fuel →
+      firstNonzeroFuel w fuel k = CliffordRadon.firstNonzeroFrom w k
+  | 0, k, h => by
+    unfold firstNonzeroFuel CliffordRadon.firstNonzeroFrom
+    have hnot : ¬ (k < ℓ) := by omega
+    simp [hnot]
+  | fuel + 1, k, h => by
+    unfold firstNonzeroFuel CliffordRadon.firstNonzeroFrom
+    split
+    · split
+      · rfl
+      · exact firstNonzeroFuel_eq w fuel (k + 1) (by omega)
     · rfl
-    · exact firstNonzeroFrom_eq w (k + 1)
-  · rfl
-termination_by ℓ - k
 
 private theorem projDirs_eq (p ℓ : Nat) :
     projDirs p ℓ = CliffordRadon.projDirs p ℓ := by
   simp only [projDirs, CliffordRadon.projDirs, allVecs_eq]
   congr 1
   funext w
-  simp only [isProjDir, CliffordRadon.isProjDir, firstNonzero, CliffordRadon.firstNonzero, firstNonzeroFrom_eq]
+  simp only [isProjDir, CliffordRadon.isProjDir, firstNonzero, CliffordRadon.firstNonzero,
+             firstNonzeroFuel_eq w ℓ 0 (by omega)]
   rfl
 
 private theorem inDiagClifford_iff {p ℓ L : Nat} {hp : p > 0} {f : Vec p ℓ → QPhase} :
@@ -928,11 +942,11 @@ public theorem prove_t2c : T2cStmt := by
     · have h' : projMid y = matVecAffine hp.pos M c (projFirst y) ∧
                 projLast y = matVecAffine hp.pos N (vecZero p _ hp.pos) (projFirst y) := by
         rw [matVecAffine_eq, matVecAffine_eq]; exact h
-      simp only [h', h, ↓reduceIte]; rfl
+      simp only [h', h]; rfl
     · have h' : ¬ (projMid y = matVecAffine hp.pos M c (projFirst y) ∧
                    projLast y = matVecAffine hp.pos N (vecZero p _ hp.pos) (projFirst y)) := by
         rw [matVecAffine_eq, matVecAffine_eq]; exact h
-      simp only [h', h, ↓reduceIte]; rfl
+      simp only [h', h]; rfl
   refine ⟨?_, ?_, ?_⟩
   · intro g1 hg1 g2 hg2 ψ y
     rcases List.mem_map.mp hg1 with ⟨g1', hg1', rfl⟩

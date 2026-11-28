@@ -529,7 +529,7 @@ theorem ccz2_strict_level3 :
     unfold tqdTypeIPhase cczPhase
     rw [hcarry, Nat.mul_assoc]
     exact QPhase.eqMod1_refl _
-  have h4 := Palomar.prove_t4 isPrime_two
+  have h4 := Solution.prove_t4 isPrime_two
   exact ⟨inDiagClifford_congr hEq h4.1, fun h2 => h4.2 (inDiagClifford_congr (fun x => QPhase.eqMod1_symm (hEq x)) h2)⟩
 
 /-! ## 4. Strictly Nontrivial Non-Vacuity Instantiations Across All 6 Pillars -/
@@ -542,7 +542,7 @@ theorem nonvacuity_pillar1_orbit_and_cgk :
       ∀ x : Vec 2 3,
         QPhase.EqMod1 (QPhase.nsmul (2 ^ (3 - 1)) (tilde_φ x))
           (cczPhase isPrime_two.pos x - cczPhase isPrime_two.pos (vecZero 2 3 isPrime_two.pos)) :=
-  ⟨ccz2_strict_level3.2, Palomar.prove_t1d isPrime_two (by omega) ccz2_strict_level3.1⟩
+  ⟨ccz2_strict_level3.2, Solution.prove_t1d isPrime_two (by omega) ccz2_strict_level3.1⟩
 
 /-- Pillar 2 non-vacuity: Conjecture B.5 abelian Eq. (118) stabilizer on **genuinely nontrivial `cczPhase` (`p = 2, ℓ = 3, k = 2`, `∉ level 2`)** over `faithfulPhaseRing`! -/
 theorem nonvacuity_pillar2_conjecture_B5 :
@@ -553,7 +553,7 @@ theorem nonvacuity_pillar2_conjecture_B5 :
       ∀ g1 ∈ gens, ∀ g2 ∈ gens, ∀ (ψ : Vec 2 7 → FaithfulPhase) (y : Vec 2 7),
         g1.act faithfulPhaseRing (g2.act faithfulPhaseRing ψ) y =
         g2.act faithfulPhaseRing (g1.act faithfulPhaseRing ψ) y := by
-  have h := Palomar.prove_t2c (p := 2) (ℓ := 3) (n1 := 0) (k := 2)
+  have h := Solution.prove_t2c (p := 2) (ℓ := 3) (n1 := 0) (k := 2)
     isPrime_two (by omega) (by omega)
     ccz2_strict_level3.1
     (fun i => Fin.elim0 i) (fun i => Fin.elim0 i)
@@ -581,8 +581,8 @@ theorem nonvacuity_pillar3_ancilla_transition :
       ∃ g1 ∈ gens, ∃ g2 ∈ gens, ∃ (ψ_test : Vec 3 6 → FaithfulPhase) (y_test : Vec 3 6),
         g1.act faithfulPhaseRing (g2.act faithfulPhaseRing ψ_test) y_test ≠
         g2.act faithfulPhaseRing (g1.act faithfulPhaseRing ψ_test) y_test) := by
-  refine ⟨Palomar.prove_t3c isPrime_seven (by decide), Palomar.prove_t3e isPrime_three, ?_⟩
-  obtain ⟨gens, hlen, hring⟩ := Palomar.prove_t3b isPrime_three
+  refine ⟨Solution.prove_t3c isPrime_seven (by decide), Solution.prove_t3e isPrime_three, ?_⟩
+  obtain ⟨gens, hlen, hring⟩ := Solution.prove_t3b isPrime_three
   obtain ⟨_, _, g1, hg1, g2, hg2, ψt, yt, hnc⟩ := hring FaithfulPhase faithfulPhaseRing
   exact ⟨gens, hlen, g1, hg1, g2, hg2, ψt, yt, hnc faithfulPhaseRing_one_ne_zero⟩
 
@@ -594,9 +594,9 @@ theorem nonvacuity_pillar4_5_tqd_and_spt :
      ¬ InDiagClifford 3 3 isPrime_three.pos 3 (tqdTypeIPhase isPrime_three.pos)) ∧
     (InDiagClifford 3 2 isPrime_three.pos 3 (carrySegmentPhase isPrime_three.pos) ∧
      InDiagClifford 3 2 isPrime_three.pos 3 (carryRingPhase isPrime_three.pos (by omega))) := by
-  have h4_2 := Palomar.prove_t4 isPrime_two
-  have h4_3 := Palomar.prove_t4 isPrime_three
-  have h5d := Palomar.prove_t5d isPrime_three (by omega : (2 : Nat) ≥ 2)
+  have h4_2 := Solution.prove_t4 isPrime_two
+  have h4_3 := Solution.prove_t4 isPrime_three
+  have h5d := Solution.prove_t5d isPrime_three (by omega : (2 : Nat) ≥ 2)
   exact ⟨h4_2, h4_3, h5d.1, h5d.2.1⟩
 
 /-- Pillar 6 non-vacuity: Concrete non-zero Fubini–Study QGT (`Cov(x_0, x_0) = 1/4 > 0` for `p = 2, ℓ = 1`)
@@ -608,7 +608,7 @@ theorem nonvacuity_pillar6_qgt_and_sre :
     faithfulMomentRing.F (faithfulMomentRing.chi 0) = 1 ∧
     faithfulMomentRing.chi (QPhase.mkFrac 1 2 (by omega)) ≠ faithfulMomentRing.chi 0 := by
   intro Φ
-  refine ⟨Palomar.prove_t6a (by omega) Φ Φ, ?_, faithfulMomentRing_chi_nontriv.1, faithfulMomentRing_chi_nontriv.2⟩
+  refine ⟨Solution.prove_t6a (by omega) Φ Φ, ?_, faithfulMomentRing_chi_nontriv.1, faithfulMomentRing_chi_nontriv.2⟩
   unfold unifCov unifMean QPhase.EqQ
   decide
 
