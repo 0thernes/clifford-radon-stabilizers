@@ -56,7 +56,7 @@ jobs:
           python3 -c '
           p = "/tmp/neg_lean_test/PalomarSolution.lean"
           s = open(p).read()
-          old = "public theorem prove_t1a : T1aStmt := Solution.prove_t1a"
+          old = "public theorem prove_t1a : T1aStmt := by\n  intro p ℓ K hp hK f hf\n  exact inDiagClifford_iff.mpr (Solution.prove_t1a hp hK (inDiagClifford_iff.mp hf))"
           assert old in s, "target line not found"
           open(p, "w").write(s.replace(old, "public theorem prove_t1a : T1aStmt := sorry", 1))
           '
@@ -65,7 +65,7 @@ jobs:
           python3 -c '
           p = "/tmp/neg_lean_test/PalomarSolution.lean"
           s = open(p).read()
-          old = "public theorem prove_t1a : T1aStmt := Solution.prove_t1a"
+          old = "public theorem prove_t1a : T1aStmt := by\n  intro p ℓ K hp hK f hf\n  exact inDiagClifford_iff.mpr (Solution.prove_t1a hp hK (inDiagClifford_iff.mp hf))"
           assert old in s, "target line not found"
           rep = "axiom bogus_ci_axiom : T1aStmt\npublic theorem prove_t1a : T1aStmt := bogus_ci_axiom"
           open(p, "w").write(s.replace(old, rep, 1))
