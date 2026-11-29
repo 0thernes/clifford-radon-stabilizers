@@ -5,7 +5,7 @@ This document makes every mathematical, formalization, computational, and empiri
 ## 1. Mathematical & Open-Problem Boundaries
 
 1. **Bulk 2D Topological Phase Conjecture V.4 Remains `[OPEN]`:**
-   Our Lean 4 proofs completely resolve **Conjecture B.5 (Eqs. 118–119)** of Fechisin et al. (`arXiv:2610.00464v1`), prove the **exact abelian ancilla complexity $r_{\mathrm{ab}}(\mathrm{CCZ}_p) \in \{3, 4\}$** for every prime $p$, prove the **exact level $p + 1$** of the canonical Type-I TQD tetrahedron phase $\varphi_{\omega_I}$, and prove the **complete 1D Else–Nayak Type-I/II boundary-anomaly vanishing for $k \le p - 1$ and sharp carry saturation at $k = p$**. We explicitly do **NOT** claim to prove Conjecture V.4 (Conjecture I.2) for arbitrary alternative 2D lattice Hamiltonians in the same gapped topological phase as $\mathcal{D}^{\omega_I}(\mathbb{Z}_p^n)$ under arbitrary finite-depth local unitaries.
+   Our Lean 4 proofs give the phase decomposition and abstract stabilizer lift for the constructive converse of **Conjecture B.5 (Eqs. 118–119)** of Fechisin et al. (`arXiv:2610.00464v1`), prove the **exact abelian ancilla complexity $r_{\mathrm{ab}}(\mathrm{CCZ}_p) \in \{3, 4\}$** for every prime $p$, prove the **exact level $p + 1$** of the canonical Type-I TQD tetrahedron phase $\varphi_{\omega_I}$, and prove the **complete 1D Else–Nayak Type-I/II boundary-anomaly vanishing for $k \le p - 1$ and sharp carry saturation at $k = p$**. We explicitly do **NOT** claim to prove Conjecture V.4 (Conjecture I.2) for arbitrary alternative 2D lattice Hamiltonians in the same gapped topological phase as $\mathcal{D}^{\omega_I}(\mathbb{Z}_p^n)$ under arbitrary finite-depth local unitaries.
 2. **Prime Qudit Dimension $d = p$:**
    All finite-field Radon inversion, DFT-3 collapse, and Else–Nayak boundary theorems assume prime local dimension $p$. Composite qudit dimensions $d = \prod p_i^{e_i}$ (where $\mathbb{Z}/d\mathbb{Z}$ has zero divisors and projective spaces decompose via the Chinese Remainder Theorem) are outside the scope of `v1.1.0`.
 3. **Zero Affine Shifts vs. Arbitrary Affine Shifts:**
@@ -16,6 +16,8 @@ This document makes every mathematical, formalization, computational, and empiri
 ## 2. Formalization Bridges Outside the Lean 4 Kernel
 
 See [`lean/STATEMENT_FIDELITY.md`](lean/STATEMENT_FIDELITY.md) for the exact theorem-by-theorem bridge table. Specifically:
+
+- Fechisin et al. obtain the necessary form of a state (Eq. 117) from their Theorem IV.8. The construction here supplies the converse through the on-site phase decomposition of Eq. 119 and the abelian stabilizer lift of Eq. 118. Lean proves the monomial action over an abstract PhaseRing. Interpreting that action on complex Hilbert space uses the representation argument. [Original conjecture](https://arxiv.org/html/2610.00464v1#A2.E119)
 - `QPhase` ($\mathbb{Q}/\mathbb{Z}$) captures diagonal Clifford phases modulo global phase;
 - `T5c` proves algebraic phase-function/orbit-sum vanishing in Lean, while its identification with Else–Nayak $H^3(\mathbb{Z}_p^m, U(1))$ group cohomology is a paper proof cross-checked in C++23;
 - `T6a` proves the exact $\mathbb{Q}[i]$ QGT–covariance formula after real differentiation, cross-checked against QGTL and native Eshkol LLVM AD;

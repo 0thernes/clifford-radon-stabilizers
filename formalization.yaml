@@ -8,8 +8,8 @@ project:
     Zero-Mathlib Lean 4.35.0 formalization of 22 headline theorems and their master conjunction
     (23 Palomar Comparator targets) in prime-dimensional Clifford-hierarchy stabilizer codes:
     (1) p-adic scaling, orbit-sum, and hyperplane Radon level-drop theorems plus constructive
-    Newton-binomial Cui-Gottesman-Krishna (CGK) lifts (T1a-T1d); (2) complete universal
-    resolution of Conjecture B.5 (Eqs. 118-119) of Fechisin et al. (arXiv:2610.00464v1) with
+    Newton-binomial Cui-Gottesman-Krishna (CGK) lifts (T1a-T1d); (2) constructive converse
+    of Conjecture B.5 (Eqs. 118-119) of Fechisin et al. (arXiv:2610.00464v1) with
     zero affine shifts via finite-field projective Radon inversion (T2a-T2c); (3) exact qubit
     Walsh-Hadamard bound r_ab(C^{l-1} Z) = 2^l - 1 - l, universal 6-qudit non-abelian level-2
     CCZ_p stabilizer (r_nonab = 3 for all primes p), and the complete exact modulo-3 abelian
@@ -62,7 +62,7 @@ sources:
     location: "Conjecture B.5 (Eqs. 118-119) and Section V (Conjecture I.2 / V.4)"
     relationship: "background"
     author_endorsement: "not-contacted"
-    note: "Poses Conjecture B.5 (resolved unconditionally by T2b-T2c) and Conjecture V.4 (canonical wavefunction level p+1 and 1D Else-Nayak boundary pillars proved by T4-T5d; bulk 2D topological phase equivalence remains explicitly open)."
+    note: "Poses Conjecture B.5 (constructive converse in T2b-T2c over the phase-ring model) and Conjecture V.4 (canonical wavefunction level p+1 and 1D Else-Nayak boundary pillars proved by T4-T5d; bulk 2D topological phase equivalence remains explicitly open)."
 
 automation:
   methods:
