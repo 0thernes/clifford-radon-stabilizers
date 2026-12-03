@@ -12,7 +12,10 @@ project:
     of Conjecture B.5 (Eqs. 118-119) of Fechisin et al. (arXiv:2610.00464v1) with
     zero affine shifts via finite-field projective Radon inversion (T2a-T2c); (3) exact qubit
     Walsh-Hadamard bound r_ab(C^{l-1} Z) = 2^l - 1 - l, universal 6-qudit non-abelian level-2
-    CCZ_p stabilizer (r_nonab = 3 for all primes p), and the complete exact modulo-3 abelian
+    CCZ_p stabilizer construction (establishing the constructive 3-ancilla upper bound
+    r_nonab(CCZ_p) <= 3 for all primes p; T3f excludes two-ancilla abelian phase decompositions
+    while a non-abelian lower bound excluding fewer than three ancillas is not established in Lean),
+    and the complete exact modulo-3 abelian
     ancilla dichotomy for EVERY prime p (even permitting arbitrary affine shifts): r_ab(CCZ_p) = 3
     via DFT_3 iff p == 1 (mod 3), and r_ab(CCZ_p) = 4 for p = 2 (Z/8Z), p = 3 (exact Z/9Z cubic
     inclusion-exclusion identity), and all p == 2 (mod 3) (T3a-T3g); (4) canonical Type-I
@@ -48,11 +51,11 @@ sources:
     relationship: "other"
     author_endorsement: "participated"
     note: "Original formalization and preprint (v1.1.0) by Alexander Stephen Donahue (ORCID 0009-0006-8168-9648). All 23 Palomar Comparator targets and 929/929 project declarations are machine-checked from scratch in zero-Mathlib Lean 4.35.0."
-  - title: "Clifford-hierarchy stabilizer codes for prime-dimensional qudits"
+  - title: "Clifford-hierarchy stabilizer formalism with applications to twisted quantum doubles"
     authors:
-      - "Jacob Fechisin"
-      - "Alex Cooney"
-      - "Surya Raja"
+      - "Christopher Fechisin"
+      - "Kieran Cooney"
+      - "Mathi Raja"
       - "Victor V. Albert"
       - "Dominic J. Williamson"
       - "Kyle Kawagoe"
@@ -75,7 +78,7 @@ automation:
   notes: "Directed, reviewed, and audited by Alexander Stephen Donahue with AI-assisted formalization and engineering under continuous human oversight."
 
 status:
-  scope: "Complete zero-Mathlib formalization of all 22 headline theorems (T1a-T6c) and their master conjunction (23 Palomar Comparator targets), plus 6 non-vacuity witnesses and 8 adversarial boundary refutations. Bulk 2D topological phase equivalence (Conjecture V.4 of arXiv:2610.00464v1) is explicitly left open and unclaimed."
+  scope: "Complete zero-Mathlib formalization of all 22 headline theorems (T1a-T6c) and their master conjunction (23 Palomar Comparator targets), plus 6 non-vacuity witnesses and 8 adversarial boundary refutations. T3b constructs a 3-ancilla non-abelian level-2 CCZ_p stabilizer (upper bound r_nonab(CCZ_p) <= 3); T3f excludes two-ancilla abelian phase decompositions, whereas a non-abelian lower bound excluding fewer than three ancillas is not formalized. Bulk 2D topological phase equivalence (Conjecture V.4 of arXiv:2610.00464v1) is explicitly left open and unclaimed."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
